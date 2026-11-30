@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oruro Artes Gráficas S.R.L. | Análisis y Diseño de Sistemas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Montserrat','sans-serif']},colors:{oag:{blue:'#0b5da6',dark:'#073b6b',deeper:'#042648',sky:'#8ed8f8',red:'#e62e25',orange:'#f39200'}}}}}
+</script>
+<style type="text/tailwindcss">
+body{background-color:#e8f0fa;background-image:radial-gradient(rgba(11,93,166,.16) 1px,transparent 1px),radial-gradient(ellipse at 0% 0%,#cfe2fb,transparent 55%),radial-gradient(ellipse at 100% 100%,#ffe6c7,transparent 50%);background-size:22px 22px,100% 100%,100% 100%;background-attachment:fixed}
+@layer components{
+.glass{@apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl}
+.pill-nav{@apply px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 flex items-center gap-1 hover:-translate-y-0.5}
+.btn{@apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white transition-all duration-300 hover:scale-105 hover:brightness-110 active:translate-y-1 active:shadow-none}
+.btn-red{@apply bg-gradient-to-b from-oag-orange to-oag-red shadow-[0_5px_0_#9a1b14]}
+.btn-ghost{@apply bg-white/15 border border-white/30 backdrop-blur shadow-[0_5px_0_rgba(0,0,0,.25)]}
+.bento{@apply relative overflow-hidden cursor-pointer bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:bg-white/20}
+.ico{@apply flex items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6}
+.chip{@apply px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-white}
+.badge{@apply px-2.5 py-0.5 rounded-full text-[10px] font-bold}
+.ucard{@apply p-4 rounded-2xl border border-white/60 bg-white/70 backdrop-blur text-left text-slate-700 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-oag-blue}
+.ucard.on{@apply bg-gradient-to-br from-oag-blue to-oag-deeper text-white border-oag-dark shadow-[0_5px_0_#042648]}
+.node{@apply relative cursor-pointer select-none rounded-2xl bg-white/70 backdrop-blur-md border-2 border-slate-400/40 text-slate-900 shadow-lg px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl}
+.leaf{@apply relative cursor-pointer select-none flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/80 border border-white/70 text-slate-800 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-oag-blue}
+.leaf.on{@apply bg-gradient-to-r from-oag-blue to-oag-dark text-white border-oag-blue shadow-[0_4px_0_#042648]}
+.card{@apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl}
+.btn-blue{@apply bg-gradient-to-b from-oag-blue to-oag-dark shadow-[0_5px_0_#042648]}
+.dd-i{@apply w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-oag-blue hover:text-white transition-all duration-300}
+.toc-i{@apply w-full text-left pl-8 pr-4 py-3 text-slate-700 flex justify-between transition-all duration-300 hover:bg-white hover:pl-10 hover:text-oag-blue}
+}
+.node.top{border-color:#042648;border-width:3px}
+.node.amb{border-color:rgba(11,93,166,.5)}
+.node.con{border-color:rgba(230,46,37,.5)}
+.leaf.con:hover{border-color:#e62e25}
+.leaf.con.on{background-image:linear-gradient(to right,#e62e25,#9a1b14);border-color:#e62e25;box-shadow:0 4px 0 #9a1b14}
+.nav-item-active{background:linear-gradient(135deg,#0b5da6,#073b6b);color:#fff!important;box-shadow:0 4px 0 #042648}
+.nav-item-inactive{color:#475569}
+.nav-item-inactive:hover{background:rgba(255,255,255,.9);color:#0b5da6}
+.tab-fade{animation:fadeIn .4s ease-out}
+.rise{opacity:0;animation:slideUp .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.grad{background:linear-gradient(90deg,#f39200,#ffd100,#e62e25,#f39200);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.float{animation:float 6s ease-in-out infinite}
+.blueprint-grid{background-color:#f8fafc;background-image:linear-gradient(to right,rgba(11,93,166,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(11,93,166,.07) 1px,transparent 1px);background-size:24px 24px}
+.toc-i>span:last-child{font-size:.75rem;color:#94a3b8}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.75rem;font-weight:600;margin-bottom:1.25rem}
+.crumbs a,.crumbs b{padding:.3rem .85rem;border-radius:9999px;transition:all .3s}
+.crumbs a{background:rgba(255,255,255,.8);border:1px solid #cbd5e1;color:#475569}
+.crumbs a:hover{background:#0b5da6;color:#fff;border-color:#0b5da6;transform:translateY(-1px)}
+.crumbs b{background:linear-gradient(135deg,#e62e25,#f39200);color:#fff;box-shadow:0 3px 0 #9a1b14}
+.crumbs i{color:#94a3b8;font-style:normal}
+.tl{position:relative;padding-left:3.25rem}
+.tl:before{content:"";position:absolute;left:1.2rem;top:.5rem;bottom:.5rem;width:4px;border-radius:9px;background:linear-gradient(#0b5da6,#e62e25,#f39200)}
+.tl li{position:relative;margin-bottom:1.25rem}
+.tl li:last-child{margin-bottom:0}
+.dot{position:absolute;left:-3.25rem;top:.15rem;width:2.5rem;height:2.5rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 .85rem Montserrat,sans-serif;border:4px solid #fff;box-shadow:0 4px 10px rgba(7,59,107,.3)}
+.tl-card{background:rgba(255,255,255,.8);border:1px solid #e2e8f0;border-radius:1rem;padding:1rem 1.25rem;box-shadow:0 6px 16px rgba(15,23,42,.07);transition:all .3s}
+.tl-card:hover{transform:translateX(6px);box-shadow:0 10px 24px rgba(11,93,166,.18)}
+.tip:hover{z-index:50}
+.tt{visibility:hidden;opacity:0;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);width:280px;background:rgba(7,28,52,.96);color:#f8fafc;padding:.8rem 1rem;border-radius:.85rem;font-size:.75rem;line-height:1.45;font-weight:400;text-align:left;box-shadow:0 14px 30px rgba(4,38,72,.35);border:1px solid rgba(142,216,248,.3);z-index:60;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+.tt:after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(7,28,52,.96)}
+.tip:hover>.tt{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+.tt.l{left:0;transform:translateY(6px)}
+.tt.l:after{left:2.5rem}
+.tip:hover>.tt.l{transform:none}
+.tt b{color:#ffd100;display:block;margin-bottom:.2rem}
+a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* ===== PORTADA: capa de imagen del hero (parallax 3D) =====
+   Solo esta capa se transforma (JS: "Parallax 3D del fondo"). El overlay azul es un elemento aparte y queda fijo.
+   FOTOGRAFÍA: Imagenes/maquinaria-offset.jpg  (máquina offset industrial, encuadre horizontal).
+   Si el archivo no existe, la capa muestra el fondo alternativo (rodillos/engranajes en gradiente) sin imagen rota.
+   La capa es position:fixed con tamaño de viewport: el encuadre de la foto NO depende de lo larga que sea la portada.
+   El JS recalcula width/height/left/top con la sobre-escala exacta para que nunca aparezcan bordes vacíos.
+   --hero-focus: punto de la foto que se prioriza al recortar (ej.: 70% 50% para ver más la derecha). */
+.hero-img{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;
+background-color:#042648;
+background-image:url('Imagenes/maquinaria-offset.jpg'),
+radial-gradient(circle at 76% 56%,transparent 0 70px,rgba(255,255,255,.08) 71px 74px,transparent 75px 120px,rgba(255,255,255,.06) 121px 124px,transparent 125px 190px,rgba(255,255,255,.05) 191px 194px,transparent 195px),
+repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 56px),
+linear-gradient(135deg,#042648 0%,#073b6b 45%,#0b5da6 100%);
+background-size:cover,100% 100%,auto,100% 100%;background-position:var(--hero-focus,center);background-repeat:no-repeat,no-repeat,repeat,no-repeat;
+transform:perspective(1800px) translate3d(0,0,0);transform-origin:center;will-change:transform;filter:saturate(.8) contrast(1.05)}
+
+/* ===== PORTADA: presentación de la empresa (foto 4:3 con hover 3D) ===== */
+.co-photo{perspective:1100px}
+.co-photo-in{transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s ease}
+.co-photo-in img{transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.co-ph{background-color:#073b6b;background-image:linear-gradient(to right,rgba(142,216,248,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.1) 1px,transparent 1px),linear-gradient(135deg,rgba(11,93,166,.55),rgba(4,38,72,.92));background-size:24px 24px,24px 24px,100% 100%}
+@media (hover:hover) and (pointer:fine){
+.co-photo:hover .co-photo-in{transform:rotateX(2.5deg) rotateY(-4deg) scale(1.02);box-shadow:0 35px 70px rgba(4,38,72,.65)}
+.co-photo:hover .co-photo-in img{transform:scale(1.07)}
+}
+
+.sun{display:none}
+html.dark .sun{display:block}
+html.dark .moon{display:none}
+html.dark{color-scheme:dark}
+html.dark body{background-color:#050b17;background-image:radial-gradient(rgba(142,216,248,.1) 1px,transparent 1px),radial-gradient(ellipse at 0% 0%,#0b2a52,transparent 55%),radial-gradient(ellipse at 100% 100%,#3b1a0e,transparent 50%)}
+html.dark :is(.glass,.card){background-color:rgba(11,22,42,.72);border-color:rgba(255,255,255,.1)}
+html.dark .card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.8)}
+html.dark :is(.text-slate-900,.text-slate-800){color:#f1f5f9}
+html.dark :is(.text-slate-700,.text-slate-600){color:#cbd5e1}
+html.dark .text-slate-500{color:#94a3b8}
+html.dark :is(.text-oag-blue,.text-oag-dark){color:#8ed8f8}
+html.dark :is(.bg-white,.bg-white\/80,.bg-white\/70,.bg-white\/60){background-color:rgba(16,30,54,.82)}
+html.dark #p1-sub-5 .bg-white{background-color:#fff}
+html.dark .hover\:bg-white:hover{background-color:rgba(40,70,120,.55)}
+html.dark .toc-i:hover{background-color:rgba(40,70,120,.55);color:#8ed8f8}
+html.dark :is(.dd-i,.toc-i){color:#cbd5e1}
+html.dark :is(.divide-slate-200,.divide-slate-200\/80)>:not([hidden])~:not([hidden]){border-color:rgba(255,255,255,.1)}
+html.dark .\!text-slate-700{color:#e2e8f0!important}
+html.dark #p1-prev-btn{box-shadow:0 5px 0 #020611}
+html.dark .crumbs a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#cbd5e1}
+html.dark .crumbs a:hover{background:#0b5da6;border-color:#0b5da6;color:#fff}
+html.dark .tl-card{background:rgba(16,30,54,.85);border-color:rgba(255,255,255,.1)}
+html.dark .dot{border-color:#0b1426}
+html.dark :is(.border-slate-200,.border-slate-300,.border-slate-200\/70,.border-slate-300\/60,.border-white,.border-white\/50,.border-white\/60){border-color:rgba(255,255,255,.12)}
+html.dark .border-t-oag-orange{border-top-color:#f39200}
+html.dark .nav-item-inactive{color:#cbd5e1}
+html.dark .nav-item-inactive:hover{background:rgba(255,255,255,.12);color:#8ed8f8}
+html.dark :is(.node,.leaf,.ucard){background-color:rgba(16,30,54,.8);color:#e2e8f0}
+html.dark .node.top{border-color:#8ed8f8}
+html.dark :is(.leaf.on,.ucard.on){color:#fff}
+html.dark .blueprint-grid{background-color:#0a1628;background-image:linear-gradient(to right,rgba(142,216,248,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.08) 1px,transparent 1px)}
+html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;padding:.5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
+</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+<!-- Símbolos reutilizables: logo y llave del esquema -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 100 142">
+<rect width="100" height="114" fill="#0b5da6"/><circle cx="43" cy="64" r="29" fill="#a8dcf3"/><circle cx="46" cy="59" r="24" fill="#ffd100"/>
+<g fill="#f39200"><polygon points="46,59 27,44 34,39"/><polygon points="46,59 23,60 25,52"/><polygon points="46,59 32,79 26,72"/><polygon points="46,59 53,82 44,82"/><polygon points="46,59 69,72 63,79"/></g>
+<circle cx="48" cy="58" r="6.5" fill="#0b5da6"/>
+<path d="M 48,92 C 74,86 85,60 72,38 C 61,21 48,14 55,3 C 32,16 26,38 45,53 C 62,66 64,84 48,92 Z" fill="#e62e25"/>
+<text x="50" y="109" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" fill="#fff" text-anchor="middle">ORURO</text>
+<rect y="114" width="100" height="4" fill="#fff"/><rect y="118" width="100" height="13" fill="#0b5da6"/>
+<text x="50" y="127.5" font-family="Inter, sans-serif" font-weight="700" font-size="8.7" fill="#fff" text-anchor="middle">ARTES GRAFICAS</text>
+<text x="98" y="140" font-family="Montserrat, sans-serif" font-weight="800" font-size="10.5" fill="#0b5da6" text-anchor="end">SRL</text>
+</symbol>
+<path id="brace" d="M35 10C12 25 12 105 4 120C12 135 12 215 35 230" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</defs></svg>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<header class="sticky top-0 z-50 px-3 pt-3">
+<div class="max-w-6xl mx-auto">
+<div class="glass rounded-2xl px-4 h-16 flex items-center justify-between">
+  <div class="flex items-center gap-6">
+    <div onclick="showMainTab('portada')" class="flex items-center gap-3 cursor-pointer group">
+      <svg class="w-9 h-12 rounded-sm shadow border border-slate-200 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"><use href="#logo"/></svg>
+      <div class="leading-tight">
+        <span class="font-display font-extrabold text-base text-oag-dark group-hover:text-oag-blue transition-colors block">Oruro Artes Gráficas</span>
+        <span class="text-[11px] font-semibold text-slate-500 block">Sistema de Inventarios · SRL</span>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-1.5">
+      <button id="nav-portada" onclick="showMainTab('portada')" title="Volver al inicio del proyecto" class="pill-nav nav-item-active">Portada</button>
+      <button id="nav-estructural" onclick="showMainTab('estructural')" title="Modelo Esencial: ambiental y conceptual" class="pill-nav nav-item-inactive">Análisis Estructural</button>
+      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y árbol de problemas" class="pill-nav nav-item-inactive">Diseño OO</button>
+      <button id="nav-sistema" onclick="showMainTab('sistema')" title="Acceso al sistema funcional de inventarios" class="pill-nav nav-item-inactive">Sistema</button>
+    </nav>
+  </div>
+ <div class="flex items-center gap-3">
+    <div class="hidden lg:flex items-center gap-3">
+      <span class="px-3 py-1 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white font-bold text-xs shadow">UMSA · INF</span>
+      <div class="text-xs text-slate-500 leading-tight border-l border-slate-300 pl-3">Análisis y Diseño<br>de Sistemas · "A"</div>
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar a modo nocturno" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-gradient-to-b from-oag-orange to-oag-red text-white shadow-[0_4px_0_#9a1b14] transition-all duration-300 hover:scale-110 hover:brightness-110 active:translate-y-1 active:shadow-none">
+      <svg class="moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <svg class="sun w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+    </button>
+    <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-full text-slate-600 hover:bg-white transition-all duration-300 active:scale-90">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden glass rounded-2xl mt-2 p-2 space-y-1">
+  <button onclick="showMainTab('portada');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-semibold text-oag-blue hover:bg-white transition-all duration-300">Portada</button>
+  <button onclick="showMainTab('estructural');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Análisis Estructural</button>
+  <button onclick="showMainTab('parte3');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Diseño OO</button>
+</div>
+</div>
+</header>
+
+<main class="flex-grow flex flex-col">
+
+<!-- VISTA 1: PORTADA -->
+<section id="tab-portada" class="tab-fade relative flex-grow overflow-hidden text-white -mt-[76px] pt-[76px]">
+  <!-- ==== FONDO DEL HERO ====
+       >>> AQUÍ VA LA FOTOGRAFÍA INDUSTRIAL: Imagenes/maquinaria-offset.jpg (máquina offset tipo Heidelberg, horizontal).
+       La ruta está definida en la clase .hero-img (bloque <style>). Si el archivo no existe, se ve el fondo alternativo.
+       Solo esta capa se mueve (parallax 3D por mouse; fija al viewport); el overlay azul de abajo permanece fijo. -->
+  <div id="hero-img" class="hero-img" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-oag-deeper/95 via-oag-dark/85 to-oag-blue/70"></div>
+  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-oag-orange/20 blur-3xl"></div>
+  <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-oag-red/20 blur-3xl"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 py-12 sm:py-16 space-y-12">
+
+    <!-- HERO: título y botones principales -->
+    <div class="max-w-3xl space-y-6">
+      <div class="rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur">
+        <span class="w-2 h-2 rounded-full bg-oag-orange animate-pulse"></span>
+        <span class="text-oag-orange font-bold text-xs">Caso de estudio · Industria gráfica boliviana</span>
+      </div>
+      <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.08] tracking-tight drop-shadow-lg">
+        <span class="rise block" style="--d:.15s">Sistema Informático</span>
+        <span class="rise block" style="--d:.35s"><span class="grad">de Control de Inventarios</span></span>
+      </h1>
+      <div class="rise flex gap-2" style="--d:.5s"><div class="w-14 h-1.5 bg-oag-red rounded-full"></div><div class="w-8 h-1.5 bg-oag-orange rounded-full"></div><div class="w-4 h-1.5 bg-oag-sky rounded-full"></div></div>
+      <p class="rise text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl" style="--d:.6s">Propuesta de análisis y diseño para la gestión centralizada de materias primas, insumos, productos terminados (Almacenes 1 y 2), alertas de reposición y cotizaciones de proveedores en <strong class="text-white">Oruro Artes Gráficas S.R.L.</strong></p>
+      <div class="rise flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2" style="--d:.75s">
+        <button onclick="showMainTab('estructural')" class="btn btn-red w-full sm:w-auto">Explorar el proyecto</button>
+        <button onclick="showMainTab('parte3')" class="btn btn-ghost w-full sm:w-auto">Ver modelado</button>
+        <button onclick="openPart1Sub(1)" title="Marco teórico, antecedentes y objetivos" class="btn btn-ghost w-full sm:w-auto">Generalidades</button>
+      </div>
+    </div>
+
+    <!-- PRESENTACIÓN DE LA EMPRESA: información (izquierda) + fotografía real (derecha) -->
+    <div id="portada-empresa" class="reveal rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl p-5 sm:p-8 lg:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+
+        <div class="space-y-5">
+          <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl leading-tight">Oruro Artes <span class="grad">Gráficas S.R.L.</span></h2>
+          <div class="flex gap-2"><div class="w-12 h-1.5 bg-oag-red rounded-full"></div><div class="w-7 h-1.5 bg-oag-orange rounded-full"></div><div class="w-3 h-1.5 bg-oag-sky rounded-full"></div></div>
+          <p class="text-slate-100 leading-relaxed">Empresa boliviana dedicada al diseño gráfico, impresión y acabados gráficos. Inició sus actividades en 2005 y cuenta con experiencia en servicios de impresión para clientes del sector público y privado.</p>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">Su actividad comprende las etapas de preprensa, prensa y postprensa, utilizando maquinaria especializada para desarrollar diferentes trabajos gráficos.</p>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+            <div class="rounded-2xl bg-white/10 border border-white/20 px-2 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-oag-orange">
+              <span class="block text-[10px] sm:text-[11px] font-semibold text-oag-sky">Desde</span>
+              <span class="block font-display font-black text-2xl sm:text-3xl grad">2005</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/20 px-2 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-oag-orange">
+              <span class="block font-display font-black text-2xl sm:text-3xl grad">+10</span>
+              <span class="block text-[10px] sm:text-[11px] leading-tight text-slate-200">años de experiencia gráfica a nivel nacional</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/20 px-2 py-3 flex flex-col items-center justify-center gap-1.5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-oag-orange">
+              <svg class="w-6 h-6 text-oag-orange" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+              <span class="text-[10px] sm:text-[11px] leading-tight font-semibold text-slate-100">Industria gráfica e impresión</span>
+            </div>
+          </div>
+
+          <ol class="flex flex-wrap items-center gap-2 text-xs" aria-label="Etapas del proceso gráfico">
+            <li class="chip inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-oag-sky text-oag-deeper text-[10px] font-black inline-flex items-center justify-center">1</span>Preprensa</li>
+            <li aria-hidden="true" class="text-white/40">›</li>
+            <li class="chip inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-oag-orange text-white text-[10px] font-black inline-flex items-center justify-center">2</span>Prensa</li>
+            <li aria-hidden="true" class="text-white/40">›</li>
+            <li class="chip inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-oag-red text-white text-[10px] font-black inline-flex items-center justify-center">3</span>Postprensa</li>
+          </ol>
+        </div>
+
+        <!-- ==== FOTOGRAFÍA REAL DE LA EMPRESA (proporción 4:3) ====
+             >>> AQUÍ VA LA FOTO DE LAS INSTALACIONES: Imagenes/empresa-oruro-artes-graficas.jpg
+             Es distinta de la imagen de maquinaria del fondo. Al agregar el archivo a la carpeta se muestra sola;
+             mientras no exista, se ve el placeholder (la <img> se quita si falla la carga: nunca queda imagen rota). -->
+        <div class="reveal" style="--d:.15s">
+          <figure class="co-photo relative">
+            <div class="co-photo-in relative rounded-[1.75rem] p-2 bg-white/10 backdrop-blur-md border border-white/25 shadow-[0_25px_60px_rgba(4,38,72,.55)]">
+              <div class="relative w-full aspect-[4/3] rounded-3xl overflow-hidden bg-oag-deeper">
+                <div class="co-ph absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
+                  <svg class="w-10 h-10 text-oag-sky/80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                  <span class="font-display font-extrabold text-sm sm:text-base text-white">Fotografía de la empresa</span>
+                  <span class="text-xs text-slate-300">Pendiente de incorporar</span>
+                  <code class="mt-1 text-[10px] text-oag-sky/70 font-mono break-all"><Imagenes/maquinaria-offset.jpg></code>
+                </div>
+                <img src="Imagenes/maquinaria-offset.jpg" alt="Instalaciones de Oruro Artes Gráficas S.R.L." width="1200" height="900" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-0" onload="this.style.opacity=1" onerror="this.remove()">
+              </div>
+            </div>
+          </figure>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN ACADÉMICA (secundaria) -->
+    <div class="reveal bg-white/80 backdrop-blur-xl text-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/60 border-t-4 border-t-oag-orange">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+        <div class="lg:col-span-5 flex items-center gap-4">
+          <svg class="w-12 h-[68px] shrink-0 rounded shadow border border-slate-200"><use href="#logo"/></svg>
+          <div>
+            <span class="text-[11px] font-bold text-oag-red block">Universidad Mayor de San Andrés</span>
+            <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">Carrera de Informática</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Materia: "Análisis y diseño de sistemas" · Paralelo "A"</p>
+          </div>
+        </div>
+        <div class="lg:col-span-3 text-sm">
+          <span class="text-xs font-semibold text-slate-400 block">Docente</span>
+          <span class="font-semibold text-slate-800">Lic. Miguel Cotaña Mier</span>
+          <div class="mt-3 text-xs text-slate-500">Domicilio: Av. Núñez del Prado N.º 971<br><span class="font-bold text-oag-blue">La Paz · 2026</span></div>
+        </div>
+        <div class="lg:col-span-4">
+          <span class="text-xs font-semibold text-slate-400 block mb-1.5">Integrantes</span>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-slate-700 font-medium pl-3 border-l-4 border-oag-blue text-xs">
+            <li>Chambi Barreto Carlos Ernesto</li><li>Mamani Leyva Abraham Severo</li><li>Mariscal Herrera Heidy Berenice</li>
+            <li>Martinez Contreras Mijael Wilmer</li><li>Narvaez Cruz Ariel Alex</li><li>Ohara Ticona Vladimir Kim</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISTA 2: GENERALIDADES Y MARCO TEÓRICO -->
+<section id="tab-parte1" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+  <!-- SUB 1 -->
+  <div id="p1-sub-1" class="tab-fade card">
+    <nav class="crumbs" data-c="Tabla de contenido"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-6">Tabla de <span class="grad">contenido</span></h2>
+    <div class="rounded-2xl overflow-hidden border border-white/60 bg-white/60 divide-y divide-slate-200/80 text-sm sm:text-[15px] shadow-lg">
+      <button onclick="showMainTab('portada')" class="w-full text-left px-4 py-3.5 font-bold text-slate-900 hover:bg-white transition-all duration-300 flex justify-between"><span>Portada</span><span class="text-xs font-normal text-slate-400">Inicio</span></button>
+      <div class="px-4 py-3 font-bold text-white bg-gradient-to-r from-oag-dark to-oag-blue">Generalidades y marco teórico</div>
+      <button onclick="openPart1Sub(1)" class="w-full text-left pl-8 pr-4 py-3 text-oag-blue font-semibold bg-oag-blue/10 flex justify-between"><span>Tabla de contenido</span><span class="text-xs">Vista actual</span></button>
+      <button onclick="openPart1Sub(2)" class="toc-i"><span>Introducción</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(3)" class="toc-i"><span>Antecedentes de la organización</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(4)" class="toc-i"><span>Planteamiento del problema</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(5)" class="toc-i"><span>Árbol de problemas</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(6)" class="toc-i"><span>Formulación del problema</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(7)" class="toc-i"><span>Propósito del estudio</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(8)" class="toc-i"><span>Método y alcances</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(9)" class="toc-i"><span>Planificación de actividades</span><span>Abrir →</span></button>
+    </div>
+  </div>
+
+  <!-- SUB 2 -->
+  <div id="p1-sub-2" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Introducción"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-6"><span class="grad">Introducción</span></h2>
+    <div class="space-y-4 text-slate-700 leading-relaxed text-[15px] max-w-3xl">
+      <p class="reveal">El sector de la industria gráfica y de las imprentas enfrenta el desafío de administrar adecuadamente las materias primas e insumos, considerando la variedad de materiales utilizados. En este contexto, el control de inventarios constituye un aspecto importante para conocer las existencias disponibles, identificar las necesidades de reposición y disponer de información organizada para apoyar la toma de decisiones.</p>
+      <p class="reveal" style="--d:.1s"><strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa dedicada al diseño gráfico y a los servicios de impresión. Para desarrollar sus actividades, requiere materias primas e insumos como papel, tintas, cartones y otros materiales relacionados.</p>
+      <p class="reveal" style="--d:.2s">Actualmente, la empresa no cuenta con un sistema informático de inventarios que permita gestionar de manera centralizada la información. Ante esta situación, el presente proyecto tiene como objetivo principal realizar el análisis y diseño de un sistema informático de inventarios, aplicando los enfoques de <strong>Análisis Estructurado</strong> y <strong>UML</strong>.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white text-xs font-bold shadow-md">Análisis Estructurado</span>
+      <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow-md">UML</span>
+    </div>
+  </div>
+
+  <!-- SUB 3: TIMELINE -->
+  <div id="p1-sub-3" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Antecedentes"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-8">Antecedentes de la <span class="grad">Organización</span></h2>
+    <ol class="tl text-sm text-slate-700">
+      <li class="reveal"><span class="dot bg-oag-blue">•</span><div class="tl-card"><h4 class="font-bold text-oag-dark">Constitución legal</h4><p class="text-xs mt-1"><strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa legalmente constituida en Bolivia, con domicilio legal en la avenida Núñez del Prado N.º 971, zona Ciudad Satélite.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-dark">•</span><div class="tl-card"><h4 class="font-bold text-oag-dark">Más de diez años de trayectoria</h4><p class="text-xs mt-1">Experiencia en la prestación de servicios gráficos a nivel nacional.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-sky !text-oag-deeper">a</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Preprensa <span class="text-[11px] font-medium text-slate-400">· Infraestructura y maquinaria</span></h4><p class="text-xs mt-1">Preparación de archivos. Cuenta con 7 Computadoras Mac y equipos CTP.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-orange">b</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Prensa</h4><p class="text-xs mt-1">Impresión con maquinaria Heidelberg Speedmaster 52 y 74.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-red">c</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Postprensa</h4><p class="text-xs mt-1">Dobladoras, Guillotinas, Estampadora, Plastificadora, etc.</p></div></li>
+    </ol>
+  </div>
+
+  <!-- SUB 4 -->
+  <div id="p1-sub-4" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Planteamiento del Problema"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Planteamiento del <span class="grad">Problema</span></h2>
+    <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
+  </div>
+
+  <!-- SUB 5 -->
+  <div id="p1-sub-5" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Árbol de Problemas"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
+    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-inner text-center">
+      <img src="Imagenes/ArbolProblemas.png" onerror="tryNextImg(this,['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg'])" alt="Árbol de Problemas" class="max-w-full h-auto mx-auto rounded-xl">
+    </div>
+  </div>
+
+  <!-- SUB 6 -->
+  <div id="p1-sub-6" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Formulación del Problema"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Formulación del <span class="grad">Problema</span></h2>
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-oag-blue/10 to-oag-orange/10 border-l-4 border-oag-blue text-slate-800 font-medium leading-relaxed">
+      ¿De qué manera el análisis y diseño de un sistema informático de inventarios permitirá centralizar el control de existencias de los Almacenes 1 y 2, automatizar alertas de reposición y optimizar la gestión de cotizaciones con proveedores en Oruro Artes Gráficas S.R.L.?
+    </div>
+  </div>
+
+  <!-- SUB 7 -->
+  <div id="p1-sub-7" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Propósito del Estudio"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Propósito y <span class="grad">Objetivos</span></h2>
+    <div class="space-y-4 text-sm text-slate-700">
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-blue mb-1">Objetivo General</h3><p>Realizar el análisis y diseño de un sistema informático de inventarios para Oruro Artes Gráficas S.R.L., empleando las metodologías de Análisis Estructurado y Orientado a Objetos (UML).</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-blue mb-2">Objetivos Específicos</h3><ul class="list-disc pl-5 space-y-1"><li>Diagnosticar los procesos actuales de control de insumos y productos terminados.</li><li>Elaborar el Modelo Esencial (Ambiental y Conceptual) mediante DFD y DERE.</li><li>Modelar los Casos de Uso y el Diagrama de Clases UML del sistema.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- SUB 8 -->
+  <div id="p1-sub-8" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Método y Alcances"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Método y <span class="grad">Alcances</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Método</h3><p>Enfoque sistémico descriptivo aplicado a los flujos operativos de almacén y compras.</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Medios</h3><p>Observación directa en planta y revisión documental de notas de ingreso/salida.</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Instrumentos</h3><p>Entrevistas estructuradas al personal de gerencia, almacén y producción.</p></div>
+    </div>
+  </div>
+
+  <!-- SUB 9 -->
+  <div id="p1-sub-9" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Planificación de Actividades"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Planificación de <span class="grad">Actividades</span></h2>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full text-sm text-left text-slate-700">
+        <thead class="bg-oag-dark text-white font-bold"><tr><th class="px-4 py-3">Etapa</th><th class="px-4 py-3">Descripción</th><th class="px-4 py-3">Producto</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 bg-white/60">
+          <tr><td class="px-4 py-3 font-bold">Relevamiento</td><td class="px-4 py-3">Diagnóstico situacional en planta</td><td class="px-4 py-3">Árbol de Problemas</td></tr>
+          <tr><td class="px-4 py-3 font-bold">Análisis Estructurado</td><td class="px-4 py-3">Modelo Esencial (Ambiental y Conceptual)</td><td class="px-4 py-3">DD, DC, LA, DFD y DERE</td></tr>
+          <tr><td class="px-4 py-3 font-bold">Diseño OO</td><td class="px-4 py-3">Modelado orientado a objetos</td><td class="px-4 py-3">Casos de Uso y Clases UML</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- VISTA 3: ANÁLISIS ESTRUCTURAL -->
+<section id="tab-estructural" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+  <div class="card">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-oag-blue block">Modelo Esencial · Exploración por Capas</span>
+        <h2 class="font-display font-black text-3xl text-slate-900">Análisis <span class="grad">Estructural</span></h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="toggleAllAE()" class="px-4 py-2 rounded-xl bg-white/80 border border-slate-300 text-xs font-bold text-slate-700 hover:border-oag-blue transition">Expandir / Contraer todo</button>
+      </div>
+    </div>
+
+    <!-- Árbol jerárquico interactivo -->
+    <div class="blueprint-grid rounded-3xl p-6 sm:p-10 border border-slate-300/70 overflow-x-auto">
+      <div class="min-w-[740px]">
+        <div class="flex justify-center mb-10">
+          <div onclick="toggleLayerAE('ae-esencial')" class="node top tip px-10 py-3.5 text-center">
+            <span class="font-display font-black text-xl">Análisis Estructural</span>
+            <div class="tt"><b>Análisis Estructural</b>Separa la esencia lógica del sistema (Modelo Esencial) de su implementación física. Haz clic para desplegar el Modelo Esencial.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 min-h-[240px]">
+          <!-- Capa 1: Modelo Esencial -->
+          <div class="col-span-3 flex justify-end">
+            <div onclick="toggleLayerAE('ae-esencial')" class="node tip text-right w-full">
+              <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 1 · Clic</span>
+              <span class="font-display font-extrabold text-lg block leading-tight">Modelo Esencial</span>
+              <span id="badge-ae-esencial" class="text-[11px] text-slate-500 font-semibold">+ Desplegar ramas</span>
+              <div class="tt l"><b>¿Cómo hacer el Modelo Esencial?</b>Define qué debe hacer el sistema sin depender de tecnología: se divide en Modelo Ambiental y Modelo Conceptual.</div>
+            </div>
+          </div>
+
+          <div id="brace-ae-esencial" class="hidden col-span-1 flex justify-center text-slate-800">
+            <svg class="w-10 h-60" viewBox="0 0 40 240"><use href="#brace"/></svg>
+          </div>
+
+          <!-- Capa 2: Ambiental y Conceptual -->
+          <div id="ae-esencial" class="hidden col-span-8 space-y-8">
+            <!-- Rama Ambiental -->
+            <div class="grid grid-cols-8 items-center gap-2">
+              <div class="col-span-3">
+                <div onclick="toggleLayerAE('ae-ambiental')" class="node amb tip">
+                  <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 2A · Clic</span>
+                  <span class="font-display font-bold text-base block leading-tight">Modelo Ambiental</span>
+                  <span id="badge-ae-ambiental" class="text-[11px] text-oag-blue font-semibold">+ Ver DD, DC, LA</span>
+                  <div class="tt l"><b>¿Cómo hacer el Modelo Ambiental?</b>Delimita la frontera entre el sistema y los agentes externos mediante DD, DC y LA.</div>
+                </div>
+              </div>
+              <div id="brace-ae-ambiental" class="hidden col-span-1 flex justify-center text-oag-blue">
+                <svg class="w-8 h-32" viewBox="0 0 40 240"><use href="#brace"/></svg>
+              </div>
+              <div id="ae-ambiental" class="hidden col-span-4 space-y-2">
+                <div id="leaf-dd" onclick="openAE('dd')" class="leaf tip">
+                  <div><strong class="font-display">DD</strong> <span class="text-xs opacity-80">(Declaración de Datos)</span></div>
+                  <span class="text-xs font-bold">Ver →</span>
+                  <div class="tt"><b>DD · Declaración de Datos</b>Define el propósito principal del sistema, sus límites y responsabilidades.</div>
+                </div>
+                <div id="leaf-dc" onclick="openAE('dc')" class="leaf on tip">
+                  <div><strong class="font-display">DC</strong> <span class="text-xs opacity-80">(Diagrama de Contexto)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DC · Diagrama de Contexto</b>Muestra el sistema como un proceso único interactuando con entidades externas.</div>
+                </div>
+                <div id="leaf-la" onclick="openAE('la')" class="leaf tip">
+                  <div><strong class="font-display">LA</strong> <span class="text-xs opacity-80">(Lista de Acontecimientos)</span></div>
+                  <span class="text-xs font-bold">Ver →</span>
+                  <div class="tt"><b>LA · Lista de Acontecimientos</b>Enumera los eventos externos a los que el sistema debe responder.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rama Conceptual -->
+            <div class="grid grid-cols-8 items-center gap-2">
+              <div class="col-span-3">
+                <div onclick="toggleLayerAE('ae-conceptual')" class="node con tip">
+                  <span class="text-[10px] font-bold uppercase text-oag-red block">Capa 2B · Clic</span>
+                  <span class="font-display font-bold text-base block leading-tight">Modelo Conceptual</span>
+                  <span id="badge-ae-conceptual" class="text-[11px] text-oag-red font-semibold">+ Ver DFD, DERE</span>
+                  <div class="tt l"><b>¿Cómo hacer el Modelo Conceptual?</b>Describe el comportamiento interno y la estructura de datos del sistema (DFD y DERE).</div>
+                </div>
+              </div>
+              <div id="brace-ae-conceptual" class="hidden col-span-1 flex justify-center text-oag-red">
+                <svg class="w-8 h-24" viewBox="0 0 40 240"><use href="#brace"/></svg>
+              </div>
+              <div id="ae-conceptual" class="hidden col-span-4 space-y-2">
+                <div id="leaf-dfd" onclick="openAE('dfd')" class="leaf con tip">
+                  <div><strong class="font-display">DFD</strong> <span class="text-xs opacity-80">(DFD Nivel 1)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DFD · Diagrama de Flujo de Datos</b>Descompone el sistema en procesos, flujos de datos y almacenes (D1-D5).</div>
+                </div>
+                <div id="leaf-dere" onclick="openAE('dere')" class="leaf con tip">
+                  <div><strong class="font-display">DERE</strong> <span class="text-xs opacity-80">(Entidad Relación)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DERE · Entidad Relación</b>Modela entidades, atributos y cardinalidades del dominio de inventarios.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor dinámico del apartado seleccionado -->
+  <div id="ae-content" class="card">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <span id="ae-tag" class="badge bg-oag-blue text-white">Modelo Ambiental</span>
+        <h3 id="ae-title" class="font-display font-black text-2xl text-slate-900 mt-1">DC · Diagrama de Contexto (DFD Nivel 0)</h3>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openAE('dd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DD</button>
+        <button onclick="openAE('dc')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DC</button>
+        <button onclick="openAE('la')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">LA</button>
+        <button onclick="openAE('dfd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-red">DFD</button>
+        <button onclick="openAE('dere')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-red">DERE</button>
+      </div>
+    </div>
+    <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
+    <div id="ae-body" class="bg-white rounded-2xl p-4 border border-slate-200 text-center">
+      <img src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'])" alt="Diagrama de Contexto (DFD Nivel 0)" class="max-w-full h-auto mx-auto rounded-xl">
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VISTA 4: DISEÑO ORIENTADO A OBJETOS (CON CASOS DE USO, CLASES Y ÁRBOL DE PROBLEMAS) -->
+<section id="tab-parte3" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+
+  <!-- Selector superior con 3 botones: Casos de Uso, Clases y Árbol de Problemas -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <button id="uml-btn-1" onclick="selectUML(1)" class="ucard on">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Casos de Uso</span>
+    </button>
+    <button id="uml-btn-2" onclick="selectUML(2)" class="ucard">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Clases</span>
+    </button>
+    <button id="uml-btn-3" onclick="selectUML(3)" class="ucard">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagnóstico</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Árbol de Problemas</span>
+    </button>
+  </div>
+
+  <!-- Panel principal -->
+  <div class="card">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Columna izquierda: Imagen del diagrama -->
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h2 id="p3-title" class="font-display font-black text-2xl sm:text-3xl text-slate-900">Casos de Uso del Sistema</h2>
+          <span id="p3-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow">Vista Funcional</span>
+        </div>
+        <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
+
+        <div id="p3-image-container" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-inner text-center">
+          <img id="p3-img" src="Imagenes/CasosUsoUML.png" onerror="tryNextImg(this,['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'])" alt="Diagrama UML" class="max-w-full h-auto mx-auto rounded-xl">
+        </div>
+      </div>
+
+      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio (SIN NÚMEROS) -->
+      <div class="lg:col-span-4 space-y-4">
+        <div>
+          <span id="p3-side-tag" class="text-xs font-bold text-oag-blue block">Ficha de modelado OO</span>
+          <h3 id="p3-side-title" class="font-display font-black text-xl text-slate-900">Elementos del Dominio</h3>
+        </div>
+
+        <div id="p3-domain-list" class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">Actor: Encargado</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Registrar entrada</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Consultar stock</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Registrar salida a producción</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Gestionar cotizaciones y proveedores</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+<!-- VISTA 5: SISTEMA FUNCIONAL DE INVENTARIOS (BACKEND + ROLES) -->
+<section id="tab-sistema" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+
+  <!-- Banner de mensajes / notificaciones -->
+  <div id="sys-toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold text-white transition-all"></div>
+
+  <!-- VISTA NO AUTENTICADA: LOGIN -->
+  <div id="sys-login-view" class="max-w-md mx-auto">
+    <div class="card border-t-4 border-t-oag-orange space-y-6">
+      <div class="text-center space-y-2">
+        <span class="badge bg-oag-blue text-white uppercase tracking-wider">Acceso al Sistema · RBAC</span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900">Iniciar <span class="grad">Sesión</span></h2>
+        <p class="text-xs text-slate-500">Oruro Artes Gráficas S.R.L. · Control de Inventarios</p>
+      </div>
+
+      <form id="sys-login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Usuario o Correo</label>
+          <input id="login-user" type="text" required placeholder="Ej. admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña</label>
+          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue">
+        </div>
+        <div id="login-error" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400 text-red-700 text-xs font-semibold"></div>
+        <button type="submit" class="btn btn-blue w-full">Ingresar al Sistema</button>
+      </form>
+
+      <div class="pt-4 border-t border-slate-200 space-y-2">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center">Accesos rápidos de prueba por Rol</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="fillDemoLogin('admin','admin123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-oag-blue hover:border-oag-blue">ADMIN</button>
+          <button type="button" onclick="fillDemoLogin('encargado','encargado123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-emerald-700 hover:border-emerald-500">ENCARGADO</button>
+          <button type="button" onclick="fillDemoLogin('produccion','produccion123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-amber-700 hover:border-amber-500">PRODUCCIÓN</button>
+          <button type="button" onclick="fillDemoLogin('ventas','ventas123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-oag-red hover:border-oag-red">VENTAS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISTA AUTENTICADA: PANEL OPERATIVO -->
+  <div id="sys-app-view" class="hidden space-y-6">
+
+    <!-- Cabecera de sesión -->
+    <div class="card !p-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-oag-blue to-oag-dark text-white flex items-center justify-center font-display font-black text-lg shadow" id="sys-avatar">A</div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="sys-user-name" class="font-display font-extrabold text-lg text-slate-900">Usuario</h2>
+            <span id="sys-user-role" class="px-3 py-0.5 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-[11px] font-bold shadow">ROL</span>
+          </div>
+          <p id="sys-user-meta" class="text-xs text-slate-500">@usuario · Sesión activa con JWT</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="refreshCurrentSysTab()" class="px-4 py-2 rounded-xl bg-white/80 border border-slate-300 text-xs font-bold text-slate-700 hover:border-oag-blue">Actualizar</button>
+        <button onclick="handleLogout()" class="btn btn-red !py-2 !px-4 !text-xs">Cerrar sesión</button>
+      </div>
+    </div>
+
+    <!-- Navegación interna por módulos según Rol -->
+    <div id="sys-subnav" class="flex flex-wrap gap-2"></div>
+
+    <!-- SUB 1: DASHBOARD & ALERTAS -->
+    <div id="sys-panel-dashboard" class="sys-panel space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="sys-kpis"></div>
+      <div class="card">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-oag-red">Control de Reposición</span>
+            <h3 class="font-display font-black text-xl text-slate-900">Alertas de Stock Mínimo</h3>
+          </div>
+          <span id="sys-alert-count" class="badge bg-red-500/15 text-oag-red">0 alertas</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-oag-dark text-white">
+              <tr><th class="px-4 py-3">Código</th><th class="px-4 py-3">Ítem</th><th class="px-4 py-3">Almacén / Tipo</th><th class="px-4 py-3">Stock Actual</th><th class="px-4 py-3">Stock Mínimo</th></tr>
+            </thead>
+            <tbody id="sys-alerts-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 2: MOVIMIENTOS -->
+    <div id="sys-panel-movimientos" class="sys-panel hidden space-y-6">
+      <div class="card">
+        <h3 class="font-display font-black text-xl text-slate-900 mb-4">Registrar <span class="grad">Movimiento</span></h3>
+        <form onsubmit="submitMovimiento(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tipo de Movimiento</label>
+            <select id="mov-tipo" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+              <option value="ENTRADA">ENTRADA (Ingreso)</option>
+              <option value="SALIDA_PRODUCCION">SALIDA A PRODUCCIÓN</option>
+              <option value="SALIDA_CLIENTE">SALIDA A CLIENTE</option>
+              <option value="AJUSTE">AJUSTE DE STOCK</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Almacén</label>
+            <select id="mov-almacen" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Tipo de Ítem</label>
+            <select id="mov-item-tipo" onchange="toggleMovItemSelector()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+              <option value="material">Material / Insumo (Almacén 1)</option>
+              <option value="producto">Producto Terminado (Almacén 2)</option>
+            </select>
+          </div>
+          <div id="mov-material-wrap">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Material</label>
+            <select id="mov-material" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+          </div>
+          <div id="mov-producto-wrap" class="hidden">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Producto</label>
+            <select id="mov-producto" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Cantidad</label>
+            <input id="mov-cantidad" type="number" step="0.01" min="0.01" required placeholder="Ej. 10" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Documento / Referencia</label>
+            <input id="mov-ref" type="text" placeholder="Ej. OT-2026-014 / FAC-101" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 mb-1">Observación</label>
+            <input id="mov-obs" type="text" placeholder="Detalle del ingreso o salida..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+          </div>
+          <div class="flex items-end">
+            <button type="submit" class="btn btn-blue w-full">Guardar Movimiento</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 class="font-display font-black text-xl text-slate-900 mb-4">Historial de Movimientos</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-oag-dark text-white">
+              <tr><th class="px-3 py-3">Fecha</th><th class="px-3 py-3">Tipo</th><th class="px-3 py-3">Ítem</th><th class="px-3 py-3">Cant.</th><th class="px-3 py-3">Almacén</th><th class="px-3 py-3">Verificado por</th><th class="px-3 py-3">Ref.</th></tr>
+            </thead>
+            <tbody id="sys-mov-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 3: MATERIALES Y CATEGORÍAS -->
+    <div id="sys-panel-materiales" class="sys-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div id="sys-form-material-wrap" class="card lg:col-span-1 space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Nuevo Material</h3>
+          <form onsubmit="submitMaterial(event)" class="space-y-3 text-sm">
+            <input id="mat-codigo" required placeholder="Código (ej. MAT-010)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="mat-nombre" required placeholder="Nombre del material" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <select id="mat-categoria" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="mat-unidad" required placeholder="Unidad (resma, kg)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+              <input id="mat-stock" type="number" step="0.01" value="0" placeholder="Stock inicial" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            </div>
+            <input id="mat-min" type="number" step="0.01" value="10" placeholder="Stock mínimo" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <button type="submit" class="btn btn-blue w-full">Registrar Material</button>
+          </form>
+          <hr class="border-slate-200">
+          <form onsubmit="submitCategoria(event)" class="space-y-2 text-sm">
+            <span class="text-xs font-bold text-slate-500 block">Nueva Categoría</span>
+            <div class="flex gap-2">
+              <input id="cat-nombre" required placeholder="Ej. Barnices" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-oag-orange text-white font-bold text-xs">+</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card lg:col-span-2">
+          <h3 class="font-display font-black text-xl text-slate-900 mb-4">Catálogo de Materiales (Almacén 1)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-oag-dark text-white">
+                <tr><th class="px-3 py-3">Código</th><th class="px-3 py-3">Material</th><th class="px-3 py-3">Categoría</th><th class="px-3 py-3">Stock</th><th class="px-3 py-3">Mínimo</th><th class="px-3 py-3">Estado</th></tr>
+              </thead>
+              <tbody id="sys-mat-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 4: PROVEEDORES, PAQUETES Y FACTURAS -->
+    <div id="sys-panel-proveedores" class="sys-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Registrar Proveedor</h3>
+          <form onsubmit="submitProveedor(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input id="prov-nit" required placeholder="NIT" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="prov-razon" required placeholder="Razón Social" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="prov-contacto" placeholder="Persona de contacto" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="prov-tel" placeholder="Teléfono" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <button type="submit" class="btn btn-blue sm:col-span-2">Guardar Proveedor</button>
+          </form>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">NIT</th><th class="px-3 py-2">Razón Social</th><th class="px-3 py-2">Teléfono</th></tr></thead>
+              <tbody id="sys-prov-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Registrar Factura de Compra</h3>
+          <form onsubmit="submitFactura(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <input id="fac-num" required placeholder="N.º Factura (ej. FAC-2026-200)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <select id="fac-prov" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+            <select id="fac-paq" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+            <input id="fac-fecha" type="date" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="fac-cant" type="number" min="1" value="1" required placeholder="Cantidad paquetes" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="fac-precio" type="number" step="0.01" min="0" required placeholder="Precio por paquete (Bs)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <button type="submit" class="btn btn-blue sm:col-span-2">Emitir Factura</button>
+          </form>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">N.º</th><th class="px-3 py-2">Proveedor</th><th class="px-3 py-2">Fecha</th><th class="px-3 py-2">Total (Bs)</th><th class="px-3 py-2">Estado</th></tr></thead>
+              <tbody id="sys-fac-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 5: PRODUCTOS, CLIENTES, COTIZACIONES Y PAQUETES -->
+    <div id="sys-panel-comercial" class="sys-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="card space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Productos Terminados (Almacén 2)</h3>
+          <form id="sys-form-prod" onsubmit="submitProducto(event)" class="grid grid-cols-2 gap-2 text-sm">
+            <input id="prod-codigo" required placeholder="Código (PROD-010)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="prod-nombre" required placeholder="Nombre producto" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="prod-precio" type="number" step="0.01" required placeholder="Precio unit. (Bs)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="prod-stock" type="number" value="0" placeholder="Stock inicial" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <button type="submit" class="btn btn-blue col-span-2">Registrar Producto</button>
+          </form>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Producto</th><th class="px-3 py-2">Precio</th><th class="px-3 py-2">Stock</th></tr></thead>
+              <tbody id="sys-prod-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Cotizaciones a Clientes</h3>
+          <form id="sys-form-cot" onsubmit="submitCotizacion(event)" class="grid grid-cols-2 gap-2 text-sm">
+            <input id="cot-codigo" required placeholder="Código (COT-2026-010)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <select id="cot-cliente" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+            <select id="cot-producto" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+            <input id="cot-cant" type="number" min="1" value="100" required placeholder="Cantidad" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="cot-plazo" type="date" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="cot-obs" placeholder="Observaciones" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <button type="submit" class="btn btn-blue col-span-2">Generar Cotización</button>
+          </form>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs text-left">
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Cliente</th><th class="px-3 py-2">Plazo</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">Estado</th></tr></thead>
+              <tbody id="sys-cot-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card space-y-4">
+        <h3 class="font-display font-black text-lg text-slate-900">Paquetes de Producto y Entregas a Clientes</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código Paquete</th><th class="px-3 py-2">Cliente</th><th class="px-3 py-2">Cant. Total</th><th class="px-3 py-2">Cant. Dejada</th><th class="px-3 py-2">Fecha Entrega</th><th class="px-3 py-2">Estado</th></tr></thead>
+            <tbody id="sys-paqprod-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 6: USUARIOS Y ROLES (SOLO ADMIN) -->
+    <div id="sys-panel-usuarios" class="sys-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="card lg:col-span-1 space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Nuevo Usuario</h3>
+          <form onsubmit="submitUsuario(event)" class="space-y-3 text-sm">
+            <input id="usr-nombre" required placeholder="Nombre completo" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="usr-username" required placeholder="Username (ej. jlopez)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="usr-email" type="email" required placeholder="Correo electrónico" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="usr-pass" type="password" required placeholder="Contraseña inicial" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <select id="usr-rol" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
+            <button type="submit" class="btn btn-blue w-full">Crear Usuario</button>
+          </form>
+        </div>
+
+        <div class="card lg:col-span-2">
+          <h3 class="font-display font-black text-xl text-slate-900 mb-4">Gestión de Usuarios y Roles</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-oag-dark text-white">
+                <tr><th class="px-3 py-3">Nombre</th><th class="px-3 py-3">Usuario</th><th class="px-3 py-3">Rol</th><th class="px-3 py-3">Estado</th><th class="px-3 py-3">Acción</th></tr>
+              </thead>
+              <tbody id="sys-usr-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+</main>
+
+<script>
+// Función inteligente para probar nombres alternativos si una imagen no carga a la primera
+function tryNextImg(imgEl, candidates){
+  if(!candidates || candidates.length === 0){
+    const failedSrc = imgEl.getAttribute('src');
+    imgEl.outerHTML = `<div class="p-6 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs text-left">
+      <strong class="block text-sm mb-1">No se encontró la imagen en la ruta:</strong>
+      <code class="px-2 py-0.5 rounded bg-amber-100 font-mono">${failedSrc}</code>
+    </div>`;
+    return;
+  }
+  const next = candidates[0];
+  const rest = candidates.slice(1);
+  imgEl.onerror = function(){ tryNextImg(imgEl, rest); };
+  imgEl.src = next;
+}
+
+// Tema oscuro / claro
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.classList.toggle('dark');
+  try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.setAttribute('aria-pressed',dark?'true':'false');
+}
+
+function toggleMobileMenu(){
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+// Navegación principal
+function showMainTab(tab){
+  ['portada','parte1','estructural','parte3','sistema'].forEach(t=>{
+    const sec=document.getElementById('tab-'+t);
+    const nav=document.getElementById('nav-'+t);
+    if(sec)sec.classList.toggle('hidden',t!==tab);
+    if(nav){
+      nav.classList.toggle('nav-item-active',t===tab);
+      nav.classList.toggle('nav-item-inactive',t!==tab);
+    }
+  });
+  if(tab==='sistema') initSistema();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Subsecciones de Generalidades
+function openPart1Sub(idx){
+  showMainTab('parte1');
+  for(let i=1;i<=9;i++){
+    const el=document.getElementById('p1-sub-'+i);
+    if(el)el.classList.toggle('hidden',i!==idx);
+  }
+}
+
+// Migas de pan dinámicas
+document.querySelectorAll('.crumbs').forEach(c=>{
+  const label=c.getAttribute('data-c');
+  c.innerHTML=`<a href="#" onclick="showMainTab('portada');return false;">Portada</a><i>/</i><a href="#" onclick="openPart1Sub(1);return false;">Generalidades</a><i>/</i><b>${label}</b>`;
+});
+
+// Despliegue por capas en Análisis Estructural
+function toggleLayerAE(id){
+  const layer=document.getElementById(id);
+  const brace=document.getElementById('brace-'+id);
+  const badge=document.getElementById('badge-'+id);
+  if(!layer)return;
+  const hidden=layer.classList.toggle('hidden');
+  if(brace)brace.classList.toggle('hidden',hidden);
+  if(badge){
+    if(id==='ae-esencial')badge.textContent=hidden?'+ Desplegar ramas':'− Contraer ramas';
+    if(id==='ae-ambiental')badge.textContent=hidden?'+ Ver DD, DC, LA':'− Ocultar DD, DC, LA';
+    if(id==='ae-conceptual')badge.textContent=hidden?'+ Ver DFD, DERE':'− Ocultar DFD, DERE';
+  }
+}
+
+function toggleAllAE(){
+  const root=document.getElementById('ae-esencial');
+  const open=root&&root.classList.contains('hidden');
+  ['ae-esencial','ae-ambiental','ae-conceptual'].forEach(id=>{
+    const l=document.getElementById(id);
+    const b=document.getElementById('brace-'+id);
+    if(l)l.classList.toggle('hidden',!open);
+    if(b)b.classList.toggle('hidden',!open);
+  });
+}
+
+// Contenido dinámico de Análisis Estructural
+const aeData={
+  dd:{
+    tag:'Modelo Ambiental',
+    title:'DD · Declaración de Datos y Propósitos',
+    desc:'Definición del alcance y propósito esencial del sistema de inventarios.',
+    html:`<div class="text-left p-4 space-y-2 text-sm text-slate-700"><p><strong>Propósito:</strong> Administrar de forma centralizada las existencias de materias primas e insumos (Almacén 1) y productos terminados (Almacén 2) de Oruro Artes Gráficas S.R.L., registrando entradas, salidas, alertas de stock mínimo y cotizaciones de proveedores habituales.</p></div>`
+  },
+  dc:{
+    tag:'Modelo Ambiental',
+    title:'DC · Diagrama de Contexto (DFD Nivel 0)',
+    desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
+    html:`<img src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'])" alt="Diagrama de Contexto (DFD Nivel 0)" class="max-w-full h-auto mx-auto rounded-xl">`
+  },
+  la:{
+    tag:'Modelo Ambiental',
+    title:'LA · Lista de Acontecimientos',
+    desc:'Eventos externos que disparan respuestas dentro del sistema de inventarios.',
+    html:`<ul class="text-left p-4 space-y-2 text-sm text-slate-700 list-disc pl-6"><li>El proveedor envía cotización de materias primas o insumos.</li><li>El encargado registra el ingreso de materiales al Almacén 1.</li><li>Producción solicita insumos mediante Orden de Trabajo.</li><li>Se registra el ingreso de productos terminados al Almacén 2.</li><li>Se consulta el stock disponible y alertas de reposición.</li></ul>`
+  },
+  dfd:{
+    tag:'Modelo Conceptual',
+    title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
+    desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
+    html:`<img src="Imagenes/Nivel1.png" onerror="tryNextImg(this,['Imagenes/nivel1.png','Imagenes/Nivel1.jpg','Imagenes/Nivel1.jpeg','Imagenes/Nivel1.PNG'])" alt="DFD Nivel 1" class="max-w-full h-auto mx-auto rounded-xl">`
+  },
+  dere:{
+    tag:'Modelo Conceptual',
+    title:'DERE · Diagrama Entidad Relación Extendido',
+    desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
+    html:`<img src="Imagenes/DERE.png" onerror="tryNextImg(this,['Imagenes/dere.png','Imagenes/DERE.jpg','Imagenes/DERE.png'])" alt="DERE" class="max-w-full h-auto mx-auto rounded-xl">`
+  }
+};
+
+function openAE(key){
+  showMainTab('estructural');
+  const ess=document.getElementById('ae-esencial');
+  if(ess&&ess.classList.contains('hidden'))toggleLayerAE('ae-esencial');
+  if(['dd','dc','la'].includes(key)){
+    const amb=document.getElementById('ae-ambiental');
+    if(amb&&amb.classList.contains('hidden'))toggleLayerAE('ae-ambiental');
+  }
+  if(['dfd','dere'].includes(key)){
+    const con=document.getElementById('ae-conceptual');
+    if(con&&con.classList.contains('hidden'))toggleLayerAE('ae-conceptual');
+  }
+
+  ['dd','dc','la','dfd','dere'].forEach(k=>{
+    const el=document.getElementById('leaf-'+k);
+    if(el)el.classList.toggle('on',k===key);
+  });
+
+  const item=aeData[key];
+  if(!item)return;
+  document.getElementById('ae-tag').textContent=item.tag;
+  document.getElementById('ae-title').textContent=item.title;
+  document.getElementById('ae-desc').textContent=item.desc;
+  document.getElementById('ae-body').innerHTML=item.html;
+  document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Selector de la tercera parte: Casos de Uso, Clases y Árbol de Problemas
+const umlData={
+  1:{
+    title:'Casos de Uso del Sistema',
+    badge:'Vista Funcional',
+    subtitle:'Interacciones entre actores y casos de uso.',
+    img:'Imagenes/CasosUsoUML.png',
+    fallbacks:['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'],
+    sideTag:'Ficha de modelado OO',
+    sideTitle:'Elementos del Dominio',
+    items:[
+      'Actor: Encargado',
+      'CU: Registrar entrada',
+      'CU: Consultar stock',
+      'CU: Registrar salida a producción',
+      'CU: Gestionar cotizaciones y proveedores'
+    ]
+  },
+  2:{
+    title:'Diagrama de Clases UML',
+    badge:'Vista Estructural OO',
+    subtitle:'Clases del dominio, atributos, operaciones y relaciones.',
+    img:'Imagenes/UML.png',
+    fallbacks:['Imagenes/uml.png','Imagenes/ClasesUML.png','Imagenes/UML.jpg'],
+    sideTag:'Ficha de modelado OO',
+    sideTitle:'Elementos del Dominio',
+    items:[
+      'Clase: Material / Insumo',
+      'Clase: Almacén (Materia Prima y Producto Terminado)',
+      'Clase: MovimientoInventario',
+      'Clase: Proveedor y Cotización',
+      'Clase: OrdenTrabajo'
+    ]
+  },
+  3:{
+    title:'Árbol de Problemas',
+    badge:'Diagnóstico Causal',
+    subtitle:'Relación entre causas raíz, problema central y efectos en Oruro Artes Gráficas S.R.L.',
+    img:'Imagenes/ArbolProblemas.png',
+    fallbacks:['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg','Imagenes/Arbol.png'],
+    sideTag:'Análisis de Causa y Efecto',
+    sideTitle:'Componentes del Árbol',
+    items:[
+      'Problema Central: Deficiente control y seguimiento de inventarios',
+      'Causa: Registros manuales en planillas dispersas',
+      'Causa: Ausencia de alertas de stock mínimo',
+      'Efecto: Desfase en reposición de materias primas',
+      'Efecto: Dificultad al comparar cotizaciones de proveedores'
+    ]
+  }
+};
+
+function selectUML(num){
+  [1,2,3].forEach(n=>{
+    const btn=document.getElementById('uml-btn-'+n);
+    if(btn)btn.classList.toggle('on',n===num);
+  });
+  const data=umlData[num];
+  if(!data)return;
+  document.getElementById('p3-title').textContent=data.title;
+  document.getElementById('p3-badge').textContent=data.badge;
+  document.getElementById('p3-subtitle').textContent=data.subtitle;
+  document.getElementById('p3-side-tag').textContent=data.sideTag;
+  document.getElementById('p3-side-title').textContent=data.sideTitle;
+
+  const container = document.getElementById('p3-image-container');
+  container.innerHTML = `<img id="p3-img" src="${data.img}" alt="${data.title}" class="max-w-full h-auto mx-auto rounded-xl">`;
+  const imgEl = document.getElementById('p3-img');
+  imgEl.onerror = function(){ tryNextImg(imgEl, data.fallbacks); };
+
+  document.getElementById('p3-domain-list').innerHTML=data.items.map(txt=>`
+    <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+      <span class="text-sm font-medium text-slate-700">${txt}</span>
+    </div>
+  `).join('');
+}
+
+// Animación reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// =========================================================================
+// MÓDULO INTEGRADO: CONEXIÓN AL BACKEND OAG (JWT + ROLES + 13 ENTIDADES)
+// =========================================================================
+const API_URL = (location.protocol === 'http:' || location.protocol === 'https:') && location.port === '3000'
+  ? '/api'
+  : 'http://localhost:3000/api';
+
+let sysUser = null;
+let sysCurrentTab = 'dashboard';
+let sysCache = { almacenes: [], materiales: [], productos: [], clientes: [], proveedores: [], paquetesProv: [], roles: [] };
+
+function sysNotify(msg, isErr = false) {
+  const el = document.getElementById('sys-toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold text-white ${isErr ? 'bg-oag-red' : 'bg-emerald-600'}`;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+async function apiFetch(endpoint, options = {}) {
+  const token = localStorage.getItem('oag_token');
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (token) headers['Authorization'] = `Bearer ${token}`;
+
+  const res = await fetch(API_URL + endpoint, { ...options, headers });
+  const json = await res.json().catch(() => ({ ok: false, message: 'Respuesta inválida del servidor' }));
+  if (!res.ok || !json.ok) {
+    if (res.status === 401) {
+      localStorage.removeItem('oag_token');
+      sysUser = null;
+    }
+    throw new Error(json.message || 'Error en la petición');
+  }
+  return json;
+}
+
+function fillDemoLogin(u, p) {
+  document.getElementById('login-user').value = u;
+  document.getElementById('login-pass').value = p;
+}
+
+async function initSistema() {
+  const token = localStorage.getItem('oag_token');
+  if (!token) {
+    renderAuthState(false);
+    return;
+  }
+  try {
+    const res = await apiFetch('/auth/me');
+    sysUser = res.data;
+    renderAuthState(true);
+    buildRoleNavigation();
+    openSysPanel('dashboard');
+  } catch (err) {
+    renderAuthState(false);
+  }
+}
+
+function renderAuthState(loggedIn) {
+  document.getElementById('sys-login-view').classList.toggle('hidden', loggedIn);
+  document.getElementById('sys-app-view').classList.toggle('hidden', !loggedIn);
+  if (loggedIn && sysUser) {
+    document.getElementById('sys-user-name').textContent = sysUser.nombre_completo;
+    document.getElementById('sys-user-role').textContent = sysUser.rol;
+    document.getElementById('sys-user-meta').textContent = `@${sysUser.username} · ${sysUser.email}`;
+    document.getElementById('sys-avatar').textContent = (sysUser.nombre_completo || 'U')[0].toUpperCase();
+  }
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  const errBox = document.getElementById('login-error');
+  errBox.classList.add('hidden');
+  try {
+    const username = document.getElementById('login-user').value.trim();
+    const password = document.getElementById('login-pass').value;
+    const res = await apiFetch('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password })
+    });
+    localStorage.setItem('oag_token', res.data.token);
+    sysNotify(`Bienvenido, ${res.data.user.nombre_completo}`);
+    await initSistema();
+  } catch (err) {
+    errBox.textContent = err.message + ' (Asegúrate de haber iniciado "npm start" en el backend)';
+    errBox.classList.remove('hidden');
+  }
+}
+
+function handleLogout() {
+  localStorage.removeItem('oag_token');
+  sysUser = null;
+  renderAuthState(false);
+  sysNotify('Sesión cerrada');
+}
+
+function buildRoleNavigation() {
+  const role = sysUser.rol;
+  const tabs = [
+    { id: 'dashboard', label: 'Dashboard y Alertas', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
+    { id: 'movimientos', label: 'Movimientos', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
+    { id: 'materiales', label: 'Materiales (Alm. 1)', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION'] },
+    { id: 'proveedores', label: 'Proveedores y Facturas', roles: ['ADMIN', 'ENCARGADO'] },
+    { id: 'comercial', label: 'Productos y Cotizaciones', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
+    { id: 'usuarios', label: 'Usuarios y Roles', roles: ['ADMIN'] }
+  ].filter(t => t.roles.includes(role));
+
+  document.getElementById('sys-subnav').innerHTML = tabs.map(t => `
+    <button id="sys-btn-${t.id}" onclick="openSysPanel('${t.id}')" class="pill-nav nav-item-inactive bg-white/70 border border-slate-200">${t.label}</button>
+  `).join('');
+}
+
+async function openSysPanel(panelId) {
+  sysCurrentTab = panelId;
+  document.querySelectorAll('.sys-panel').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById('sys-panel-' + panelId);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('#sys-subnav button').forEach(b => {
+    const active = b.id === 'sys-btn-' + panelId;
+    b.classList.toggle('nav-item-active', active);
+    b.classList.toggle('nav-item-inactive', !active);
+  });
+
+  await refreshCurrentSysTab();
+}
+
+async function refreshCurrentSysTab() {
+  try {
+    if (sysCurrentTab === 'dashboard') await loadDashboard();
+    if (sysCurrentTab === 'movimientos') await loadMovimientos();
+    if (sysCurrentTab === 'materiales') await loadMateriales();
+    if (sysCurrentTab === 'proveedores') await loadProveedores();
+    if (sysCurrentTab === 'comercial') await loadComercial();
+    if (sysCurrentTab === 'usuarios') await loadUsuarios();
+  } catch (err) {
+    sysNotify(err.message, true);
+  }
+}
+
+async function loadDashboard() {
+  const { data } = await apiFetch('/almacenes/dashboard');
+  const m = data.resumen.almacen1_materiales;
+  const p = data.resumen.almacen2_productos;
+
+  document.getElementById('sys-kpis').innerHTML = `
+    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALMACÉN 1 · INSUMOS</span><div class="font-display font-black text-3xl text-oag-blue mt-1">${m.total_materiales}</div><span class="text-xs text-slate-500">Unidades: ${m.unidades_materiales}</span></div>
+    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALMACÉN 2 · PRODUCTOS</span><div class="font-display font-black text-3xl text-emerald-600 mt-1">${p.total_productos}</div><span class="text-xs text-slate-500">Unidades: ${p.unidades_productos}</span></div>
+    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALERTAS DE STOCK</span><div class="font-display font-black text-3xl text-oag-red mt-1">${data.alertas.length}</div><span class="text-xs text-slate-500">Ítems bajo stock mínimo</span></div>
+    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">COTIZACIONES PEND.</span><div class="font-display font-black text-3xl text-oag-orange mt-1">${data.resumen.cotizaciones_pendientes}</div><span class="text-xs text-slate-500">Movimientos: ${data.resumen.total_movimientos}</span></div>
+  `;
+
+  document.getElementById('sys-alert-count').textContent = `${data.alertas.length} alertas`;
+  document.getElementById('sys-alerts-tbody').innerHTML = data.alertas.length
+    ? data.alertas.map(a => `
+        <tr>
+          <td class="px-4 py-2.5 font-mono font-bold">${a.codigo}</td>
+          <td class="px-4 py-2.5 font-semibold">${a.nombre}</td>
+          <td class="px-4 py-2.5 text-xs">${a.tipo}</td>
+          <td class="px-4 py-2.5 font-bold text-oag-red">${a.stock_actual} ${a.unidad_medida}</td>
+          <td class="px-4 py-2.5">${a.stock_minimo} ${a.unidad_medida}</td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="5" class="px-4 py-6 text-center text-emerald-600 font-bold">Todo el inventario se encuentra sobre el stock mínimo.</td></tr>';
+}
+
+function toggleMovItemSelector() {
+  const tipo = document.getElementById('mov-item-tipo').value;
+  document.getElementById('mov-material-wrap').classList.toggle('hidden', tipo !== 'material');
+  document.getElementById('mov-producto-wrap').classList.toggle('hidden', tipo !== 'producto');
+}
+
+async function loadMovimientos() {
+  const [almRes, matRes, prodRes, movRes] = await Promise.all([
+    apiFetch('/almacenes'),
+    apiFetch('/materiales'),
+    apiFetch('/productos'),
+    apiFetch('/movimientos')
+  ]);
+  sysCache.almacenes = almRes.data;
+  sysCache.materiales = matRes.data;
+  sysCache.productos = prodRes.data;
+
+  document.getElementById('mov-almacen').innerHTML = sysCache.almacenes.map(a => `<option value="${a.id_almacen}">${a.nombre}</option>`).join('');
+  document.getElementById('mov-material').innerHTML = sysCache.materiales.map(m => `<option value="${m.id_material}">${m.codigo} - ${m.nombre} (Stock: ${m.stock_actual})</option>`).join('');
+  document.getElementById('mov-producto').innerHTML = sysCache.productos.map(p => `<option value="${p.id_producto}">${p.codigo} - ${p.nombre} (Stock: ${p.stock_actual})</option>`).join('');
+
+  document.getElementById('sys-mov-tbody').innerHTML = movRes.data.length
+    ? movRes.data.map(mv => `
+        <tr>
+          <td class="px-3 py-2 text-xs">${new Date(mv.fecha_hora).toLocaleString()}</td>
+          <td class="px-3 py-2"><span class="badge ${mv.tipo_movimiento === 'ENTRADA' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-oag-orange/20 text-oag-red'}">${mv.tipo_movimiento}</span></td>
+          <td class="px-3 py-2 font-semibold">${mv.item_nombre || '-'}</td>
+          <td class="px-3 py-2 font-bold">${mv.cantidad || 0}</td>
+          <td class="px-3 py-2 text-xs">${mv.almacen_nombre}</td>
+          <td class="px-3 py-2 text-xs">${mv.usuario_nombre} (${mv.usuario_rol})</td>
+          <td class="px-3 py-2 text-xs">${mv.referencia_doc || '-'}</td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Sin movimientos registrados todavía.</td></tr>';
+}
+
+async function submitMovimiento(e) {
+  e.preventDefault();
+  const itemTipo = document.getElementById('mov-item-tipo').value;
+  const payload = {
+    tipo_movimiento: document.getElementById('mov-tipo').value,
+    id_almacen: Number(document.getElementById('mov-almacen').value),
+    id_material: itemTipo === 'material' ? Number(document.getElementById('mov-material').value) : null,
+    id_producto: itemTipo === 'producto' ? Number(document.getElementById('mov-producto').value) : null,
+    cantidad: Number(document.getElementById('mov-cantidad').value),
+    referencia_doc: document.getElementById('mov-ref').value.trim(),
+    observacion: document.getElementById('mov-obs').value.trim()
+  };
+  try {
+    await apiFetch('/movimientos', { method: 'POST', body: JSON.stringify(payload) });
+    e.target.reset();
+    toggleMovItemSelector();
+    sysNotify('Movimiento registrado y stock actualizado');
+    await loadMovimientos();
+  } catch (err) {
+    sysNotify(err.message, true);
+  }
+}
+
+async function loadMateriales() {
+  const canEdit = ['ADMIN', 'ENCARGADO'].includes(sysUser.rol);
+  document.getElementById('sys-form-material-wrap').classList.toggle('hidden', !canEdit);
+
+  const [catRes, matRes] = await Promise.all([apiFetch('/materiales/categorias'), apiFetch('/materiales')]);
+  document.getElementById('mat-categoria').innerHTML = catRes.data.map(c => `<option value="${c.id_categoria}">${c.nombre}</option>`).join('');
+  document.getElementById('sys-mat-tbody').innerHTML = matRes.data.map(m => {
+    const bajo = Number(m.stock_actual) <= Number(m.stock_minimo);
+    return `
+      <tr>
+        <td class="px-3 py-2.5 font-mono font-bold">${m.codigo}</td>
+        <td class="px-3 py-2.5 font-semibold">${m.nombre}</td>
+        <td class="px-3 py-2.5">${m.categoria_nombre}</td>
+        <td class="px-3 py-2.5 font-bold">${m.stock_actual} ${m.unidad_medida}</td>
+        <td class="px-3 py-2.5">${m.stock_minimo}</td>
+        <td class="px-3 py-2.5"><span class="badge ${bajo ? 'bg-red-500/15 text-oag-red' : 'bg-emerald-500/15 text-emerald-700'}">${bajo ? 'Reponer' : 'Óptimo'}</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function submitMaterial(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/materiales', {
+      method: 'POST',
+      body: JSON.stringify({
+        codigo: document.getElementById('mat-codigo').value.trim(),
+        nombre: document.getElementById('mat-nombre').value.trim(),
+        id_categoria: Number(document.getElementById('mat-categoria').value),
+        unidad_medida: document.getElementById('mat-unidad').value.trim(),
+        stock_actual: Number(document.getElementById('mat-stock').value),
+        stock_minimo: Number(document.getElementById('mat-min').value)
+      })
+    });
+    e.target.reset();
+    sysNotify('Material registrado');
+    await loadMateriales();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function submitCategoria(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/materiales/categorias', {
+      method: 'POST',
+      body: JSON.stringify({ nombre: document.getElementById('cat-nombre').value.trim() })
+    });
+    e.target.reset();
+    sysNotify('Categoría agregada');
+    await loadMateriales();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function loadProveedores() {
+  const [provRes, paqRes, facRes] = await Promise.all([
+    apiFetch('/proveedores'),
+    apiFetch('/proveedores/paquetes'),
+    apiFetch('/proveedores/facturas')
+  ]);
+  document.getElementById('fac-prov').innerHTML = provRes.data.map(p => `<option value="${p.id_proveedor}">${p.razon_social}</option>`).join('');
+  document.getElementById('fac-paq').innerHTML = paqRes.data.map(p => `<option value="${p.id_paquete_prov}">${p.codigo_lote} - ${p.nombre_paquete}</option>`).join('');
+  document.getElementById('fac-fecha').value = new Date().toISOString().slice(0, 10);
+
+  document.getElementById('sys-prov-tbody').innerHTML = provRes.data.map(p => `
+    <tr><td class="px-3 py-2 font-mono">${p.nit}</td><td class="px-3 py-2 font-semibold">${p.razon_social}</td><td class="px-3 py-2">${p.telefono || '-'}</td></tr>
+  `).join('');
+
+  document.getElementById('sys-fac-tbody').innerHTML = facRes.data.map(f => `
+    <tr><td class="px-3 py-2 font-mono font-bold">${f.numero_factura}</td><td class="px-3 py-2">${f.proveedor_nombre}</td><td class="px-3 py-2">${String(f.fecha_emision).slice(0,10)}</td><td class="px-3 py-2 font-bold">Bs ${f.monto_total}</td><td class="px-3 py-2"><span class="badge bg-oag-blue/15 text-oag-blue">${f.estado}</span></td></tr>
+  `).join('');
+}
+
+async function submitProveedor(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/proveedores', {
+      method: 'POST',
+      body: JSON.stringify({
+        nit: document.getElementById('prov-nit').value.trim(),
+        razon_social: document.getElementById('prov-razon').value.trim(),
+        contacto_nombre: document.getElementById('prov-contacto').value.trim(),
+        telefono: document.getElementById('prov-tel').value.trim()
+      })
+    });
+    e.target.reset();
+    sysNotify('Proveedor registrado');
+    await loadProveedores();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function submitFactura(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/proveedores/facturas', {
+      method: 'POST',
+      body: JSON.stringify({
+        numero_factura: document.getElementById('fac-num').value.trim(),
+        id_proveedor: Number(document.getElementById('fac-prov').value),
+        fecha_emision: document.getElementById('fac-fecha').value,
+        detalles: [{
+          id_paquete_prov: Number(document.getElementById('fac-paq').value),
+          cantidad: Number(document.getElementById('fac-cant').value),
+          precio_paquete: Number(document.getElementById('fac-precio').value)
+        }]
+      })
+    });
+    e.target.reset();
+    sysNotify('Factura emitida correctamente');
+    await loadProveedores();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function loadComercial() {
+  const canProd = ['ADMIN', 'ENCARGADO', 'PRODUCCION'].includes(sysUser.rol);
+  const canVentas = ['ADMIN', 'VENTAS'].includes(sysUser.rol);
+  document.getElementById('sys-form-prod').classList.toggle('hidden', !canProd);
+  document.getElementById('sys-form-cot').classList.toggle('hidden', !canVentas);
+
+  const prodRes = await apiFetch('/productos');
+  sysCache.productos = prodRes.data;
+  document.getElementById('sys-prod-tbody').innerHTML = prodRes.data.map(p => `
+    <tr><td class="px-3 py-2 font-mono font-bold">${p.codigo}</td><td class="px-3 py-2 font-semibold">${p.nombre}</td><td class="px-3 py-2">Bs ${p.precio_unitario}</td><td class="px-3 py-2 font-bold">${p.stock_actual}</td></tr>
+  `).join('');
+
+  if (['ADMIN', 'ENCARGADO', 'VENTAS'].includes(sysUser.rol)) {
+    const [cliRes, cotRes, paqRes] = await Promise.all([
+      apiFetch('/clientes'),
+      apiFetch('/clientes/cotizaciones'),
+      apiFetch('/productos/paquetes/lista')
+    ]);
+    document.getElementById('cot-cliente').innerHTML = cliRes.data.map(c => `<option value="${c.id_cliente}">${c.nombre_razon_social}</option>`).join('');
+    document.getElementById('cot-producto').innerHTML = prodRes.data.map(p => `<option value="${p.id_producto}" data-precio="${p.precio_unitario}">${p.nombre} (Bs ${p.precio_unitario})</option>`).join('');
+    document.getElementById('cot-plazo').value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+
+    document.getElementById('sys-cot-tbody').innerHTML = cotRes.data.map(c => `
+      <tr>
+        <td class="px-3 py-2 font-mono font-bold">${c.codigo_cotizacion}</td>
+        <td class="px-3 py-2">${c.cliente_nombre}</td>
+        <td class="px-3 py-2">${String(c.fecha_plazo).slice(0,10)}</td>
+        <td class="px-3 py-2 font-bold">Bs ${c.monto_total}</td>
+        <td class="px-3 py-2"><span class="badge bg-amber-500/20 text-amber-800">${c.estado}</span></td>
+      </tr>
+    `).join('');
+
+    document.getElementById('sys-paqprod-tbody').innerHTML = paqRes.data.map(pq => `
+      <tr>
+        <td class="px-3 py-2 font-mono font-bold">${pq.codigo_paquete}</td>
+        <td class="px-3 py-2">${pq.cliente_nombre}</td>
+        <td class="px-3 py-2">${pq.canti_total}</td>
+        <td class="px-3 py-2 font-bold text-oag-blue">${pq.cant_dejada}</td>
+        <td class="px-3 py-2">${pq.fecha_entrega ? String(pq.fecha_entrega).slice(0,10) : '-'}</td>
+        <td class="px-3 py-2"><span class="badge bg-oag-blue/15 text-oag-blue">${pq.estado_entrega}</span></td>
+      </tr>
+    `).join('');
+  }
+}
+
+async function submitProducto(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/productos', {
+      method: 'POST',
+      body: JSON.stringify({
+        codigo: document.getElementById('prod-codigo').value.trim(),
+        nombre: document.getElementById('prod-nombre').value.trim(),
+        precio_unitario: Number(document.getElementById('prod-precio').value),
+        stock_actual: Number(document.getElementById('prod-stock').value)
+      })
+    });
+    e.target.reset();
+    sysNotify('Producto registrado en Almacén 2');
+    await loadComercial();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function submitCotizacion(e) {
+  e.preventDefault();
+  const sel = document.getElementById('cot-producto');
+  const precio = Number(sel.options[sel.selectedIndex]?.getAttribute('data-precio') || 0);
+  try {
+    await apiFetch('/clientes/cotizaciones', {
+      method: 'POST',
+      body: JSON.stringify({
+        codigo_cotizacion: document.getElementById('cot-codigo').value.trim(),
+        id_cliente: Number(document.getElementById('cot-cliente').value),
+        fecha_emision: new Date().toISOString().slice(0, 10),
+        fecha_plazo: document.getElementById('cot-plazo').value,
+        observaciones: document.getElementById('cot-obs').value.trim(),
+        detalles: [{
+          id_producto: Number(sel.value),
+          cantidad: Number(document.getElementById('cot-cant').value),
+          precio_unitario: precio
+        }]
+      })
+    });
+    e.target.reset();
+    sysNotify('Cotización registrada');
+    await loadComercial();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function loadUsuarios() {
+  const [rolesRes, usrRes] = await Promise.all([apiFetch('/usuarios/roles'), apiFetch('/usuarios')]);
+  sysCache.roles = rolesRes.data;
+  document.getElementById('usr-rol').innerHTML = rolesRes.data.map(r => `<option value="${r.id_rol}">${r.nombre_rol}</option>`).join('');
+
+  document.getElementById('sys-usr-tbody').innerHTML = usrRes.data.map(u => `
+    <tr>
+      <td class="px-3 py-2.5 font-semibold">${u.nombre_completo}</td>
+      <td class="px-3 py-2.5 font-mono text-xs">${u.username}</td>
+      <td class="px-3 py-2.5"><span class="badge bg-oag-blue/15 text-oag-blue">${u.rol}</span></td>
+      <td class="px-3 py-2.5"><span class="badge ${u.estado ? 'bg-emerald-500/15 text-emerald-700' : 'bg-red-500/15 text-oag-red'}">${u.estado ? 'Activo' : 'Inactivo'}</span></td>
+      <td class="px-3 py-2.5">
+        <button onclick="toggleUsuarioEstado(${u.id_usuario}, ${u.estado ? 0 : 1})" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">
+          ${u.estado ? 'Desactivar' : 'Activar'}
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function submitUsuario(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/usuarios', {
+      method: 'POST',
+      body: JSON.stringify({
+        nombre_completo: document.getElementById('usr-nombre').value.trim(),
+        username: document.getElementById('usr-username').value.trim(),
+        email: document.getElementById('usr-email').value.trim(),
+        password: document.getElementById('usr-pass').value,
+        id_rol: Number(document.getElementById('usr-rol').value)
+      })
+    });
+    e.target.reset();
+    sysNotify('Usuario creado correctamente');
+    await loadUsuarios();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+async function toggleUsuarioEstado(id, nuevoEstado) {
+  try {
+    await apiFetch(`/usuarios/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ estado: Boolean(nuevoEstado) })
+    });
+    sysNotify('Estado del usuario actualizado');
+    await loadUsuarios();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+(function(){
+  const sec=document.getElementById('tab-portada');
+  const layer=document.getElementById('hero-img');
+  if(!sec||!layer||!window.matchMedia)return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  // ---- Movimiento (mismos valores de antes; solo cambia la perspectiva 1200 -> 1800) ----
+  const TX=65,TY=38;      // desplazamiento máximo (px) con el mouse en el borde
+  const RX=4.5,RY=8.5;    // inclinación máxima (grados)
+  const PERSP=1800;       // perspectiva (px). Menos distorsión en el lado lejano = menos zoom necesario
+  const TILT=1;           // 1 = mismo sentido de giro que antes; -1 = giro invertido (cubre con ~10 % menos zoom)
+  const SAFETY=2;         // colchón de seguridad (px)
+  const RAD=Math.PI/180;
+
+  let tx=0,ty=0,x=0,y=0,raf=0,mRaf=0;
+
+  // Altura del viewport "grande" (lvh): estable aunque la barra de URL del móvil aparezca o desaparezca.
+  const probe=document.createElement('div');
+  probe.setAttribute('aria-hidden','true');
+  probe.style.cssText='position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
+  document.body.appendChild(probe);
+  const viewH=()=>probe.offsetHeight||window.innerHeight;
+
+  // Proyecta un punto de la capa (origen = centro de la capa) con la MISMA secuencia que el CSS:
+  // perspective -> translate3d -> rotateX -> rotateY.
+  function project(px,py,mx,my,ax,ay){
+    const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
+    const x1=px*cy,z1=-px*sy;
+    const y2=py*cx-z1*sx,z2=py*sx+z1*cx;
+    const f=PERSP/(PERSP-z2);
+    return [(x1+mx)*f,(y2+my)*f];
+  }
+  // Distancia con signo de un punto al borde más cercano del cuadrilátero proyectado (>0 = dentro).
+  function inset(q,px,py){
+    let area=0,m=Infinity;
+    for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];area+=a[0]*b[1]-b[0]*a[1]}
+    const s=area>=0?1:-1;
+    for(let i=0;i<4;i++){
+      const a=q[i],b=q[(i+1)%4];
+      const d=s*((b[0]-a[0])*(py-a[1])-(b[1]-a[1])*(px-a[0]))/Math.hypot(b[0]-a[0],b[1]-a[1]);
+      if(d<m)m=d;
+    }
+    return m;
+  }
+  // ¿Una capa de Z veces el viewport cubre las 4 esquinas visibles en todas las posiciones del mouse?
+  // (un cuadrilátero proyectado es convexo: si contiene las 4 esquinas, contiene todo el rectángulo)
+  function covers(Z,W,H,amp){
+    const A=W/2,B=H/2,a=A*Z,b=B*Z;
+    for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
+      const mx=i/2,my=j/2;
+      const q=[[-a,-b],[a,-b],[a,b],[-a,b]].map(p=>project(p[0],p[1],-mx*TX*amp,-my*TY*amp,-my*RX*TILT*amp*RAD,mx*RY*TILT*amp*RAD));
+      for(const c of [[-A,-B],[A,-B],[A,B],[-A,B]])if(inset(q,c[0],c[1])<SAFETY)return false;
+    }
+    return true;
+  }
+  // Menor sobre-escala Z que garantiza cobertura (sin mouse fino/reduced-motion: ~1.00x).
+  function solveZ(W,H,amp){let Z=1;while(Z<2.5&&!covers(Z,W,H,amp))Z+=.005;return Z}
+
+  function measure(){
+    mRaf=0;
+    const W=sec.clientWidth,H=viewH();
+    if(!W||!H)return;                       // sección oculta (otra pestaña): se mide al volver
+    const amp=(!reduce.matches&&fine.matches)?1:0;
+    const Z=solveZ(W,H,amp),w=W*Z,h=H*Z;
+    layer.style.width=w.toFixed(1)+'px';
+    layer.style.height=h.toFixed(1)+'px';
+    layer.style.left=((W-w)/2).toFixed(1)+'px';
+    layer.style.top=((H-h)/2).toFixed(1)+'px';
+  }
+  function scheduleMeasure(){if(!mRaf)mRaf=requestAnimationFrame(measure)}
+
+  function paint(){
+    raf=0;
+    x+=(tx-x)*.10; y+=(ty-y)*.10;
+    layer.style.transform='perspective('+PERSP+'px) translate3d('+(-x*TX).toFixed(2)+'px,'+(-y*TY).toFixed(2)+'px,0) rotateX('+(-y*RX*TILT).toFixed(3)+'deg) rotateY('+(x*RY*TILT).toFixed(3)+'deg)';
+    if(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001)raf=requestAnimationFrame(paint);
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(paint)}
+  function rest(){tx=0;ty=0;kick()}
+
+  function onMove(e){
+    if(reduce.matches||!fine.matches||e.pointerType==='touch')return;
+    tx=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-.5)*2));
+    ty=Math.max(-1,Math.min(1,(e.clientY/window.innerHeight-.5)*2));
+    kick();
+  }
+
+  sec.addEventListener('pointermove',onMove,{passive:true});
+  sec.addEventListener('pointerleave',rest);
+  document.documentElement.addEventListener('mouseleave',rest);
+  window.addEventListener('resize',scheduleMeasure,{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(scheduleMeasure).observe(sec);   // re-mide al volver a la pestaña Portada
+  [reduce,fine].forEach(m=>{if(m.addEventListener)m.addEventListener('change',()=>{scheduleMeasure();rest()})});
+  measure();
+})();
+</script>
+</body>
+</html>
