@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oruro Artes Gráficas S.R.L. | Análisis y Diseño de Sistemas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Montserrat','sans-serif']},colors:{oag:{blue:'#0b5da6',dark:'#073b6b',deeper:'#042648',sky:'#8ed8f8',red:'#e62e25',orange:'#f39200'}}}}}
+</script>
+<style type="text/tailwindcss">
+body{background-color:#e8f0fa;background-image:radial-gradient(rgba(11,93,166,.16) 1px,transparent 1px),radial-gradient(ellipse at 0% 0%,#cfe2fb,transparent 55%),radial-gradient(ellipse at 100% 100%,#ffe6c7,transparent 50%);background-size:22px 22px,100% 100%,100% 100%;background-attachment:fixed}
+@layer components{
+.glass{@apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl}
+.pill-nav{@apply px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 flex items-center gap-1 hover:-translate-y-0.5}
+.btn{@apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white transition-all duration-300 hover:scale-105 hover:brightness-110 active:translate-y-1 active:shadow-none}
+.btn-red{@apply bg-gradient-to-b from-oag-orange to-oag-red shadow-[0_5px_0_#9a1b14]}
+.btn-ghost{@apply bg-white/15 border border-white/30 backdrop-blur shadow-[0_5px_0_rgba(0,0,0,.25)]}
+.bento{@apply relative overflow-hidden cursor-pointer bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:bg-white/20}
+.ico{@apply flex items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6}
+.chip{@apply px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-white}
+.badge{@apply px-2.5 py-0.5 rounded-full text-[10px] font-bold}
+.ucard{@apply p-4 rounded-2xl border border-white/60 bg-white/70 backdrop-blur text-left text-slate-700 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-oag-blue}
+.ucard.on{@apply bg-gradient-to-br from-oag-blue to-oag-deeper text-white border-oag-dark shadow-[0_5px_0_#042648]}
+.node{@apply relative cursor-pointer select-none rounded-2xl bg-white/70 backdrop-blur-md border-2 border-slate-400/40 text-slate-900 shadow-lg px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl}
+.leaf{@apply relative cursor-pointer select-none flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/80 border border-white/70 text-slate-800 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-oag-blue}
+.leaf.on{@apply bg-gradient-to-r from-oag-blue to-oag-dark text-white border-oag-blue shadow-[0_4px_0_#042648]}
+.card{@apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl}
+.btn-blue{@apply bg-gradient-to-b from-oag-blue to-oag-dark shadow-[0_5px_0_#042648]}
+.dd-i{@apply w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-oag-blue hover:text-white transition-all duration-300}
+.toc-i{@apply w-full text-left pl-8 pr-4 py-3 text-slate-700 flex justify-between transition-all duration-300 hover:bg-white hover:pl-10 hover:text-oag-blue}
+}
+
+/* BOTÓN DE ZOOM EXACTO COMO EN LA CAPTURA (CSS directo garantizado) */
+.zoom-box{position:relative;background:#ffffff;border-radius:1rem;border:1px solid #cbd5e1;overflow:hidden}
+.zoom-scroll{overflow:auto;max-height:75vh;padding:1rem;text-align:center}
+.zoom-img{transition:width .25s ease,max-width .25s ease;cursor:zoom-in;display:block;margin:0 auto;max-width:100%;height:auto;border-radius:.75rem}
+.zoom-img.is-zoomed{width:200%!important;max-width:none!important;cursor:zoom-out}
+.zoom-btn{position:absolute;bottom:14px;right:14px;z-index:30;display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:11px;background:#073b6b;color:#ffffff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.25);box-shadow:0 6px 16px rgba(4,38,72,0.35);cursor:pointer;transition:transform .2s ease,background-color .2s ease}
+.zoom-btn:hover{background:#0b5da6;transform:scale(1.05)}
+.zoom-btn:active{transform:scale(0.95)}
+.zoom-btn.zoomed{background:#f39200}
+.zoom-btn.zoomed:hover{background:#e62e25}
+
+.node.top{border-color:#042648;border-width:3px}
+.node.amb{border-color:rgba(11,93,166,.5)}
+.node.con{border-color:rgba(230,46,37,.5)}
+.leaf.con:hover{border-color:#e62e25}
+.leaf.con.on{background-image:linear-gradient(to right,#e62e25,#9a1b14);border-color:#e62e25;box-shadow:0 4px 0 #9a1b14}
+.nav-item-active{background:linear-gradient(135deg,#0b5da6,#073b6b);color:#fff!important;box-shadow:0 4px 0 #042648}
+.nav-item-inactive{color:#475569}
+.nav-item-inactive:hover{background:rgba(255,255,255,.9);color:#0b5da6}
+.tab-fade{animation:fadeIn .4s ease-out}
+.rise{opacity:0;animation:slideUp .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.grad{background:linear-gradient(90deg,#f39200,#ffd100,#e62e25,#f39200);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.float{animation:float 6s ease-in-out infinite}
+.blueprint-grid{background-color:#f8fafc;background-image:linear-gradient(to right,rgba(11,93,166,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(11,93,166,.07) 1px,transparent 1px);background-size:24px 24px}
+.toc-i>span:last-child{font-size:.75rem;color:#94a3b8}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.75rem;font-weight:600;margin-bottom:1.25rem}
+.crumbs a,.crumbs b{padding:.3rem .85rem;border-radius:9999px;transition:all .3s}
+.crumbs a{background:rgba(255,255,255,.8);border:1px solid #cbd5e1;color:#475569}
+.crumbs a:hover{background:#0b5da6;color:#fff;border-color:#0b5da6;transform:translateY(-1px)}
+.crumbs b{background:linear-gradient(135deg,#e62e25,#f39200);color:#fff;box-shadow:0 3px 0 #9a1b14}
+.crumbs i{color:#94a3b8;font-style:normal}
+.tl{position:relative;padding-left:3.25rem}
+.tl:before{content:"";position:absolute;left:1.2rem;top:.5rem;bottom:.5rem;width:4px;border-radius:9px;background:linear-gradient(#0b5da6,#e62e25,#f39200)}
+.tl li{position:relative;margin-bottom:1.25rem}
+.tl li:last-child{margin-bottom:0}
+.dot{position:absolute;left:-3.25rem;top:.15rem;width:2.5rem;height:2.5rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 .85rem Montserrat,sans-serif;border:4px solid #fff;box-shadow:0 4px 10px rgba(7,59,107,.3)}
+.tl-card{background:rgba(255,255,255,.8);border:1px solid #e2e8f0;border-radius:1rem;padding:1rem 1.25rem;box-shadow:0 6px 16px rgba(15,23,42,.07);transition:all .3s}
+.tl-card:hover{transform:translateX(6px);box-shadow:0 10px 24px rgba(11,93,166,.18)}
+.tip:hover{z-index:50}
+.tt{visibility:hidden;opacity:0;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);width:280px;background:rgba(7,28,52,.96);color:#f8fafc;padding:.8rem 1rem;border-radius:.85rem;font-size:.75rem;line-height:1.45;font-weight:400;text-align:left;box-shadow:0 14px 30px rgba(4,38,72,.35);border:1px solid rgba(142,216,248,.3);z-index:60;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+.tt:after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(7,28,52,.96)}
+.tip:hover>.tt{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+.tt.l{left:0;transform:translateY(6px)}
+.tt.l:after{left:2.5rem}
+.tip:hover>.tt.l{transform:none}
+.tt b{color:#ffd100;display:block;margin-bottom:.2rem}
+a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.sun{display:none}
+html.dark .sun{display:block}
+html.dark .moon{display:none}
+html.dark{color-scheme:dark}
+html.dark body{background-color:#050b17;background-image:radial-gradient(rgba(142,216,248,.1) 1px,transparent 1px),radial-gradient(ellipse at 0% 0%,#0b2a52,transparent 55%),radial-gradient(ellipse at 100% 100%,#3b1a0e,transparent 50%)}
+html.dark :is(.glass,.card){background-color:rgba(11,22,42,.72);border-color:rgba(255,255,255,.1)}
+html.dark .card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.8)}
+html.dark :is(.text-slate-900,.text-slate-800){color:#f1f5f9}
+html.dark :is(.text-slate-700,.text-slate-600){color:#cbd5e1}
+html.dark .text-slate-500{color:#94a3b8}
+html.dark :is(.text-oag-blue,.text-oag-dark){color:#8ed8f8}
+html.dark :is(.bg-white,.bg-white\/80,.bg-white\/70,.bg-white\/60){background-color:rgba(16,30,54,.82)}
+html.dark #p1-sub-5 .bg-white{background-color:#fff}
+html.dark .hover\:bg-white:hover{background-color:rgba(40,70,120,.55)}
+html.dark .toc-i:hover{background-color:rgba(40,70,120,.55);color:#8ed8f8}
+html.dark :is(.dd-i,.toc-i){color:#cbd5e1}
+html.dark :is(.divide-slate-200,.divide-slate-200\/80)>:not([hidden])~:not([hidden]){border-color:rgba(255,255,255,.1)}
+html.dark .\!text-slate-700{color:#e2e8f0!important}
+html.dark #p1-prev-btn{box-shadow:0 5px 0 #020611}
+html.dark .crumbs a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#cbd5e1}
+html.dark .crumbs a:hover{background:#0b5da6;border-color:#0b5da6;color:#fff}
+html.dark .tl-card{background:rgba(16,30,54,.85);border-color:rgba(255,255,255,.1)}
+html.dark .dot{border-color:#0b1426}
+html.dark :is(.border-slate-200,.border-slate-300,.border-slate-200\/70,.border-slate-300\/60,.border-white,.border-white\/50,.border-white\/60){border-color:rgba(255,255,255,.12)}
+html.dark .border-t-oag-orange{border-top-color:#f39200}
+html.dark .nav-item-inactive{color:#cbd5e1}
+html.dark .nav-item-inactive:hover{background:rgba(255,255,255,.12);color:#8ed8f8}
+html.dark :is(.node,.leaf,.ucard){background-color:rgba(16,30,54,.8);color:#e2e8f0}
+html.dark .node.top{border-color:#8ed8f8}
+html.dark :is(.leaf.on,.ucard.on){color:#fff}
+html.dark .blueprint-grid{background-color:#0a1628;background-image:linear-gradient(to right,rgba(142,216,248,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.08) 1px,transparent 1px)}
+html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;padding:.5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
+</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+</head>
+<body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+<!-- Símbolos reutilizables: logo y llave del esquema -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 100 142">
+<rect width="100" height="114" fill="#0b5da6"/><circle cx="43" cy="64" r="29" fill="#a8dcf3"/><circle cx="46" cy="59" r="24" fill="#ffd100"/>
+<g fill="#f39200"><polygon points="46,59 27,44 34,39"/><polygon points="46,59 23,60 25,52"/><polygon points="46,59 32,79 26,72"/><polygon points="46,59 53,82 44,82"/><polygon points="46,59 69,72 63,79"/></g>
+<circle cx="48" cy="58" r="6.5" fill="#0b5da6"/>
+<path d="M 48,92 C 74,86 85,60 72,38 C 61,21 48,14 55,3 C 32,16 26,38 45,53 C 62,66 64,84 48,92 Z" fill="#e62e25"/>
+<text x="50" y="109" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" fill="#fff" text-anchor="middle">ORURO</text>
+<rect y="114" width="100" height="4" fill="#fff"/><rect y="118" width="100" height="13" fill="#0b5da6"/>
+<text x="50" y="127.5" font-family="Inter, sans-serif" font-weight="700" font-size="8.7" fill="#fff" text-anchor="middle">ARTES GRAFICAS</text>
+<text x="98" y="140" font-family="Montserrat, sans-serif" font-weight="800" font-size="10.5" fill="#0b5da6" text-anchor="end">SRL</text>
+</symbol>
+<path id="brace" d="M35 10C12 25 12 105 4 120C12 135 12 215 35 230" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</defs></svg>
+
+<!-- BARRA DE NAVEGACIÓN -->
+<header class="sticky top-0 z-50 px-3 pt-3">
+<div class="max-w-6xl mx-auto">
+<div class="glass rounded-2xl px-4 h-16 flex items-center justify-between">
+  <div class="flex items-center gap-6">
+    <div onclick="showMainTab('portada')" class="flex items-center gap-3 cursor-pointer group">
+      <svg class="w-9 h-12 rounded-sm shadow border border-slate-200 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"><use href="#logo"/></svg>
+      <div class="leading-tight">
+        <span class="font-display font-extrabold text-base text-oag-dark group-hover:text-oag-blue transition-colors block">Oruro Artes Gráficas</span>
+        <span class="text-[11px] font-semibold text-slate-500 block">Sistema de Inventarios · SRL</span>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-1.5">
+      <button id="nav-portada" onclick="showMainTab('portada')" title="Volver al inicio del proyecto" class="pill-nav nav-item-active">Portada</button>
+      <div class="relative group">
+        <button id="nav-parte1" onclick="showMainTab('parte1')" title="Marco teórico, antecedentes y objetivos" class="pill-nav nav-item-inactive"><span>Generalidades</span>
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+        <div class="absolute left-0 top-full pt-3 w-72 hidden group-hover:block">
+          <div class="glass rounded-2xl py-2 overflow-hidden">
+            <div class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200/70">Secciones</div>
+            <button onclick="openPart1Sub(1)" class="dd-i">Tabla de contenido</button>
+            <button onclick="openPart1Sub(2)" class="dd-i">Introducción</button>
+            <button onclick="openPart1Sub(3)" class="dd-i">Antecedentes</button>
+            <button onclick="openPart1Sub(4)" class="dd-i">Planteamiento del problema</button>
+            <button onclick="openPart1Sub(5)" class="dd-i">Árbol de problemas</button>
+            <button onclick="openPart1Sub(6)" class="dd-i">Formulación del problema</button>
+            <button onclick="openPart1Sub(7)" class="dd-i">Propósito del estudio</button>
+            <button onclick="openPart1Sub(8)" class="dd-i">Método y alcances</button>
+            <button onclick="openPart1Sub(9)" class="dd-i">Planificación de actividades</button>
+          </div>
+        </div>
+      </div>
+      <button id="nav-estructural" onclick="showMainTab('estructural')" title="Modelo Esencial: ambiental y conceptual" class="pill-nav nav-item-inactive">Análisis Estructural</button>
+      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y diagramas UML" class="pill-nav nav-item-inactive">Diseño OO</button>
+    </nav>
+  </div>
+  <div class="flex items-center gap-3">
+    <div class="hidden lg:flex items-center gap-3">
+      <span class="px-3 py-1 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white font-bold text-xs shadow">UMSA · INF</span>
+      <div class="text-xs text-slate-500 leading-tight border-l border-slate-300 pl-3">Análisis y Diseño<br>de Sistemas · "A"</div>
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar a modo nocturno" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-gradient-to-b from-oag-orange to-oag-red text-white shadow-[0_4px_0_#9a1b14] transition-all duration-300 hover:scale-110 hover:brightness-110 active:translate-y-1 active:shadow-none">
+      <svg class="moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <svg class="sun w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+    </button>
+    <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-full text-slate-600 hover:bg-white transition-all duration-300 active:scale-90">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden glass rounded-2xl mt-2 p-2 space-y-1">
+  <button onclick="showMainTab('portada');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-semibold text-oag-blue hover:bg-white transition-all duration-300">Portada</button>
+  <button onclick="openPart1Sub(1);toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Generalidades</button>
+  <button onclick="showMainTab('estructural');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Análisis Estructural</button>
+  <button onclick="showMainTab('parte3');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Diseño OO</button>
+</div>
+</div>
+</header>
+
+<main class="flex-grow flex flex-col">
+
+<!-- VISTA 1: PORTADA -->
+<section id="tab-portada" class="tab-fade relative flex-grow overflow-hidden text-white -mt-[76px] pt-[76px]">
+  <div class="absolute inset-0 bg-cover bg-center bg-oag-deeper" style="background-image:url('Imagenes/maquinaria-offset.jpg'),url('https://images.unsplash.com/photo-1562564055-71e051d33c19?q=80&w=2070')"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-oag-deeper/80 via-oag-dark/65 to-oag-blue/50"></div>
+  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-oag-orange/20 blur-3xl"></div>
+  <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-oag-red/20 blur-3xl"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 py-12 sm:py-16 space-y-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur">
+          <span class="w-2 h-2 rounded-full bg-oag-orange animate-pulse"></span>
+          <span class="text-oag-orange font-bold text-xs">Caso de estudio · Industria gráfica boliviana</span>
+        </div>
+        <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.08] tracking-tight drop-shadow-lg">
+          <span class="rise block" style="--d:.15s">Sistema Informático</span>
+          <span class="rise block" style="--d:.35s"><span class="grad">de Control de Inventarios</span></span>
+        </h1>
+        <div class="rise flex gap-2" style="--d:.5s"><div class="w-14 h-1.5 bg-oag-red rounded-full"></div><div class="w-8 h-1.5 bg-oag-orange rounded-full"></div><div class="w-4 h-1.5 bg-oag-sky rounded-full"></div></div>
+        <p class="rise text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl" style="--d:.6s">Propuesta de análisis y diseño para la gestión centralizada de materias primas, insumos, productos terminados (Almacenes 1 y 2), alertas de reposición y cotizaciones de proveedores en <strong class="text-white">Oruro Artes Gráficas S.R.L.</strong></p>
+        <div class="rise flex flex-wrap gap-4 pt-2" style="--d:.75s">
+          <button onclick="showMainTab('estructural')" class="btn btn-red">Explorar el proyecto</button>
+          <button onclick="showMainTab('parte3')" class="btn btn-ghost">Ver modelado</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 rise" style="--d:.5s">
+        <div class="float">
+        <div class="bg-white/80 backdrop-blur-xl text-slate-800 rounded-3xl p-6 shadow-2xl border border-white/60 border-t-4 border-t-oag-orange transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(243,146,0,.35)]">
+          <div class="flex items-center gap-4 pb-5 mb-5 border-b border-slate-200">
+            <svg class="w-14 h-20 shrink-0 rounded shadow border border-slate-200"><use href="#logo"/></svg>
+            <div>
+              <span class="text-[11px] font-bold text-oag-red block">Universidad Mayor de San Andrés</span>
+              <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">Carrera de Informática</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Materia: "Análisis y diseño de sistemas" · Paralelo "A"</p>
+            </div>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center py-1.5 border-b border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-400">Docente</span>
+              <span class="font-semibold text-slate-800">Lic. Miguel Cotaña Mier</span>
+            </div>
+            <div class="py-1.5 border-b border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-400 block mb-1.5">Integrantes</span>
+              <ul class="space-y-1 text-slate-700 font-medium pl-3 border-l-4 border-oag-blue text-xs">
+                <li>Chambi Barreto Carlos Ernesto</li><li>Mamani Leyva Abraham Severo</li><li>Mariscal Herrera Heidy Berenice</li>
+                <li>Martinez Contreras Mijael Wilmer</li><li>Narvaez Cruz Ariel Alex</li><li>Ohara Ticona Vladimir Kim</li>
+              </ul>
+            </div>
+            <div class="flex justify-between items-center pt-1 text-xs text-slate-500">
+              <span>Domicilio: Av. Núñez del Prado N.º 971</span><span class="font-bold text-oag-blue">La Paz · 2026</span>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENTO GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8 border-t border-white/15">
+      <div onclick="showMainTab('estructural')" class="bento group reveal lg:col-span-2 lg:row-span-2 flex flex-col justify-between gap-6 hover:border-oag-sky hover:shadow-[0_0_40px_rgba(142,216,248,.35)]">
+        <div class="flex items-start justify-between">
+          <div class="ico w-20 h-20 from-oag-blue to-oag-sky"><svg class="w-11 h-11" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+          <span class="badge bg-emerald-400/20 text-emerald-300">Completado</span>
+        </div>
+        <div>
+          <h3 class="font-display font-black text-3xl group-hover:text-oag-sky transition-colors">Análisis Estructural</h3>
+          <p class="text-sm text-slate-200 mt-2 leading-relaxed max-w-md">Modelo Esencial en un esquema interactivo por capas: Modelo Ambiental y Modelo Conceptual.</p>
+          <div class="flex flex-wrap gap-2 mt-4"><span class="chip">Modelo Esencial</span><span class="chip">Ambiental</span><span class="chip">Conceptual</span><span class="chip">DFD · DERE</span></div>
+        </div>
+      </div>
+
+      <div onclick="openAE('dc')" class="bento group reveal lg:col-span-2 flex flex-col justify-between gap-5 hover:border-oag-orange hover:shadow-[0_0_40px_rgba(243,146,0,.4)]" style="--d:.1s">
+        <div class="flex items-start justify-between">
+          <div class="ico w-16 h-16 from-oag-orange to-yellow-400"><svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg></div>
+          <span class="badge bg-white/15 text-slate-200">En progreso</span>
+        </div>
+        <div>
+          <h3 class="font-display font-black text-2xl group-hover:text-oag-orange transition-colors">Diagramas de Flujo</h3>
+          <p class="text-sm text-slate-200 mt-1.5">Diagrama de Contexto, DFD Nivel 1 y Entidad-Relación.</p>
+        </div>
+      </div>
+
+      <div onclick="showMainTab('parte3')" class="bento group reveal flex flex-col justify-between gap-5 hover:border-oag-red hover:shadow-[0_0_40px_rgba(230,46,37,.45)]" style="--d:.2s">
+        <div class="flex items-start justify-between">
+          <div class="ico w-14 h-14 from-oag-red to-oag-orange"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+          <span class="badge bg-white/15 text-slate-200">Completado</span>
+        </div>
+        <div>
+          <h3 class="font-display font-black text-xl group-hover:text-red-300 transition-colors">Orientado a Objetos</h3>
+          <p class="text-xs text-slate-300 mt-1.5">Casos de Uso, Clases UML y Árbol de Problemas.</p>
+        </div>
+      </div>
+
+      <div class="bento group reveal flex flex-col justify-center text-center hover:border-oag-orange" style="--d:.3s">
+        <span class="font-display font-black text-6xl grad">+10</span>
+        <span class="text-sm text-slate-200 mt-1">años de experiencia gráfica a nivel nacional</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISTA 2: GENERALIDADES Y MARCO TEÓRICO -->
+<section id="tab-parte1" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+  <!-- SUB 1 -->
+  <div id="p1-sub-1" class="tab-fade card">
+    <nav class="crumbs" data-c="Tabla de contenido"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-6">Tabla de <span class="grad">contenido</span></h2>
+    <div class="rounded-2xl overflow-hidden border border-white/60 bg-white/60 divide-y divide-slate-200/80 text-sm sm:text-[15px] shadow-lg">
+      <button onclick="showMainTab('portada')" class="w-full text-left px-4 py-3.5 font-bold text-slate-900 hover:bg-white transition-all duration-300 flex justify-between"><span>Portada</span><span class="text-xs font-normal text-slate-400">Inicio</span></button>
+      <div class="px-4 py-3 font-bold text-white bg-gradient-to-r from-oag-dark to-oag-blue">Generalidades y marco teórico</div>
+      <button onclick="openPart1Sub(1)" class="w-full text-left pl-8 pr-4 py-3 text-oag-blue font-semibold bg-oag-blue/10 flex justify-between"><span>Tabla de contenido</span><span class="text-xs">Vista actual</span></button>
+      <button onclick="openPart1Sub(2)" class="toc-i"><span>Introducción</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(3)" class="toc-i"><span>Antecedentes de la organización</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(4)" class="toc-i"><span>Planteamiento del problema</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(5)" class="toc-i"><span>Árbol de problemas</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(6)" class="toc-i"><span>Formulación del problema</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(7)" class="toc-i"><span>Propósito del estudio</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(8)" class="toc-i"><span>Método y alcances</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(9)" class="toc-i"><span>Planificación de actividades</span><span>Abrir →</span></button>
+    </div>
+  </div>
+
+  <!-- SUB 2 -->
+  <div id="p1-sub-2" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Introducción"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-6"><span class="grad">Introducción</span></h2>
+    <div class="space-y-4 text-slate-700 leading-relaxed text-[15px] max-w-3xl">
+      <p class="reveal">El sector de la industria gráfica y de las imprentas enfrenta el desafío de administrar adecuadamente las materias primas e insumos, considerando la variedad de materiales utilizados. En este contexto, el control de inventarios constituye un aspecto importante para conocer las existencias disponibles, identificar las necesidades de reposición y disponer de información organizada para apoyar la toma de decisiones.</p>
+      <p class="reveal" style="--d:.1s"><strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa dedicada al diseño gráfico y a los servicios de impresión. Para desarrollar sus actividades, requiere materias primas e insumos como papel, tintas, cartones y otros materiales relacionados.</p>
+      <p class="reveal" style="--d:.2s">Actualmente, la empresa no cuenta con un sistema informático de inventarios que permita gestionar de manera centralizada la información. Ante esta situación, el presente proyecto tiene como objetivo principal realizar el análisis y diseño de un sistema informático de inventarios, aplicando los enfoques de <strong>Análisis Estructurado</strong> y <strong>UML</strong>.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white text-xs font-bold shadow-md">Análisis Estructurado</span>
+      <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow-md">UML</span>
+    </div>
+  </div>
+
+  <!-- SUB 3: TIMELINE -->
+  <div id="p1-sub-3" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Antecedentes"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-8">Antecedentes de la <span class="grad">Organización</span></h2>
+    <ol class="tl text-sm text-slate-700">
+      <li class="reveal"><span class="dot bg-oag-blue">•</span><div class="tl-card"><h4 class="font-bold text-oag-dark">Constitución legal</h4><p class="text-xs mt-1"><strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa legalmente constituida en Bolivia, con domicilio legal en la avenida Núñez del Prado N.º 971, zona Ciudad Satélite.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-dark">•</span><div class="tl-card"><h4 class="font-bold text-oag-dark">Más de diez años de trayectoria</h4><p class="text-xs mt-1">Experiencia en la prestación de servicios gráficos a nivel nacional.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-sky !text-oag-deeper">a</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Preprensa <span class="text-[11px] font-medium text-slate-400">· Infraestructura y maquinaria</span></h4><p class="text-xs mt-1">Preparación de archivos. Cuenta con 7 Computadoras Mac y equipos CTP.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-orange">b</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Prensa</h4><p class="text-xs mt-1">Impresión con maquinaria Heidelberg Speedmaster 52 y 74.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-red">c</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Postprensa</h4><p class="text-xs mt-1">Dobladoras, Guillotinas, Estampadora, Plastificadora, etc.</p></div></li>
+    </ol>
+  </div>
+
+  <!-- SUB 4 -->
+  <div id="p1-sub-4" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Planteamiento del Problema"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Planteamiento del <span class="grad">Problema</span></h2>
+    <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
+  </div>
+
+  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN ZOOM x2 / x1 -->
+  <div id="p1-sub-5" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Árbol de Problemas"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
+    <div class="zoom-box shadow-inner">
+      <div class="zoom-scroll">
+        <img id="img-arbol" src="Imagenes/ArbolProblemas.png" alt="Árbol de Problemas" onclick="toggleZoom('img-arbol','btn-arbol-zoom')" class="zoom-img">
+      </div>
+      <button id="btn-arbol-zoom" type="button" onclick="toggleZoom('img-arbol','btn-arbol-zoom')" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SUB 6 -->
+  <div id="p1-sub-6" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Formulación del Problema"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Formulación del <span class="grad">Problema</span></h2>
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-oag-blue/10 to-oag-orange/10 border-l-4 border-oag-blue text-slate-800 font-medium leading-relaxed">
+      ¿De qué manera el análisis y diseño de un sistema informático de inventarios permitirá centralizar el control de existencias de los Almacenes 1 y 2, automatizar alertas de reposición y optimizar la gestión de cotizaciones con proveedores en Oruro Artes Gráficas S.R.L.?
+    </div>
+  </div>
+
+  <!-- SUB 7 -->
+  <div id="p1-sub-7" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Propósito del Estudio"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Propósito y <span class="grad">Objetivos</span></h2>
+    <div class="space-y-4 text-sm text-slate-700">
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-blue mb-1">Objetivo General</h3><p>Realizar el análisis y diseño de un sistema informático de inventarios para Oruro Artes Gráficas S.R.L., empleando las metodologías de Análisis Estructurado y Orientado a Objetos (UML).</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-blue mb-2">Objetivos Específicos</h3><ul class="list-disc pl-5 space-y-1"><li>Diagnosticar los procesos actuales de control de insumos y productos terminados.</li><li>Elaborar el Modelo Esencial (Ambiental y Conceptual) mediante DFD y DERE.</li><li>Modelar los Casos de Uso y el Diagrama de Clases UML del sistema.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- SUB 8 -->
+  <div id="p1-sub-8" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Método y Alcances"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Método y <span class="grad">Alcances</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Método</h3><p>Enfoque sistémico descriptivo aplicado a los flujos operativos de almacén y compras.</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Medios</h3><p>Observación directa en planta y revisión documental de notas de ingreso/salida.</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Instrumentos</h3><p>Entrevistas estructuradas al personal de gerencia, almacén y producción.</p></div>
+    </div>
+  </div>
+
+  <!-- SUB 9 -->
+  <div id="p1-sub-9" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Planificación de Actividades"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Planificación de <span class="grad">Actividades</span></h2>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full text-sm text-left text-slate-700">
+        <thead class="bg-oag-dark text-white font-bold"><tr><th class="px-4 py-3">Etapa</th><th class="px-4 py-3">Descripción</th><th class="px-4 py-3">Producto</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 bg-white/60">
+          <tr><td class="px-4 py-3 font-bold">Relevamiento</td><td class="px-4 py-3">Diagnóstico situacional en planta</td><td class="px-4 py-3">Árbol de Problemas</td></tr>
+          <tr><td class="px-4 py-3 font-bold">Análisis Estructurado</td><td class="px-4 py-3">Modelo Esencial (Ambiental y Conceptual)</td><td class="px-4 py-3">DD, DC, LA, DFD y DERE</td></tr>
+          <tr><td class="px-4 py-3 font-bold">Diseño OO</td><td class="px-4 py-3">Modelado orientado a objetos</td><td class="px-4 py-3">Casos de Uso y Clases UML</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- VISTA 3: ANÁLISIS ESTRUCTURAL -->
+<section id="tab-estructural" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+  <div class="card">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-oag-blue block">Modelo Esencial · Exploración por Capas</span>
+        <h2 class="font-display font-black text-3xl text-slate-900">Análisis <span class="grad">Estructural</span></h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="toggleAllAE()" class="px-4 py-2 rounded-xl bg-white/80 border border-slate-300 text-xs font-bold text-slate-700 hover:border-oag-blue transition">Expandir / Contraer todo</button>
+      </div>
+    </div>
+
+    <!-- Árbol jerárquico interactivo -->
+    <div class="blueprint-grid rounded-3xl p-6 sm:p-10 border border-slate-300/70 overflow-x-auto">
+      <div class="min-w-[740px]">
+        <div class="flex justify-center mb-10">
+          <div onclick="toggleLayerAE('ae-esencial')" class="node top tip px-10 py-3.5 text-center">
+            <span class="font-display font-black text-xl">Análisis Estructural</span>
+            <div class="tt"><b>Análisis Estructural</b>Separa la esencia lógica del sistema (Modelo Esencial) de su implementación física. Haz clic para desplegar el Modelo Esencial.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 min-h-[240px]">
+          <!-- Capa 1: Modelo Esencial -->
+          <div class="col-span-3 flex justify-end">
+            <div onclick="toggleLayerAE('ae-esencial')" class="node tip text-right w-full">
+              <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 1 · Clic</span>
+              <span class="font-display font-extrabold text-lg block leading-tight">Modelo Esencial</span>
+              <span id="badge-ae-esencial" class="text-[11px] text-slate-500 font-semibold">+ Desplegar ramas</span>
+              <div class="tt l"><b>¿Cómo hacer el Modelo Esencial?</b>Define qué debe hacer el sistema sin depender de tecnología: se divide en Modelo Ambiental y Modelo Conceptual.</div>
+            </div>
+          </div>
+
+          <div id="brace-ae-esencial" class="hidden col-span-1 flex justify-center text-slate-800">
+            <svg class="w-10 h-60" viewBox="0 0 40 240"><use href="#brace"/></svg>
+          </div>
+
+          <!-- Capa 2: Ambiental y Conceptual -->
+          <div id="ae-esencial" class="hidden col-span-8 space-y-8">
+            <!-- Rama Ambiental -->
+            <div class="grid grid-cols-8 items-center gap-2">
+              <div class="col-span-3">
+                <div onclick="toggleLayerAE('ae-ambiental')" class="node amb tip">
+                  <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 2A · Clic</span>
+                  <span class="font-display font-bold text-base block leading-tight">Modelo Ambiental</span>
+                  <span id="badge-ae-ambiental" class="text-[11px] text-oag-blue font-semibold">+ Ver DD, DC, LA</span>
+                  <div class="tt l"><b>¿Cómo hacer el Modelo Ambiental?</b>Delimita la frontera entre el sistema y los agentes externos mediante DD, DC y LA.</div>
+                </div>
+              </div>
+              <div id="brace-ae-ambiental" class="hidden col-span-1 flex justify-center text-oag-blue">
+                <svg class="w-8 h-32" viewBox="0 0 40 240"><use href="#brace"/></svg>
+              </div>
+              <div id="ae-ambiental" class="hidden col-span-4 space-y-2">
+                <div id="leaf-dd" onclick="openAE('dd')" class="leaf tip">
+                  <div><strong class="font-display">DD</strong> <span class="text-xs opacity-80">(Declaración de Datos)</span></div>
+                  <span class="text-xs font-bold">Ver →</span>
+                  <div class="tt"><b>DD · Declaración de Datos</b>Define el propósito principal del sistema, sus límites y responsabilidades.</div>
+                </div>
+                <div id="leaf-dc" onclick="openAE('dc')" class="leaf tip">
+                  <div><strong class="font-display">DC</strong> <span class="text-xs opacity-80">(Diagrama de Contexto)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DC · Diagrama de Contexto</b>Muestra el sistema como un proceso único interactuando con entidades externas.</div>
+                </div>
+                <div id="leaf-la" onclick="openAE('la')" class="leaf tip">
+                  <div><strong class="font-display">LA</strong> <span class="text-xs opacity-80">(Lista de Acontecimientos)</span></div>
+                  <span class="text-xs font-bold">Ver →</span>
+                  <div class="tt"><b>LA · Lista de Acontecimientos</b>Enumera los eventos externos a los que el sistema debe responder.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rama Conceptual -->
+            <div class="grid grid-cols-8 items-center gap-2">
+              <div class="col-span-3">
+                <div onclick="toggleLayerAE('ae-conceptual')" class="node con tip">
+                  <span class="text-[10px] font-bold uppercase text-oag-red block">Capa 2B · Clic</span>
+                  <span class="font-display font-bold text-base block leading-tight">Modelo Conceptual</span>
+                  <span id="badge-ae-conceptual" class="text-[11px] text-oag-red font-semibold">+ Ver DFD, DERE</span>
+                  <div class="tt l"><b>¿Cómo hacer el Modelo Conceptual?</b>Describe el comportamiento interno y la estructura de datos del sistema (DFD y DERE).</div>
+                </div>
+              </div>
+              <div id="brace-ae-conceptual" class="hidden col-span-1 flex justify-center text-oag-red">
+                <svg class="w-8 h-24" viewBox="0 0 40 240"><use href="#brace"/></svg>
+              </div>
+              <div id="ae-conceptual" class="hidden col-span-4 space-y-2">
+                <div id="leaf-dfd" onclick="openAE('dfd')" class="leaf con tip">
+                  <div><strong class="font-display">DFD</strong> <span class="text-xs opacity-80">(DFD Nivel 1)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DFD · Diagrama de Flujo de Datos</b>Descompone el sistema en procesos, flujos de datos y almacenes (D1-D5).</div>
+                </div>
+                <div id="leaf-dere" onclick="openAE('dere')" class="leaf con tip">
+                  <div><strong class="font-display">DERE</strong> <span class="text-xs opacity-80">(Entidad Relación)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DERE · Entidad Relación</b>Modela entidades, atributos y cardinalidades del dominio de inventarios.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor dinámico del apartado seleccionado con botón Zoom x2 / x1 -->
+  <div id="ae-content" class="card">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <span id="ae-tag" class="badge bg-oag-blue text-white">Modelo Ambiental</span>
+        <h3 id="ae-title" class="font-display font-black text-2xl text-slate-900 mt-1">Diagrama de Contexto (DFD Nivel 0)</h3>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openAE('dd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DD</button>
+        <button onclick="openAE('dc')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DC</button>
+        <button onclick="openAE('la')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">LA</button>
+        <button onclick="openAE('dfd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-red">DFD</button>
+        <button onclick="openAE('dere')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-red">DERE</button>
+      </div>
+    </div>
+    <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
+    <div class="zoom-box">
+      <div id="ae-body" class="zoom-scroll">
+        <img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-img">
+      </div>
+      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VISTA 4: DISEÑO ORIENTADO A OBJETOS -->
+<section id="tab-parte3" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+
+  <!-- Selector superior con únicamente los 2 botones: Casos de Uso y Clases -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <button id="uml-btn-1" onclick="selectUML(1)" class="ucard on">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 01</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Casos de Uso</span>
+    </button>
+    <button id="uml-btn-2" onclick="selectUML(2)" class="ucard">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 02</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Clases</span>
+    </button>
+  </div>
+
+  <!-- Panel principal UML -->
+  <div class="card">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Columna izquierda: Diagrama UML con botón Zoom x2 / x1 -->
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h2 id="p3-title" class="font-display font-black text-2xl sm:text-3xl text-slate-900">Casos de Uso del Sistema</h2>
+          <span id="p3-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow">Vista Funcional</span>
+        </div>
+        <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
+
+        <div id="p3-image-container" class="zoom-box shadow-inner">
+          <div class="zoom-scroll">
+            <img id="p3-img" src="Imagenes/CasosUsoUML.png" alt="Diagrama UML" onclick="toggleZoom('p3-img','p3-zoom-btn')" class="zoom-img">
+          </div>
+          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img','p3-zoom-btn')" class="zoom-btn" title="Alternar zoom x2 / x1">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+            <span>Zoom x2</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio -->
+      <div class="lg:col-span-4 space-y-4">
+        <div>
+          <span class="text-xs font-bold text-oag-blue block">Ficha de modelado OO</span>
+          <h3 class="font-display font-black text-xl text-slate-900">Elementos del Dominio</h3>
+        </div>
+
+        <div id="p3-domain-list" class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">Actor: Encargado</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Registrar entrada</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Consultar stock</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Registrar salida a producción</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Gestionar cotizaciones y proveedores</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<script>
+// Función de Zoom x2 / x1 idéntica a la captura
+function toggleZoom(imgId, btnId){
+  const img=document.getElementById(imgId);
+  const btn=document.getElementById(btnId);
+  if(!img||!btn)return;
+  const zoomed=img.classList.toggle('is-zoomed');
+  btn.classList.toggle('zoomed',zoomed);
+  const label=btn.querySelector('span');
+  if(label)label.textContent=zoomed?'Zoom x1':'Zoom x2';
+}
+
+function resetZoom(imgId, btnId){
+  const img=document.getElementById(imgId);
+  const btn=document.getElementById(btnId);
+  if(img)img.classList.remove('is-zoomed');
+  if(btn){
+    btn.classList.remove('zoomed');
+    const label=btn.querySelector('span');
+    if(label)label.textContent='Zoom x2';
+  }
+}
+
+// Tema oscuro / claro
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.classList.toggle('dark');
+  try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.setAttribute('aria-pressed',dark?'true':'false');
+}
+
+function toggleMobileMenu(){
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+// Navegación principal
+function showMainTab(tab){
+  ['portada','parte1','estructural','parte3'].forEach(t=>{
+    const sec=document.getElementById('tab-'+t);
+    const nav=document.getElementById('nav-'+t);
+    if(sec)sec.classList.toggle('hidden',t!==tab);
+    if(nav){
+      nav.classList.toggle('nav-item-active',t===tab);
+      nav.classList.toggle('nav-item-inactive',t!==tab);
+    }
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Subsecciones de Generalidades
+function openPart1Sub(idx){
+  showMainTab('parte1');
+  for(let i=1;i<=9;i++){
+    const el=document.getElementById('p1-sub-'+i);
+    if(el)el.classList.toggle('hidden',i!==idx);
+  }
+}
+
+// Migas de pan dinámicas
+document.querySelectorAll('.crumbs').forEach(c=>{
+  const label=c.getAttribute('data-c');
+  c.innerHTML=`<a href="#" onclick="showMainTab('portada');return false;">Portada</a><i>/</i><a href="#" onclick="openPart1Sub(1);return false;">Generalidades</a><i>/</i><b>${label}</b>`;
+});
+
+// Despliegue por capas en Análisis Estructural
+function toggleLayerAE(id){
+  const layer=document.getElementById(id);
+  const brace=document.getElementById('brace-'+id);
+  const badge=document.getElementById('badge-'+id);
+  if(!layer)return;
+  const hidden=layer.classList.toggle('hidden');
+  if(brace)brace.classList.toggle('hidden',hidden);
+  if(badge){
+    if(id==='ae-esencial')badge.textContent=hidden?'+ Desplegar ramas':'− Contraer ramas';
+    if(id==='ae-ambiental')badge.textContent=hidden?'+ Ver DD, DC, LA':'− Ocultar DD, DC, LA';
+    if(id==='ae-conceptual')badge.textContent=hidden?'+ Ver DFD, DERE':'− Ocultar DFD, DERE';
+  }
+}
+
+function toggleAllAE(){
+  const root=document.getElementById('ae-esencial');
+  const open=root&&root.classList.contains('hidden');
+  ['ae-esencial','ae-ambiental','ae-conceptual'].forEach(id=>{
+    const l=document.getElementById(id);
+    const b=document.getElementById('brace-'+id);
+    if(l)l.classList.toggle('hidden',!open);
+    if(b)b.classList.toggle('hidden',!open);
+  });
+}
+
+// Contenido dinámico de Análisis Estructural
+const aeData={
+  dd:{
+    tag:'Modelo Ambiental',
+    title:'DD · Declaración de Datos y Propósitos',
+    desc:'Definición del alcance y propósito esencial del sistema de inventarios.',
+    hasImg:false,
+    html:`<div class="text-left p-4 space-y-2 text-sm text-slate-700"><p><strong>Propósito:</strong> Administrar de forma centralizada las existencias de materias primas e insumos (Almacén 1) y productos terminados (Almacén 2) de Oruro Artes Gráficas S.R.L., registrando entradas, salidas, alertas de stock mínimo y cotizaciones de proveedores habituales.</p></div>`
+  },
+  dc:{
+    tag:'Modelo Ambiental',
+    title:'DC · Diagrama de Contexto (DFD Nivel 0)',
+    desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-img">`
+  },
+  la:{
+    tag:'Modelo Ambiental',
+    title:'LA · Lista de Acontecimientos',
+    desc:'Eventos externos que disparan respuestas dentro del sistema de inventarios.',
+    hasImg:false,
+    html:`<ul class="text-left p-4 space-y-2 text-sm text-slate-700 list-disc pl-6"><li>El proveedor envía cotización de materias primas o insumos.</li><li>El encargado registra el ingreso de materiales al Almacén 1.</li><li>Producción solicita insumos mediante Orden de Trabajo.</li><li>Se registra el ingreso de productos terminados al Almacén 2.</li><li>Se consulta el stock disponible y alertas de reposición.</li></ul>`
+  },
+  dfd:{
+    tag:'Modelo Conceptual',
+    title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
+    desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel1.png" alt="DFD Nivel 1" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-img">`
+  },
+  dere:{
+    tag:'Modelo Conceptual',
+    title:'DERE · Diagrama Entidad Relación Extendido',
+    desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/DERE.jpeg" onclick="toggleZoom('ae-img','ae-zoom-btn')" onerror="document.getElementById('ae-zoom-btn').style.display='none';this.outerHTML='<div class=\\'p-6 text-left text-xs font-mono bg-slate-900 text-slate-100 rounded-xl\\'>[PROVEEDOR] ──&lt; ofrece &gt;── [COTIZACION] ──&lt; detalla &gt;── [MATERIAL]<br>[CLIENTE] ──&lt; solicita &gt;── [ORDEN_TRABAJO] ──&lt; usa &gt;── [ALMACEN]</div>'" alt="DERE" class="zoom-img">`
+  }
+};
+
+function openAE(key){
+  showMainTab('estructural');
+  const ess=document.getElementById('ae-esencial');
+  if(ess&&ess.classList.contains('hidden'))toggleLayerAE('ae-esencial');
+  if(['dd','dc','la'].includes(key)){
+    const amb=document.getElementById('ae-ambiental');
+    if(amb&&amb.classList.contains('hidden'))toggleLayerAE('ae-ambiental');
+  }
+  if(['dfd','dere'].includes(key)){
+    const con=document.getElementById('ae-conceptual');
+    if(con&&con.classList.contains('hidden'))toggleLayerAE('ae-conceptual');
+  }
+
+  ['dd','dc','la','dfd','dere'].forEach(k=>{
+    const el=document.getElementById('leaf-'+k);
+    if(el)el.classList.toggle('on',k===key);
+  });
+
+  const item=aeData[key];
+  if(!item)return;
+  document.getElementById('ae-tag').textContent=item.tag;
+  document.getElementById('ae-title').textContent=item.title;
+  document.getElementById('ae-desc').textContent=item.desc;
+  document.getElementById('ae-body').innerHTML=item.html;
+
+  const zoomBtn=document.getElementById('ae-zoom-btn');
+  if(zoomBtn){
+    zoomBtn.style.display=item.hasImg?'inline-flex':'none';
+    resetZoom('ae-img','ae-zoom-btn');
+  }
+  document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Selector UML
+const umlData={
+  1:{
+    title:'Casos de Uso del Sistema',
+    badge:'Vista Funcional',
+    subtitle:'Interacciones entre actores y casos de uso.',
+    img:'Imagenes/CasosUsoUML.png',
+    items:[
+      'Actor: Encargado',
+      'CU: Registrar entrada',
+      'CU: Consultar stock',
+      'CU: Registrar salida a producción',
+      'CU: Gestionar cotizaciones y proveedores'
+    ]
+  },
+  2:{
+    title:'Diagrama de Clases UML',
+    badge:'Vista Estructural OO',
+    subtitle:'Clases del dominio, atributos, operaciones y relaciones.',
+    img:'Imagenes/UML.png',
+    items:[
+      'Clase: Material / Insumo',
+      'Clase: Almacén (Materia Prima y Producto Terminado)',
+      'Clase: MovimientoInventario',
+      'Clase: Proveedor y Cotización',
+      'Clase: OrdenTrabajo'
+    ]
+  }
+};
+
+function selectUML(num){
+  [1,2].forEach(n=>{
+    const btn=document.getElementById('uml-btn-'+n);
+    if(btn)btn.classList.toggle('on',n===num);
+  });
+  const data=umlData[num];
+  if(!data)return;
+  document.getElementById('p3-title').textContent=data.title;
+  document.getElementById('p3-badge').textContent=data.badge;
+  document.getElementById('p3-subtitle').textContent=data.subtitle;
+  document.getElementById('p3-img').src=data.img;
+  resetZoom('p3-img','p3-zoom-btn');
+  document.getElementById('p3-domain-list').innerHTML=data.items.map(txt=>`
+    <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+      <span class="text-sm font-medium text-slate-700">${txt}</span>
+    </div>
+  `).join('');
+}
+
+// Animación reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
