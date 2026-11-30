@@ -1,1482 +1,851 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- === EDITAR AQUÍ: TÍTULO DE LA PESTAÑA DEL NAVEGADOR === -->
-  <title>Oruro Artes Gráficas S.R.L. | Análisis y Diseño de Sistemas</title>
-
-  <!-- Tailwind CSS CDN (100% compatible con GitHub Pages) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter y Montserrat -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Montserrat', 'sans-serif'],
-          },
-          colors: {
-            oag: {
-              blue: '#0b5da6',      
-              dark: '#073b6b',      
-              deeper: '#042648',    
-              sky: '#8ed8f8',       
-              red: '#e62e25',       
-              orange: '#f39200',    
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <style>
-    /* Indicador de pestaña principal activa */
-    .nav-item-active {
-      color: #0b5da6 !important;
-      font-weight: 700;
-      border-bottom: 3px solid #e62e25;
-    }
-    .nav-item-inactive {
-      color: #475569;
-      border-bottom: 3px solid transparent;
-    }
-    .nav-item-inactive:hover {
-      color: #0b5da6;
-    }
-    /* Animación suave entre vistas */
-    .tab-fade {
-      animation: fadeEffect 0.22s ease-out;
-    }
-    @keyframes fadeEffect {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Cuadrícula técnica sutil para el Módulo II (Análisis Estructurado) */
-    .blueprint-grid {
-      background-color: #f8fafc;
-      background-image: 
-        linear-gradient(to right, rgba(11, 93, 166, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(11, 93, 166, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oruro Artes Gráficas S.R.L. | Análisis y Diseño de Sistemas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{sans:['Inter','sans-serif'],display:['Montserrat','sans-serif']},colors:{oag:{blue:'#0b5da6',dark:'#073b6b',deeper:'#042648',sky:'#8ed8f8',red:'#e62e25',orange:'#f39200'}}}}}
+</script>
+<style type="text/tailwindcss">
+body{background-color:#e8f0fa;background-image:radial-gradient(rgba(11,93,166,.16) 1px,transparent 1px),radial-gradient(ellipse at 0% 0%,#cfe2fb,transparent 55%),radial-gradient(ellipse at 100% 100%,#ffe6c7,transparent 50%);background-size:22px 22px,100% 100%,100% 100%;background-attachment:fixed}
+@layer components{
+.glass{@apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl}
+.pill-nav{@apply px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 flex items-center gap-1 hover:-translate-y-0.5}
+.btn{@apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white transition-all duration-300 hover:scale-105 hover:brightness-110 active:translate-y-1 active:shadow-none}
+.btn-red{@apply bg-gradient-to-b from-oag-orange to-oag-red shadow-[0_5px_0_#9a1b14]}
+.btn-ghost{@apply bg-white/15 border border-white/30 backdrop-blur shadow-[0_5px_0_rgba(0,0,0,.25)]}
+.bento{@apply relative overflow-hidden cursor-pointer bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 transition-all duration-300 hover:-translate-y-2 hover:bg-white/20}
+.ico{@apply flex items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6}
+.chip{@apply px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-white}
+.badge{@apply px-2.5 py-0.5 rounded-full text-[10px] font-bold}
+.ucard{@apply p-4 rounded-2xl border border-white/60 bg-white/70 backdrop-blur text-left text-slate-700 shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-oag-blue}
+.ucard.on{@apply bg-gradient-to-br from-oag-blue to-oag-deeper text-white border-oag-dark shadow-[0_5px_0_#042648]}
+.node{@apply relative cursor-pointer select-none rounded-2xl bg-white/70 backdrop-blur-md border-2 border-slate-400/40 text-slate-900 shadow-lg px-4 py-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl}
+.leaf{@apply relative cursor-pointer select-none flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white/80 border border-white/70 text-slate-800 shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:border-oag-blue}
+.leaf.on{@apply bg-gradient-to-r from-oag-blue to-oag-dark text-white border-oag-blue shadow-[0_4px_0_#042648]}
+.card{@apply bg-white/70 backdrop-blur-md border border-white/50 shadow-xl rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl}
+.btn-blue{@apply bg-gradient-to-b from-oag-blue to-oag-dark shadow-[0_5px_0_#042648]}
+.dd-i{@apply w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-oag-blue hover:text-white transition-all duration-300}
+.toc-i{@apply w-full text-left pl-8 pr-4 py-3 text-slate-700 flex justify-between transition-all duration-300 hover:bg-white hover:pl-10 hover:text-oag-blue}
+.zoom-btn{@apply absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-oag-dark/90 hover:bg-oag-blue text-white text-xs font-bold shadow-lg backdrop-blur border border-white/20 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer}
+.zoom-btn.zoomed{@apply bg-oag-orange hover:bg-oag-red}
+}
+.node.top{border-color:#042648;border-width:3px}
+.node.amb{border-color:rgba(11,93,166,.5)}
+.node.con{border-color:rgba(230,46,37,.5)}
+.leaf.con:hover{border-color:#e62e25}
+.leaf.con.on{background-image:linear-gradient(to right,#e62e25,#9a1b14);border-color:#e62e25;box-shadow:0 4px 0 #9a1b14}
+.nav-item-active{background:linear-gradient(135deg,#0b5da6,#073b6b);color:#fff!important;box-shadow:0 4px 0 #042648}
+.nav-item-inactive{color:#475569}
+.nav-item-inactive:hover{background:rgba(255,255,255,.9);color:#0b5da6}
+.tab-fade{animation:fadeIn .4s ease-out}
+.rise{opacity:0;animation:slideUp .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.grad{background:linear-gradient(90deg,#f39200,#ffd100,#e62e25,#f39200);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+.float{animation:float 6s ease-in-out infinite}
+.blueprint-grid{background-color:#f8fafc;background-image:linear-gradient(to right,rgba(11,93,166,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(11,93,166,.07) 1px,transparent 1px);background-size:24px 24px}
+.toc-i>span:last-child{font-size:.75rem;color:#94a3b8}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.75rem;font-weight:600;margin-bottom:1.25rem}
+.crumbs a,.crumbs b{padding:.3rem .85rem;border-radius:9999px;transition:all .3s}
+.crumbs a{background:rgba(255,255,255,.8);border:1px solid #cbd5e1;color:#475569}
+.crumbs a:hover{background:#0b5da6;color:#fff;border-color:#0b5da6;transform:translateY(-1px)}
+.crumbs b{background:linear-gradient(135deg,#e62e25,#f39200);color:#fff;box-shadow:0 3px 0 #9a1b14}
+.crumbs i{color:#94a3b8;font-style:normal}
+.tl{position:relative;padding-left:3.25rem}
+.tl:before{content:"";position:absolute;left:1.2rem;top:.5rem;bottom:.5rem;width:4px;border-radius:9px;background:linear-gradient(#0b5da6,#e62e25,#f39200)}
+.tl li{position:relative;margin-bottom:1.25rem}
+.tl li:last-child{margin-bottom:0}
+.dot{position:absolute;left:-3.25rem;top:.15rem;width:2.5rem;height:2.5rem;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#fff;font:800 .85rem Montserrat,sans-serif;border:4px solid #fff;box-shadow:0 4px 10px rgba(7,59,107,.3)}
+.tl-card{background:rgba(255,255,255,.8);border:1px solid #e2e8f0;border-radius:1rem;padding:1rem 1.25rem;box-shadow:0 6px 16px rgba(15,23,42,.07);transition:all .3s}
+.tl-card:hover{transform:translateX(6px);box-shadow:0 10px 24px rgba(11,93,166,.18)}
+.tip:hover{z-index:50}
+.tt{visibility:hidden;opacity:0;position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(6px);width:280px;background:rgba(7,28,52,.96);color:#f8fafc;padding:.8rem 1rem;border-radius:.85rem;font-size:.75rem;line-height:1.45;font-weight:400;text-align:left;box-shadow:0 14px 30px rgba(4,38,72,.35);border:1px solid rgba(142,216,248,.3);z-index:60;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+.tt:after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(7,28,52,.96)}
+.tip:hover>.tt{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+.tt.l{left:0;transform:translateY(6px)}
+.tt.l:after{left:2.5rem}
+.tip:hover>.tt.l{transform:none}
+.tt b{color:#ffd100;display:block;margin-bottom:.2rem}
+.zoom-img{transition:width .25s ease,max-width .25s ease}
+.zoom-img.is-zoomed{width:200%!important;max-width:none!important}
+a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.sun{display:none}
+html.dark .sun{display:block}
+html.dark .moon{display:none}
+html.dark{color-scheme:dark}
+html.dark body{background-color:#050b17;background-image:radial-gradient(rgba(142,216,248,.1) 1px,transparent 1px),radial-gradient(ellipse at 0% 0%,#0b2a52,transparent 55%),radial-gradient(ellipse at 100% 100%,#3b1a0e,transparent 50%)}
+html.dark :is(.glass,.card){background-color:rgba(11,22,42,.72);border-color:rgba(255,255,255,.1)}
+html.dark .card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.8)}
+html.dark :is(.text-slate-900,.text-slate-800){color:#f1f5f9}
+html.dark :is(.text-slate-700,.text-slate-600){color:#cbd5e1}
+html.dark .text-slate-500{color:#94a3b8}
+html.dark :is(.text-oag-blue,.text-oag-dark){color:#8ed8f8}
+html.dark :is(.bg-white,.bg-white\/80,.bg-white\/70,.bg-white\/60){background-color:rgba(16,30,54,.82)}
+html.dark #p1-sub-5 .bg-white{background-color:#fff}
+html.dark .hover\:bg-white:hover{background-color:rgba(40,70,120,.55)}
+html.dark .toc-i:hover{background-color:rgba(40,70,120,.55);color:#8ed8f8}
+html.dark :is(.dd-i,.toc-i){color:#cbd5e1}
+html.dark :is(.divide-slate-200,.divide-slate-200\/80)>:not([hidden])~:not([hidden]){border-color:rgba(255,255,255,.1)}
+html.dark .\!text-slate-700{color:#e2e8f0!important}
+html.dark #p1-prev-btn{box-shadow:0 5px 0 #020611}
+html.dark .crumbs a{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#cbd5e1}
+html.dark .crumbs a:hover{background:#0b5da6;border-color:#0b5da6;color:#fff}
+html.dark .tl-card{background:rgba(16,30,54,.85);border-color:rgba(255,255,255,.1)}
+html.dark .dot{border-color:#0b1426}
+html.dark :is(.border-slate-200,.border-slate-300,.border-slate-200\/70,.border-slate-300\/60,.border-white,.border-white\/50,.border-white\/60){border-color:rgba(255,255,255,.12)}
+html.dark .border-t-oag-orange{border-top-color:#f39200}
+html.dark .nav-item-inactive{color:#cbd5e1}
+html.dark .nav-item-inactive:hover{background:rgba(255,255,255,.12);color:#8ed8f8}
+html.dark :is(.node,.leaf,.ucard){background-color:rgba(16,30,54,.8);color:#e2e8f0}
+html.dark .node.top{border-color:#8ed8f8}
+html.dark :is(.leaf.on,.ucard.on){color:#fff}
+html.dark .blueprint-grid{background-color:#0a1628;background-image:linear-gradient(to right,rgba(142,216,248,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.08) 1px,transparent 1px)}
+html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;padding:.5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
+</style>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
-<body class="bg-slate-50/50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- =========================================================================
-       1. BARRA DE NAVEGACIÓN SUPERIOR CON EL LOGO DE ORURO ARTES GRÁFICAS S.R.L.
-       ========================================================================= -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center justify-between h-20">
+<!-- Símbolos reutilizables: logo y llave del esquema -->
+<svg width="0" height="0" class="absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 100 142">
+<rect width="100" height="114" fill="#0b5da6"/><circle cx="43" cy="64" r="29" fill="#a8dcf3"/><circle cx="46" cy="59" r="24" fill="#ffd100"/>
+<g fill="#f39200"><polygon points="46,59 27,44 34,39"/><polygon points="46,59 23,60 25,52"/><polygon points="46,59 32,79 26,72"/><polygon points="46,59 53,82 44,82"/><polygon points="46,59 69,72 63,79"/></g>
+<circle cx="48" cy="58" r="6.5" fill="#0b5da6"/>
+<path d="M 48,92 C 74,86 85,60 72,38 C 61,21 48,14 55,3 C 32,16 26,38 45,53 C 62,66 64,84 48,92 Z" fill="#e62e25"/>
+<text x="50" y="109" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" fill="#fff" text-anchor="middle">ORURO</text>
+<rect y="114" width="100" height="4" fill="#fff"/><rect y="118" width="100" height="13" fill="#0b5da6"/>
+<text x="50" y="127.5" font-family="Inter, sans-serif" font-weight="700" font-size="8.7" fill="#fff" text-anchor="middle">ARTES GRAFICAS</text>
+<text x="98" y="140" font-family="Montserrat, sans-serif" font-weight="800" font-size="10.5" fill="#0b5da6" text-anchor="end">SRL</text>
+</symbol>
+<path id="brace" d="M35 10C12 25 12 105 4 120C12 135 12 215 35 230" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</defs></svg>
 
-        <!-- IZQUIERDA: LOGO DE ORURO ARTES GRÁFICAS S.R.L. + TÍTULO -->
-        <div class="flex items-center space-x-8">
-          <div onclick="showMainTab('portada')" class="flex items-center space-x-3 cursor-pointer group">
-            
-            <!-- === EDITAR AQUÍ: LOGO DE LA EMPRESA (SVG VECTORIAL FIEL A LA IMAGEN O <IMG>) === -->
-            <!-- Si subes el archivo de imagen a tu repositorio, puedes descomentar la siguiente línea: -->
-            <!-- <img src="logo_oruro.png" alt="Oruro Artes Gráficas SRL" class="h-14 w-auto object-contain"> -->
-            <div class="flex flex-col items-center select-none shrink-0">
-              <svg class="w-10 h-14 rounded-sm shadow-sm border border-slate-200" viewBox="0 0 100 142" xmlns="http://www.w3.org/2000/svg">
-                <!-- Fondo rectangular azul cobalto -->
-                <rect x="0" y="0" width="100" height="114" fill="#0b5da6"/>
-                <!-- Luna creciente celeste -->
-                <circle cx="43" cy="64" r="29" fill="#a8dcf3"/>
-                <!-- Sol amarillo intenso -->
-                <circle cx="46" cy="59" r="24" fill="#ffd100"/>
-                <!-- Rayos de sol internos naranjas -->
-                <g fill="#f39200">
-                  <polygon points="46,59 27,44 34,39"/>
-                  <polygon points="46,59 23,60 25,52"/>
-                  <polygon points="46,59 32,79 26,72"/>
-                  <polygon points="46,59 53,82 44,82"/>
-                  <polygon points="46,59 69,72 63,79"/>
-                </g>
-                <!-- Punto central azul del sol -->
-                <circle cx="48" cy="58" r="6.5" fill="#0b5da6"/>
-                <!-- Llama / Gota roja envolvente hacia arriba -->
-                <path d="M 48,92 C 74,86 85,60 72,38 C 61,21 48,14 55,3 C 32,16 26,38 45,53 C 62,66 64,84 48,92 Z" fill="#e62e25"/>
-                <!-- Texto blanco ORURO -->
-                <text x="50" y="109" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">ORURO</text>
-                <!-- Franja blanca separadora -->
-                <rect x="0" y="114" width="100" height="4" fill="#ffffff"/>
-                <!-- Franja azul inferior ARTES GRAFICAS -->
-                <rect x="0" y="118" width="100" height="13" fill="#0b5da6"/>
-                <text x="50" y="127.5" font-family="Inter, sans-serif" font-weight="700" font-size="8.7" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">ARTES GRAFICAS</text>
-                <!-- Texto inferior derecho SRL -->
-                <text x="98" y="140" font-family="Montserrat, sans-serif" font-weight="800" font-size="10.5" fill="#0b5da6" text-anchor="end">SRL</text>
-              </svg>
-            </div>
-
-            <div class="leading-tight">
-              <span class="font-display font-extrabold text-base sm:text-lg text-oag-dark group-hover:text-oag-blue transition-colors block">
-                Oruro Artes Gráficas
-              </span>
-              <span class="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-                Sistema de Inventarios · SRL
-              </span>
-            </div>
-          </div>
-
-          <nav class="hidden md:flex items-center space-x-6 h-20">
-            <!-- Pestaña: Portada -->
-            <button id="nav-portada" onclick="showMainTab('portada')" class="nav-item-active h-full px-1 text-sm transition-colors flex items-center">
-              Portada
-            </button>
-
-            <!-- Pestaña con Dropdown: I. Generalidades y marco teórico (9 subpestañas independientes) -->
-            <div class="relative group h-full flex items-center">
-              <button id="nav-parte1" onclick="showMainTab('parte1')" class="nav-item-inactive h-full px-1 text-sm transition-colors flex items-center space-x-1">
-                <span>I. Generalidades y marco teórico</span>
-                <svg class="w-3.5 h-3.5 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/>
-                </svg>
-              </button>
-
-              <!-- Menú desplegable que abre cada subpestaña de manera independiente -->
-              <div class="absolute left-0 top-20 w-80 bg-white border border-slate-200 rounded-b-xl shadow-xl py-2 hidden group-hover:block z-50">
-                <div class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
-                  Subpestañas independientes (Parte I)
-                </div>
-                <button onclick="openPart1Sub(1)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">1. Tabla de contenido</button>
-                <button onclick="openPart1Sub(2)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">2. Introducción</button>
-                <button onclick="openPart1Sub(3)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">3. Antecedentes de la organización</button>
-                <button onclick="openPart1Sub(4)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">4. Planteamiento del problema</button>
-                <button onclick="openPart1Sub(5)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">5. Árbol de problemas</button>
-                <button onclick="openPart1Sub(6)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">6. Formulación del problema</button>
-                <button onclick="openPart1Sub(7)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">7. Propósito del estudio (Objetivos)</button>
-                <button onclick="openPart1Sub(8)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">8. Método, medios, instrumentos y alcances</button>
-                <button onclick="openPart1Sub(9)" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-blue-50 hover:text-oag-blue font-medium">9. Planificación de actividades</button>
-              </div>
-            </div>
-
-            <!-- Pestaña: II. Análisis y diseño estructurado -->
-            <button id="nav-parte2" onclick="showMainTab('parte2')" class="nav-item-inactive h-full px-1 text-sm text-left leading-tight transition-colors flex items-center max-w-[160px]">
-              II. Análisis y diseño estructurado
-            </button>
-
-            <!-- Pestaña: III. Análisis y diseño orientado a objetos -->
-            <button id="nav-parte3" onclick="showMainTab('parte3')" class="nav-item-inactive h-full px-1 text-sm text-left leading-tight transition-colors flex items-center max-w-[190px]">
-              III. Análisis y diseño orientado a objetos
-            </button>
-          </nav>
-        </div>
-
-        <!-- DERECHA: Identificador UMSA -->
-        <div class="hidden lg:flex items-center space-x-3 text-right">
-          <span class="px-2.5 py-1 rounded-md bg-oag-blue/10 text-oag-blue font-bold text-xs">
-            UMSA · INF
-          </span>
-          <div class="text-xs text-slate-500 leading-tight border-l border-slate-200 pl-3 text-left">
-            Análisis y Diseño<br>de Sistemas · "A"
+<!-- BARRA DE NAVEGACIÓN -->
+<header class="sticky top-0 z-50 px-3 pt-3">
+<div class="max-w-6xl mx-auto">
+<div class="glass rounded-2xl px-4 h-16 flex items-center justify-between">
+  <div class="flex items-center gap-6">
+    <div onclick="showMainTab('portada')" class="flex items-center gap-3 cursor-pointer group">
+      <svg class="w-9 h-12 rounded-sm shadow border border-slate-200 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"><use href="#logo"/></svg>
+      <div class="leading-tight">
+        <span class="font-display font-extrabold text-base text-oag-dark group-hover:text-oag-blue transition-colors block">Oruro Artes Gráficas</span>
+        <span class="text-[11px] font-semibold text-slate-500 block">Sistema de Inventarios · SRL</span>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-1.5">
+      <button id="nav-portada" onclick="showMainTab('portada')" title="Volver al inicio del proyecto" class="pill-nav nav-item-active">Portada</button>
+      <div class="relative group">
+        <button id="nav-parte1" onclick="showMainTab('parte1')" title="Marco teórico, antecedentes y objetivos" class="pill-nav nav-item-inactive"><span>Generalidades</span>
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
+        <div class="absolute left-0 top-full pt-3 w-72 hidden group-hover:block">
+          <div class="glass rounded-2xl py-2 overflow-hidden">
+            <div class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200/70">Secciones</div>
+            <button onclick="openPart1Sub(1)" class="dd-i">Tabla de contenido</button>
+            <button onclick="openPart1Sub(2)" class="dd-i">Introducción</button>
+            <button onclick="openPart1Sub(3)" class="dd-i">Antecedentes</button>
+            <button onclick="openPart1Sub(4)" class="dd-i">Planteamiento del problema</button>
+            <button onclick="openPart1Sub(5)" class="dd-i">Árbol de problemas</button>
+            <button onclick="openPart1Sub(6)" class="dd-i">Formulación del problema</button>
+            <button onclick="openPart1Sub(7)" class="dd-i">Propósito del estudio</button>
+            <button onclick="openPart1Sub(8)" class="dd-i">Método y alcances</button>
+            <button onclick="openPart1Sub(9)" class="dd-i">Planificación de actividades</button>
           </div>
         </div>
+      </div>
+      <button id="nav-estructural" onclick="showMainTab('estructural')" title="Modelo Esencial: ambiental y conceptual" class="pill-nav nav-item-inactive">Análisis Estructural</button>
+      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y diagramas UML" class="pill-nav nav-item-inactive">Diseño OO</button>
+    </nav>
+  </div>
+  <div class="flex items-center gap-3">
+    <div class="hidden lg:flex items-center gap-3">
+      <span class="px-3 py-1 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white font-bold text-xs shadow">UMSA · INF</span>
+      <div class="text-xs text-slate-500 leading-tight border-l border-slate-300 pl-3">Análisis y Diseño<br>de Sistemas · "A"</div>
+    </div>
+    <button id="theme-toggle" onclick="toggleTheme()" aria-label="Cambiar tema" aria-pressed="false" title="Cambiar a modo nocturno" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-full bg-gradient-to-b from-oag-orange to-oag-red text-white shadow-[0_4px_0_#9a1b14] transition-all duration-300 hover:scale-110 hover:brightness-110 active:translate-y-1 active:shadow-none">
+      <svg class="moon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      <svg class="sun w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+    </button>
+    <button onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-full text-slate-600 hover:bg-white transition-all duration-300 active:scale-90">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden glass rounded-2xl mt-2 p-2 space-y-1">
+  <button onclick="showMainTab('portada');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-semibold text-oag-blue hover:bg-white transition-all duration-300">Portada</button>
+  <button onclick="openPart1Sub(1);toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Generalidades</button>
+  <button onclick="showMainTab('estructural');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Análisis Estructural</button>
+  <button onclick="showMainTab('parte3');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Diseño OO</button>
+</div>
+</div>
+</header>
 
-        <!-- Botón Menú Móvil -->
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
+<main class="flex-grow flex flex-col">
 
+<!-- VISTA 1: PORTADA -->
+<section id="tab-portada" class="tab-fade relative flex-grow overflow-hidden text-white -mt-[76px] pt-[76px]">
+  <div class="absolute inset-0 bg-cover bg-center bg-oag-deeper" style="background-image:url('https://images.unsplash.com/photo-1562564055-71e051d33c19?q=80&w=2070')"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-oag-deeper/95 via-oag-dark/85 to-oag-blue/70"></div>
+  <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-oag-orange/20 blur-3xl"></div>
+  <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-oag-red/20 blur-3xl"></div>
+
+  <div class="relative max-w-6xl mx-auto px-5 py-12 sm:py-16 space-y-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur">
+          <span class="w-2 h-2 rounded-full bg-oag-orange animate-pulse"></span>
+          <span class="text-oag-orange font-bold text-xs">Caso de estudio · Industria gráfica boliviana</span>
+        </div>
+        <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.08] tracking-tight drop-shadow-lg">
+          <span class="rise block" style="--d:.15s">Sistema Informático</span>
+          <span class="rise block" style="--d:.35s"><span class="grad">de Control de Inventarios</span></span>
+        </h1>
+        <div class="rise flex gap-2" style="--d:.5s"><div class="w-14 h-1.5 bg-oag-red rounded-full"></div><div class="w-8 h-1.5 bg-oag-orange rounded-full"></div><div class="w-4 h-1.5 bg-oag-sky rounded-full"></div></div>
+        <p class="rise text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl" style="--d:.6s">Propuesta de análisis y diseño para la gestión centralizada de materias primas, insumos, productos terminados (Almacenes 1 y 2), alertas de reposición y cotizaciones de proveedores en <strong class="text-white">Oruro Artes Gráficas S.R.L.</strong></p>
+        <div class="rise flex flex-wrap gap-4 pt-2" style="--d:.75s">
+          <button onclick="showMainTab('estructural')" class="btn btn-red">Explorar el proyecto</button>
+          <button onclick="showMainTab('parte3')" class="btn btn-ghost">Ver modelado</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 rise" style="--d:.5s">
+        <div class="float">
+        <div class="bg-white/80 backdrop-blur-xl text-slate-800 rounded-3xl p-6 shadow-2xl border border-white/60 border-t-4 border-t-oag-orange transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(243,146,0,.35)]">
+          <div class="flex items-center gap-4 pb-5 mb-5 border-b border-slate-200">
+            <svg class="w-14 h-20 shrink-0 rounded shadow border border-slate-200"><use href="#logo"/></svg>
+            <div>
+              <span class="text-[11px] font-bold text-oag-red block">Universidad Mayor de San Andrés</span>
+              <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">Carrera de Informática</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Materia: "Análisis y diseño de sistemas" · Paralelo "A"</p>
+            </div>
+          </div>
+          <div class="space-y-3 text-sm">
+            <div class="flex justify-between items-center py-1.5 border-b border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-400">Docente</span>
+              <span class="font-semibold text-slate-800">Lic. Miguel Cotaña Mier</span>
+            </div>
+            <div class="py-1.5 border-b border-slate-200/70">
+              <span class="text-xs font-semibold text-slate-400 block mb-1.5">Integrantes</span>
+              <ul class="space-y-1 text-slate-700 font-medium pl-3 border-l-4 border-oag-blue text-xs">
+                <li>Chambi Barreto Carlos Ernesto</li><li>Mamani Leyva Abraham Severo</li><li>Mariscal Herrera Heidy Berenice</li>
+                <li>Martinez Contreras Mijael Wilmer</li><li>Narvaez Cruz Ariel Alex</li><li>Ohara Ticona Vladimir Kim</li>
+              </ul>
+            </div>
+            <div class="flex justify-between items-center pt-1 text-xs text-slate-500">
+              <span>Domicilio: Av. Núñez del Prado N.º 971</span><span class="font-bold text-oag-blue">La Paz · 2026</span>
+            </div>
+          </div>
+        </div>
+        </div>
       </div>
     </div>
 
-    <!-- Menú Desplegable Móvil -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-3 space-y-2">
-      <button onclick="showMainTab('portada'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-semibold text-oag-blue">Portada</button>
-      <button onclick="openPart1Sub(1); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-slate-700">I. Generalidades y marco teórico</button>
-      <button onclick="showMainTab('parte2'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-slate-700">II. Análisis y diseño estructurado</button>
-      <button onclick="showMainTab('parte3'); toggleMobileMenu();" class="block w-full text-left py-2 text-sm font-medium text-slate-700">III. Análisis y diseño orientado a objetos</button>
+    <!-- BENTO GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8 border-t border-white/15">
+      <div onclick="showMainTab('estructural')" class="bento group reveal lg:col-span-2 lg:row-span-2 flex flex-col justify-between gap-6 hover:border-oag-sky hover:shadow-[0_0_40px_rgba(142,216,248,.35)]">
+        <div class="flex items-start justify-between">
+          <div class="ico w-20 h-20 from-oag-blue to-oag-sky"><svg class="w-11 h-11" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+          <span class="badge bg-emerald-400/20 text-emerald-300">Completado</span>
+        </div>
+        <div>
+          <h3 class="font-display font-black text-3xl group-hover:text-oag-sky transition-colors">Análisis Estructural</h3>
+          <p class="text-sm text-slate-200 mt-2 leading-relaxed max-w-md">Modelo Esencial en un esquema interactivo por capas: Modelo Ambiental y Modelo Conceptual.</p>
+          <div class="flex flex-wrap gap-2 mt-4"><span class="chip">Modelo Esencial</span><span class="chip">Ambiental</span><span class="chip">Conceptual</span><span class="chip">DFD · DERE</span></div>
+        </div>
+      </div>
+
+      <div onclick="openAE('dc')" class="bento group reveal lg:col-span-2 flex flex-col justify-between gap-5 hover:border-oag-orange hover:shadow-[0_0_40px_rgba(243,146,0,.4)]" style="--d:.1s">
+        <div class="flex items-start justify-between">
+          <div class="ico w-16 h-16 from-oag-orange to-yellow-400"><svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg></div>
+          <span class="badge bg-white/15 text-slate-200">En progreso</span>
+        </div>
+        <div>
+          <h3 class="font-display font-black text-2xl group-hover:text-oag-orange transition-colors">Diagramas de Flujo</h3>
+          <p class="text-sm text-slate-200 mt-1.5">Diagrama de Contexto, DFD Nivel 1 y Entidad-Relación.</p>
+        </div>
+      </div>
+
+      <div onclick="showMainTab('parte3')" class="bento group reveal flex flex-col justify-between gap-5 hover:border-oag-red hover:shadow-[0_0_40px_rgba(230,46,37,.45)]" style="--d:.2s">
+        <div class="flex items-start justify-between">
+          <div class="ico w-14 h-14 from-oag-red to-oag-orange"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+          <span class="badge bg-white/15 text-slate-200">Completado</span>
+        </div>
+        <div>
+          <h3 class="font-display font-black text-xl group-hover:text-red-300 transition-colors">Orientado a Objetos</h3>
+          <p class="text-xs text-slate-300 mt-1.5">Casos de Uso, Clases UML y Árbol de Problemas.</p>
+        </div>
+      </div>
+
+      <div class="bento group reveal flex flex-col justify-center text-center hover:border-oag-orange" style="--d:.3s">
+        <span class="font-display font-black text-6xl grad">+10</span>
+        <span class="text-sm text-slate-200 mt-1">años de experiencia gráfica a nivel nacional</span>
+      </div>
     </div>
-  </header>
+  </div>
+</section>
 
+<!-- VISTA 2: GENERALIDADES Y MARCO TEÓRICO -->
+<section id="tab-parte1" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-5xl mx-auto px-4 sm:px-6">
 
-  <!-- =========================================================================
-       CONTENEDOR PRINCIPAL DE VISTAS
-       ========================================================================= -->
-  <main class="flex-grow flex flex-col">
+  <!-- SUB 1 -->
+  <div id="p1-sub-1" class="tab-fade card">
+    <nav class="crumbs" data-c="Tabla de contenido"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-6">Tabla de <span class="grad">contenido</span></h2>
+    <div class="rounded-2xl overflow-hidden border border-white/60 bg-white/60 divide-y divide-slate-200/80 text-sm sm:text-[15px] shadow-lg">
+      <button onclick="showMainTab('portada')" class="w-full text-left px-4 py-3.5 font-bold text-slate-900 hover:bg-white transition-all duration-300 flex justify-between"><span>Portada</span><span class="text-xs font-normal text-slate-400">Inicio</span></button>
+      <div class="px-4 py-3 font-bold text-white bg-gradient-to-r from-oag-dark to-oag-blue">Generalidades y marco teórico</div>
+      <button onclick="openPart1Sub(1)" class="w-full text-left pl-8 pr-4 py-3 text-oag-blue font-semibold bg-oag-blue/10 flex justify-between"><span>Tabla de contenido</span><span class="text-xs">Vista actual</span></button>
+      <button onclick="openPart1Sub(2)" class="toc-i"><span>Introducción</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(3)" class="toc-i"><span>Antecedentes de la organización</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(4)" class="toc-i"><span>Planteamiento del problema</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(5)" class="toc-i"><span>Árbol de problemas</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(6)" class="toc-i"><span>Formulación del problema</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(7)" class="toc-i"><span>Propósito del estudio</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(8)" class="toc-i"><span>Método y alcances</span><span>Abrir →</span></button>
+      <button onclick="openPart1Sub(9)" class="toc-i"><span>Planificación de actividades</span><span>Abrir →</span></button>
+    </div>
+  </div>
 
-    <!-- =======================================================================
-         VISTA 1: PORTADA ORIGINAL (COMBINADA CON EL LOGO DE ORURO ARTES GRÁFICAS)
-         ======================================================================= -->
-    <section id="tab-portada" class="tab-fade bg-gradient-to-br from-oag-deeper via-oag-dark to-oag-blue text-white flex-grow flex flex-col justify-between py-12 sm:py-16 relative overflow-hidden">
+  <!-- SUB 2 -->
+  <div id="p1-sub-2" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Introducción"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-6"><span class="grad">Introducción</span></h2>
+    <div class="space-y-4 text-slate-700 leading-relaxed text-[15px] max-w-3xl">
+      <p class="reveal">El sector de la industria gráfica y de las imprentas enfrenta el desafío de administrar adecuadamente las materias primas e insumos, considerando la variedad de materiales utilizados. En este contexto, el control de inventarios constituye un aspecto importante para conocer las existencias disponibles, identificar las necesidades de reposición y disponer de información organizada para apoyar la toma de decisiones.</p>
+      <p class="reveal" style="--d:.1s"><strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa dedicada al diseño gráfico y a los servicios de impresión. Para desarrollar sus actividades, requiere materias primas e insumos como papel, tintas, cartones y otros materiales relacionados.</p>
+      <p class="reveal" style="--d:.2s">Actualmente, la empresa no cuenta con un sistema informático de inventarios que permita gestionar de manera centralizada la información. Ante esta situación, el presente proyecto tiene como objetivo principal realizar el análisis y diseño de un sistema informático de inventarios, aplicando los enfoques de <strong>Análisis Estructurado</strong> y <strong>UML</strong>.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white text-xs font-bold shadow-md">Análisis Estructurado</span>
+      <span class="px-4 py-1.5 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow-md">UML</span>
+    </div>
+  </div>
+
+  <!-- SUB 3: TIMELINE -->
+  <div id="p1-sub-3" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Antecedentes"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-8">Antecedentes de la <span class="grad">Organización</span></h2>
+    <ol class="tl text-sm text-slate-700">
+      <li class="reveal"><span class="dot bg-oag-blue">•</span><div class="tl-card"><h4 class="font-bold text-oag-dark">Constitución legal</h4><p class="text-xs mt-1"><strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa legalmente constituida en Bolivia, con domicilio legal en la avenida Núñez del Prado N.º 971, zona Ciudad Satélite.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-dark">•</span><div class="tl-card"><h4 class="font-bold text-oag-dark">Más de diez años de trayectoria</h4><p class="text-xs mt-1">Experiencia en la prestación de servicios gráficos a nivel nacional.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-sky !text-oag-deeper">a</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Preprensa <span class="text-[11px] font-medium text-slate-400">· Infraestructura y maquinaria</span></h4><p class="text-xs mt-1">Preparación de archivos. Cuenta con 7 Computadoras Mac y equipos CTP.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-orange">b</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Prensa</h4><p class="text-xs mt-1">Impresión con maquinaria Heidelberg Speedmaster 52 y 74.</p></div></li>
+      <li class="reveal"><span class="dot bg-oag-red">c</span><div class="tl-card"><h4 class="font-bold text-oag-blue">Postprensa</h4><p class="text-xs mt-1">Dobladoras, Guillotinas, Estampadora, Plastificadora, etc.</p></div></li>
+    </ol>
+  </div>
+
+  <!-- SUB 4 -->
+  <div id="p1-sub-4" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Planteamiento del Problema"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Planteamiento del <span class="grad">Problema</span></h2>
+    <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
+  </div>
+
+  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN ZOOM x2 / x1 -->
+  <div id="p1-sub-5" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Árbol de Problemas"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
+    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+      <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="img-arbol" src="Imagenes/ArbolProblemas.png" alt="Árbol de Problemas" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+      </div>
+      <button type="button" onclick="toggleZoom('img-arbol', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SUB 6 -->
+  <div id="p1-sub-6" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Formulación del Problema"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Formulación del <span class="grad">Problema</span></h2>
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-oag-blue/10 to-oag-orange/10 border-l-4 border-oag-blue text-slate-800 font-medium leading-relaxed">
+      ¿De qué manera el análisis y diseño de un sistema informático de inventarios permitirá centralizar el control de existencias de los Almacenes 1 y 2, automatizar alertas de reposición y optimizar la gestión de cotizaciones con proveedores en Oruro Artes Gráficas S.R.L.?
+    </div>
+  </div>
+
+  <!-- SUB 7 -->
+  <div id="p1-sub-7" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Propósito del Estudio"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Propósito y <span class="grad">Objetivos</span></h2>
+    <div class="space-y-4 text-sm text-slate-700">
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-blue mb-1">Objetivo General</h3><p>Realizar el análisis y diseño de un sistema informático de inventarios para Oruro Artes Gráficas S.R.L., empleando las metodologías de Análisis Estructurado y Orientado a Objetos (UML).</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-blue mb-2">Objetivos Específicos</h3><ul class="list-disc pl-5 space-y-1"><li>Diagnosticar los procesos actuales de control de insumos y productos terminados.</li><li>Elaborar el Modelo Esencial (Ambiental y Conceptual) mediante DFD y DERE.</li><li>Modelar los Casos de Uso y el Diagrama de Clases UML del sistema.</li></ul></div>
+    </div>
+  </div>
+
+  <!-- SUB 8 -->
+  <div id="p1-sub-8" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Método y Alcances"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Método y <span class="grad">Alcances</span></h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-700">
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Método</h3><p>Enfoque sistémico descriptivo aplicado a los flujos operativos de almacén y compras.</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Medios</h3><p>Observación directa en planta y revisión documental de notas de ingreso/salida.</p></div>
+      <div class="p-5 rounded-2xl bg-white/60 border border-slate-200"><h3 class="font-bold text-oag-dark mb-1">Instrumentos</h3><p>Entrevistas estructuradas al personal de gerencia, almacén y producción.</p></div>
+    </div>
+  </div>
+
+  <!-- SUB 9 -->
+  <div id="p1-sub-9" class="tab-fade hidden card">
+    <nav class="crumbs" data-c="Planificación de Actividades"></nav>
+    <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Planificación de <span class="grad">Actividades</span></h2>
+    <div class="overflow-x-auto rounded-2xl border border-slate-200">
+      <table class="w-full text-sm text-left text-slate-700">
+        <thead class="bg-oag-dark text-white font-bold"><tr><th class="px-4 py-3">Etapa</th><th class="px-4 py-3">Descripción</th><th class="px-4 py-3">Producto</th></tr></thead>
+        <tbody class="divide-y divide-slate-200 bg-white/60">
+          <tr><td class="px-4 py-3 font-bold">Relevamiento</td><td class="px-4 py-3">Diagnóstico situacional en planta</td><td class="px-4 py-3">Árbol de Problemas</td></tr>
+          <tr><td class="px-4 py-3 font-bold">Análisis Estructurado</td><td class="px-4 py-3">Modelo Esencial (Ambiental y Conceptual)</td><td class="px-4 py-3">DD, DC, LA, DFD y DERE</td></tr>
+          <tr><td class="px-4 py-3 font-bold">Diseño OO</td><td class="px-4 py-3">Modelado orientado a objetos</td><td class="px-4 py-3">Casos de Uso y Clases UML</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</section>
+
+<!-- VISTA 3: ANÁLISIS ESTRUCTURAL -->
+<section id="tab-estructural" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+  <div class="card">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-oag-blue block">Modelo Esencial · Exploración por Capas</span>
+        <h2 class="font-display font-black text-3xl text-slate-900">Análisis <span class="grad">Estructural</span></h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="toggleAllAE()" class="px-4 py-2 rounded-xl bg-white/80 border border-slate-300 text-xs font-bold text-slate-700 hover:border-oag-blue transition">Expandir / Contraer todo</button>
+      </div>
+    </div>
+
+    <!-- Árbol jerárquico interactivo -->
+    <div class="blueprint-grid rounded-3xl p-6 sm:p-10 border border-slate-300/70 overflow-x-auto">
+      <div class="min-w-[740px]">
+        <div class="flex justify-center mb-10">
+          <div onclick="toggleLayerAE('ae-esencial')" class="node top tip px-10 py-3.5 text-center">
+            <span class="font-display font-black text-xl">Análisis Estructural</span>
+            <div class="tt"><b>Análisis Estructural</b>Separa la esencia lógica del sistema (Modelo Esencial) de su implementación física. Haz clic para desplegar el Modelo Esencial.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 items-center gap-4 min-h-[240px]">
+          <!-- Capa 1: Modelo Esencial -->
+          <div class="col-span-3 flex justify-end">
+            <div onclick="toggleLayerAE('ae-esencial')" class="node tip text-right w-full">
+              <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 1 · Clic</span>
+              <span class="font-display font-extrabold text-lg block leading-tight">Modelo Esencial</span>
+              <span id="badge-ae-esencial" class="text-[11px] text-slate-500 font-semibold">+ Desplegar ramas</span>
+              <div class="tt l"><b>¿Cómo hacer el Modelo Esencial?</b>Define qué debe hacer el sistema sin depender de tecnología: se divide en Modelo Ambiental y Modelo Conceptual.</div>
+            </div>
+          </div>
+
+          <div id="brace-ae-esencial" class="hidden col-span-1 flex justify-center text-slate-800">
+            <svg class="w-10 h-60" viewBox="0 0 40 240"><use href="#brace"/></svg>
+          </div>
+
+          <!-- Capa 2: Ambiental y Conceptual -->
+          <div id="ae-esencial" class="hidden col-span-8 space-y-8">
+            <!-- Rama Ambiental -->
+            <div class="grid grid-cols-8 items-center gap-2">
+              <div class="col-span-3">
+                <div onclick="toggleLayerAE('ae-ambiental')" class="node amb tip">
+                  <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 2A · Clic</span>
+                  <span class="font-display font-bold text-base block leading-tight">Modelo Ambiental</span>
+                  <span id="badge-ae-ambiental" class="text-[11px] text-oag-blue font-semibold">+ Ver DD, DC, LA</span>
+                  <div class="tt l"><b>¿Cómo hacer el Modelo Ambiental?</b>Delimita la frontera entre el sistema y los agentes externos mediante DD, DC y LA.</div>
+                </div>
+              </div>
+              <div id="brace-ae-ambiental" class="hidden col-span-1 flex justify-center text-oag-blue">
+                <svg class="w-8 h-32" viewBox="0 0 40 240"><use href="#brace"/></svg>
+              </div>
+              <div id="ae-ambiental" class="hidden col-span-4 space-y-2">
+                <div id="leaf-dd" onclick="openAE('dd')" class="leaf tip">
+                  <div><strong class="font-display">DD</strong> <span class="text-xs opacity-80">(Declaración de Datos)</span></div>
+                  <span class="text-xs font-bold">Ver →</span>
+                  <div class="tt"><b>DD · Declaración de Datos</b>Define el propósito principal del sistema, sus límites y responsabilidades.</div>
+                </div>
+                <div id="leaf-dc" onclick="openAE('dc')" class="leaf tip">
+                  <div><strong class="font-display">DC</strong> <span class="text-xs opacity-80">(Diagrama de Contexto)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DC · Diagrama de Contexto</b>Muestra el sistema como un proceso único interactuando con entidades externas.</div>
+                </div>
+                <div id="leaf-la" onclick="openAE('la')" class="leaf tip">
+                  <div><strong class="font-display">LA</strong> <span class="text-xs opacity-80">(Lista de Acontecimientos)</span></div>
+                  <span class="text-xs font-bold">Ver →</span>
+                  <div class="tt"><b>LA · Lista de Acontecimientos</b>Enumera los eventos externos a los que el sistema debe responder.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Rama Conceptual -->
+            <div class="grid grid-cols-8 items-center gap-2">
+              <div class="col-span-3">
+                <div onclick="toggleLayerAE('ae-conceptual')" class="node con tip">
+                  <span class="text-[10px] font-bold uppercase text-oag-red block">Capa 2B · Clic</span>
+                  <span class="font-display font-bold text-base block leading-tight">Modelo Conceptual</span>
+                  <span id="badge-ae-conceptual" class="text-[11px] text-oag-red font-semibold">+ Ver DFD, DERE</span>
+                  <div class="tt l"><b>¿Cómo hacer el Modelo Conceptual?</b>Describe el comportamiento interno y la estructura de datos del sistema (DFD y DERE).</div>
+                </div>
+              </div>
+              <div id="brace-ae-conceptual" class="hidden col-span-1 flex justify-center text-oag-red">
+                <svg class="w-8 h-24" viewBox="0 0 40 240"><use href="#brace"/></svg>
+              </div>
+              <div id="ae-conceptual" class="hidden col-span-4 space-y-2">
+                <div id="leaf-dfd" onclick="openAE('dfd')" class="leaf con tip">
+                  <div><strong class="font-display">DFD</strong> <span class="text-xs opacity-80">(DFD Nivel 1)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DFD · Diagrama de Flujo de Datos</b>Descompone el sistema en procesos, flujos de datos y almacenes (D1-D5).</div>
+                </div>
+                <div id="leaf-dere" onclick="openAE('dere')" class="leaf con tip">
+                  <div><strong class="font-display">DERE</strong> <span class="text-xs opacity-80">(Entidad Relación)</span></div>
+                  <span class="text-xs font-bold">Ver imagen →</span>
+                  <div class="tt"><b>DERE · Entidad Relación</b>Modela entidades, atributos y cardinalidades del dominio de inventarios.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor dinámico del apartado seleccionado con botón Zoom x2 / x1 -->
+  <div id="ae-content" class="card">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <span id="ae-tag" class="badge bg-oag-blue text-white">Modelo Ambiental</span>
+        <h3 id="ae-title" class="font-display font-black text-2xl text-slate-900 mt-1">Diagrama de Contexto (DFD Nivel 0)</h3>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="openAE('dd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DD</button>
+        <button onclick="openAE('dc')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DC</button>
+        <button onclick="openAE('la')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">LA</button>
+        <button onclick="openAE('dfd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-red">DFD</button>
+        <button onclick="openAE('dere')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-red">DERE</button>
+      </div>
+    </div>
+    <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
+    <div class="relative bg-white rounded-2xl border border-slate-200">
+      <div id="ae-body" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+      </div>
+      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- VISTA 4: DISEÑO ORIENTADO A OBJETOS -->
+<section id="tab-parte3" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+
+  <!-- Selector superior con únicamente los 2 botones: Casos de Uso y Clases -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <button id="uml-btn-1" onclick="selectUML(1)" class="ucard on">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 01</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Casos de Uso</span>
+    </button>
+    <button id="uml-btn-2" onclick="selectUML(2)" class="ucard">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 02</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Clases</span>
+    </button>
+  </div>
+
+  <!-- Panel principal UML -->
+  <div class="card">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-oag-yellow/10 blur-3xl pointer-events-none"></div>
-      <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-oag-red/10 blur-3xl pointer-events-none"></div>
-
-      <div class="max-w-6xl mx-auto px-6 w-full relative z-10 space-y-12">
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-
-          <!-- Columna Izquierda (7 cols): Presentación e Identidad -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
-              <span class="w-2 h-2 rounded-full bg-oag-yellow"></span>
-              <span class="text-oag-yellow font-bold text-xs uppercase tracking-widest">
-                CASO DE ESTUDIO · INDUSTRIA GRÁFICA BOLIVIANA
-              </span>
-            </div>
-
-            <!-- === EDITAR AQUÍ: TÍTULO PRINCIPAL DE LA PORTADA === -->
-            <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.06] tracking-tight text-white">
-              Sistema Informático de Control de Inventarios
-            </h1>
-
-            <!-- Franja tricolor inspirada en el logo (Rojo, Amarillo y Celeste) -->
-            <div class="flex items-center space-x-2">
-              <div class="w-14 h-1.5 bg-oag-red rounded-full"></div>
-              <div class="w-8 h-1.5 bg-oag-yellow rounded-full"></div>
-              <div class="w-4 h-1.5 bg-oag-sky rounded-full"></div>
-            </div>
-
-            <p class="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl">
-              Propuesta de análisis y diseño para la gestión centralizada de materias primas, insumos, productos terminados (Almacenes 1 y 2), alertas de reposición y cotizaciones de proveedores en <strong>Oruro Artes Gráficas S.R.L.</strong>
-            </p>
-
-          
-          <!-- <div class="pt-2">
-              <p class="text-xs font-semibold uppercase tracking-wider text-oag-sky mb-2.5">
-                Explorar apartados del Capítulo I (Vistas independientes):
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="openPart1Sub(1)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  1. Índice General
-                </button>
-                <button onclick="openPart1Sub(2)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  2. Introducción
-                </button>
-                <button onclick="openPart1Sub(3)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  3. Antecedentes
-                </button>
-                <button onclick="openPart1Sub(4)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  4. Problema
-                </button>
-                <button onclick="openPart1Sub(5)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  5. Árbol de Problemas
-                </button>
-                <button onclick="openPart1Sub(7)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  7. Objetivos
-                </button>
-                <button onclick="openPart1Sub(9)" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-oag-yellow hover:text-slate-900 text-xs font-medium transition-all border border-white/15">
-                  9. Cronograma Gantt
-                </button>
-              </div>
-            </div>
-          -->
-          </div>
-          <div class="lg:col-span-5">
-            <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-2xl border-t-4 border-oag-yellow">
-              <div class="flex items-center space-x-4 pb-5 mb-5 border-b border-slate-200">
-      
-                <svg class="w-14 h-20 rounded shadow-sm border border-slate-200 shrink-0" viewBox="0 0 100 142" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="0" y="0" width="100" height="114" fill="#0b5da6"/>
-                  <circle cx="43" cy="64" r="29" fill="#a8dcf3"/>
-                  <circle cx="46" cy="59" r="24" fill="#ffd100"/>
-                  <g fill="#f39200">
-                    <polygon points="46,59 27,44 34,39"/>
-                    <polygon points="46,59 23,60 25,52"/>
-                    <polygon points="46,59 32,79 26,72"/>
-                    <polygon points="46,59 53,82 44,82"/>
-                    <polygon points="46,59 69,72 63,79"/>
-                  </g>
-                  <circle cx="48" cy="58" r="6.5" fill="#0b5da6"/>
-                  <path d="M 48,92 C 74,86 85,60 72,38 C 61,21 48,14 55,3 C 32,16 26,38 45,53 C 62,66 64,84 48,92 Z" fill="#e62e25"/>
-                  <text x="50" y="109" font-family="Montserrat, sans-serif" font-weight="900" font-size="21" fill="#ffffff" text-anchor="middle">ORURO</text>
-                  <rect x="0" y="114" width="100" height="4" fill="#ffffff"/>
-                  <rect x="0" y="118" width="100" height="13" fill="#0b5da6"/>
-                  <text x="50" y="127.5" font-family="Inter, sans-serif" font-weight="700" font-size="8.7" fill="#ffffff" text-anchor="middle">ARTES GRAFICAS</text>
-                  <text x="98" y="140" font-family="Montserrat, sans-serif" font-weight="800" font-size="10.5" fill="#0b5da6" text-anchor="end">SRL</text>
-                </svg>
-
-                <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-oag-red block">
-                    UNIVERSIDAD MAYOR DE SAN ANDRÉS
-                  </span>
-                  <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">
-                    Carrera de Informática
-                  </h2>
-                  <p class="text-xs text-slate-500 mt-0.5">
-                    Materia: "Análisis y diseño de sistemas" · Paralelo "A"
-                  </p>
-                </div>
-              </div>
-
-              <!-- Datos del Docente e Integrantes -->
-              <div class="space-y-3 text-sm">
-                <div class="flex justify-between items-center py-1.5 border-b border-slate-100">
-                  <span class="text-xs font-semibold uppercase text-slate-400">Docente:</span>
-                  <span class="font-semibold text-slate-800">Lic. Miguel Cotaña Mier</span>
-                </div>
-
-                <!-- === EDITAR AQUÍ: NOMBRES DE LOS INTEGRANTES === -->
-                <div class="py-1.5 border-b border-slate-100">
-                  <span class="text-xs font-semibold uppercase text-slate-400 block mb-1.5">Integrantes del Equipo:</span>
-                  <ul class="space-y-1 text-slate-800 font-medium pl-2 border-l-2 border-oag-blue">
-                    <li>• Chambi Barreto Carlos Ernesto</li>
-                    <li>• Mamani Leyva Abraham Severo</li>
-                    <li>• Mariscal Herrera Heidy Berenice</li>
-                    <li>• Martinez Contreras Mijael Wilmer  </li>
-                    <li>• Narvaez Cruz Ariel Alex </li>          
-                    <li>• Ohara Ticona Vladimir Kim</li>
-                  </ul>
-                </div>
-
-                <div class="flex justify-between items-center pt-1 text-xs text-slate-500">
-                  <span>Domicilio Empresa: Av. Núñez del Prado N.º 971</span>
-                  <span class="font-bold text-oag-blue">La Paz · 2026</span>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
+      <!-- Columna izquierda: Diagrama UML con botón Zoom x2 / x1 -->
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h2 id="p3-title" class="font-display font-black text-2xl sm:text-3xl text-slate-900">Casos de Uso del Sistema</h2>
+          <span id="p3-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow">Vista Funcional</span>
         </div>
+        <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
 
-        <!-- BLOQUE INFERIOR DE PORTADA: TARJETAS INTERACTIVAS DE LOS 3 MÓDULOS DEL PROYECTO -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-white/15">
-          
-          <!-- Tarjeta Módulo I -->
-          <div onclick="openPart1Sub(1)" class="group cursor-pointer rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-oag-yellow">MÓDULO I · 9 SUBPESTAÑAS</span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-400/20 text-emerald-300">Completado</span>
-              </div>
-              <h3 class="font-display font-bold text-lg text-white group-hover:text-oag-yellow transition-colors">
-                I. Generalidades y Marco Teórico
-              </h3>
-              <p class="text-xs text-slate-200 mt-1 leading-relaxed">
-                Antecedentes de Oruro Artes Gráficas S.R.L., maquinaria Heidelberg, almacenes, árbol de problemas, objetivos y planificación.
-              </p>
-            </div>
-            <div class="mt-4 text-xs font-semibold text-oag-sky flex items-center space-x-1">
-              <span>Abrir capítulos independientes</span>
-              <span>→</span>
-            </div>
+        <div id="p3-image-container" class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+          <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+            <img id="p3-img" src="Imagenes/CasosUsoUML.png" alt="Diagrama UML" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
           </div>
-
-          <!-- Tarjeta Módulo II -->
-          <div onclick="showMainTab('parte2')" class="group cursor-pointer rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-oag-sky">MÓDULO II · 6 PROCESOS</span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/15 text-slate-200">Estructura lista</span>
-              </div>
-              <h3 class="font-display font-bold text-lg text-white group-hover:text-oag-yellow transition-colors">
-                II. Análisis y Diseño Estructurado
-              </h3>
-              <p class="text-xs text-slate-200 mt-1 leading-relaxed">
-                Lienzo técnico con barra lateral para Requerimientos, Diagrama de Contexto, DFD por niveles, Diccionario y DER.
-              </p>
-            </div>
-            <div class="mt-4 text-xs font-semibold text-oag-sky flex items-center space-x-1">
-              <span>Abrir explorador estructurado</span>
-              <span>→</span>
-            </div>
-          </div>
-
-          <!-- Tarjeta Módulo III -->
-          <div onclick="showMainTab('parte3')" class="group cursor-pointer rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-5 transition-all flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold uppercase tracking-wider text-red-300">MÓDULO III · ARTEFACTOS UML</span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-white/15 text-slate-200">Estructura lista</span>
-              </div>
-              <h3 class="font-display font-bold text-lg text-white group-hover:text-oag-yellow transition-colors">
-                III. Diseño Orientado a Objetos
-              </h3>
-              <p class="text-xs text-slate-200 mt-1 leading-relaxed">
-                Selector de tarjetas para Casos de Uso, Diagrama de Clases, Secuencia, Actividades, Estados y Despliegue.
-              </p>
-            </div>
-            <div class="mt-4 text-xs font-semibold text-oag-sky flex items-center space-x-1">
-              <span>Abrir repositorio de modelos UML</span>
-              <span>→</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- =======================================================================
-         VISTA 2: I. GENERALIDADES Y MARCO TEÓRICO (9 SUBPESTAÑAS INDEPENDIENTES)
-         ======================================================================= -->
-    <section id="tab-parte1" class="tab-fade hidden py-10 sm:py-12 flex-grow">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6">
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 1: TABLA DE CONTENIDO
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-1" class="tab-fade bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-            PARTE I · APARTADO 1
-          </span>
-          <h2 class="font-display font-black text-3xl text-slate-900 mb-2">
-            Tabla de contenido
-          </h2>
-          <p class="text-sm text-slate-500 mb-6">
-            Haz clic en cualquier apartado para abrir su vista independiente:
-          </p>
-
-          <div class="border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-200 text-sm sm:text-[15px]">
-            <button onclick="showMainTab('portada')" class="w-full text-left px-4 py-3.5 font-bold text-slate-900 bg-white hover:bg-blue-50/60 transition-colors flex items-center justify-between">
-              <span>Portada</span>
-              <span class="text-xs font-normal text-slate-400">Inicio</span>
-            </button>
-
-            <div class="px-4 py-3 font-bold text-oag-dark bg-slate-50">
-              I. Generalidades y marco teórico
-            </div>
-
-            <button onclick="openPart1Sub(1)" class="w-full text-left pl-8 pr-4 py-3 text-oag-blue font-semibold bg-blue-50/40 hover:bg-blue-50 transition-colors flex justify-between">
-              <span>1. Tabla de contenido</span>
-              <span class="text-xs">Vista actual</span>
-            </button>
-            <button onclick="openPart1Sub(2)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>2. Introducción</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(3)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>3. Antecedentes de la organización</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(4)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>4. Planteamiento del problema</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(5)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>5. Árbol de problemas</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(6)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>6. Formulación del problema</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(7)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>7. Propósito del estudio (objetivo general y específicos)</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(8)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>8. Método, medios e instrumentos de investigación, justificación y alcances</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-            <button onclick="openPart1Sub(9)" class="w-full text-left pl-8 pr-4 py-3 text-slate-700 hover:bg-slate-50 hover:text-oag-blue transition-colors flex justify-between">
-              <span>9. Planificación de actividades</span>
-              <span class="text-xs text-slate-400">Abrir pestaña →</span>
-            </button>
-
-            <button onclick="showMainTab('parte2')" class="w-full text-left px-4 py-3.5 font-bold text-slate-900 bg-slate-50 hover:bg-slate-100 transition-colors flex justify-between">
-              <span>II. Análisis y diseño estructurado</span>
-              <span class="text-xs font-normal text-oag-blue">Módulo II →</span>
-            </button>
-
-            <button onclick="showMainTab('parte3')" class="w-full text-left px-4 py-3.5 font-bold text-slate-900 bg-slate-50 hover:bg-slate-100 transition-colors flex justify-between">
-              <span>III. Análisis y diseño orientado a objetos</span>
-              <span class="text-xs font-normal text-oag-blue">Módulo III →</span>
-            </button>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 2: INTRODUCCIÓN
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-2" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-            I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.1
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-6">
-            2. Introducción
-          </h2>
-          <div class="space-y-4 text-slate-700 leading-relaxed text-[15px]">
-            <p>
-              El sector de la industria gráfica y de las imprentas artesanales y semiindustriales enfrenta el desafío de administrar adecuadamente las materias primas e insumos necesarios para sus actividades, considerando la variedad de materiales utilizados, sus diferentes características y la necesidad de mantener un equilibrio entre calidad y costos. En este contexto, el control de inventarios constituye un aspecto importante para conocer las existencias disponibles, identificar las necesidades de reposición y disponer de información organizada para apoyar la toma de decisiones.
-            </p>
-            <p>
-              <strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa dedicada al diseño gráfico y a los servicios de impresión, que inició sus actividades en 2005 y cuenta con más de diez años de experiencia trabajando con clientes del sector privado y público, entre ellos el <strong>Ministerio de Educación</strong>. Para desarrollar sus actividades, requiere materias primas e insumos como papel, tintas, cartones y otros materiales relacionados con los trabajos de impresión. La disponibilidad de estos recursos es importante para organizar las adquisiciones y atender los requerimientos de sus clientes.
-            </p>
-            <p>
-              La empresa tiene como misión proporcionar soluciones de impresión de alta calidad que superen las expectativas de sus clientes, utilizando tecnología de vanguardia y un equipo comprometido con la excelencia. Asimismo, su visión es ser líder en la industria de impresión a nivel nacional e internacional, con reconocimiento por su innovación, calidad y compromiso con la sostenibilidad ambiental.
-            </p>
-            <p>
-              Actualmente, la empresa no cuenta con un sistema informático de inventarios que permita gestionar de manera centralizada la información sobre las materias primas e insumos disponibles. Esta situación plantea la necesidad de contar con un mecanismo organizado para registrar y consultar las existencias, controlar las entradas y salidas de materiales, conocer las cantidades disponibles e identificar posibles faltantes o excedentes. Asimismo, resulta importante disponer de información que facilite la determinación de las necesidades de reposición y la planificación de futuras adquisiciones.
-            </p>
-            <p>
-              Otro aspecto relacionado con la gestión de los materiales es la selección de proveedores. Parte de las adquisiciones se realiza considerando las alternativas disponibles en el mercado, buscando un equilibrio entre precio y calidad. Por ello, el sistema propuesto también contempla, dentro de su alcance, el registro y la comparación de cotizaciones, así como la organización de información que permita evaluar a los proveedores habituales. Estas funciones complementarán el control de inventarios y servirán como apoyo para la toma de decisiones de compra, sin sustituir el objetivo principal del proyecto.
-            </p>
-            <p>
-              Ante esta situación, el presente proyecto tiene como objetivo principal realizar el análisis y diseño de un sistema informático de inventarios para <strong>Oruro Artes Gráficas S.R.L.</strong>, orientado al registro, control y consulta de las existencias y de sus movimientos. Para su desarrollo se aplicarán los enfoques de <strong>Análisis Estructurado</strong> y <strong>Análisis y Diseño Orientado a Objetos mediante UML</strong>, estableciendo una base de diseño para una futura implementación informática adaptada a las necesidades de la empresa.
-            </p>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 3: ANTECEDENTES DE LA ORGANIZACIÓN
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-3" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-          <div>
-            <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-              I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.2
-            </span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-4">
-              3. Antecedentes de la Organización
-            </h2>
-            <p class="text-slate-700 leading-relaxed text-[15px]">
-              <strong>Oruro Artes Gráficas S.R.L.</strong> es una empresa legalmente constituida en Bolivia, con domicilio legal en la <strong>avenida Núñez del Prado N.º 971, zona Ciudad Satélite</strong>. Cuenta con más de diez años de experiencia en la prestación de servicios gráficos a nivel nacional, desarrollando actividades relacionadas con el diseño, la preparación de artes para impresión, la impresión y los acabados gráficos. A lo largo de su trayectoria, ha trabajado con clientes del sector privado y público, entre ellos el Ministerio de Educación.
-            </p>
-          </div>
-
-          <!-- 1.2.1 Infraestructura y maquinaria de producción -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
-            <h3 class="font-bold text-lg text-slate-900 mb-4">1.2.1 Infraestructura y maquinaria de producción</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-700">
-              <div class="bg-white p-4 rounded-lg border border-slate-200">
-                <h4 class="font-bold text-oag-blue mb-2">a) Preprensa</h4>
-                <p class="mb-2 text-xs text-slate-500">Preparación de archivos y elementos antes de realizar la impresión:</p>
-                <ul class="list-disc pl-5 space-y-1.5">
-                  <li><strong>7 Computadoras de la Marca Mac:</strong> 3 utilizadas en diseño y preparación de trabajos gráficos, 1 de contabilidad, 1 de cotizaciones, 1 de jefatura y 1 sistema de cámaras.</li>
-                  <li><strong>CTP (Computer to Plate):</strong> Equipo empleado para transferir los trabajos digitales a las planchas de impresión.</li>
-                </ul>
-              </div>
-              <div class="bg-white p-4 rounded-lg border border-slate-200">
-                <h4 class="font-bold text-oag-blue mb-2">b) Prensa</h4>
-                <p class="mb-2 text-xs text-slate-500">Impresión de trabajos con maquinaria de la marca Heidelberg:</p>
-                <ul class="list-disc pl-5 space-y-1.5">
-                  <li><strong>Heidelberg Speedmaster 52</strong> de cuatro cuerpos.</li>
-                  <li><strong>Heidelberg Speedmaster 74</strong> de dos cuerpos.</li>
-                </ul>
-                <p class="mt-2 text-xs text-slate-500">Su utilización requiere disponer oportunamente de materiales e insumos para cada trabajo.</p>
-              </div>
-              <div class="bg-white p-4 rounded-lg border border-slate-200">
-                <h4 class="font-bold text-oag-blue mb-2">c) Postprensa</h4>
-                <p class="mb-2 text-xs text-slate-500">Operaciones posteriores de acabado y presentación final (marca Heidelberg):</p>
-                <p class="leading-relaxed">
-                  Dobladoras, Compaginadoras, Guillotinas, Estampadora, Plastificadora, Sectorizadora, Engrampadora, Emblocadora y Engarradoras.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- 1.2.2 Almacenamiento y 1.2.3 Infraestructura tecnológica -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="border border-slate-200 rounded-xl p-5">
-              <h3 class="font-bold text-base text-slate-900 mb-3">1.2.2 Infraestructura de almacenamiento</h3>
-              <ul class="space-y-3 text-sm text-slate-700">
-                <li>
-                  <strong class="text-oag-blue">• Almacén 1 (Materias primas e insumos):</strong> Destinado al acopio de materiales utilizados en los trabajos gráficos, como papeles de distintos gramajes, cartones, vinilos, sustratos especiales y otros insumos de impresión.
-                </li>
-                <li>
-                  <strong class="text-oag-blue">• Almacén 2 (Productos terminados):</strong> Destinado al almacenamiento de los productos gráficos que han concluido su proceso de elaboración y están listos para su entrega al cliente.
-                </li>
-              </ul>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl p-5">
-              <h3 class="font-bold text-base text-slate-900 mb-3">1.2.3 Infraestructura tecnológica</h3>
-              <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700">
-                <li>1 equipo asignado al control y monitoreo de las máquinas de producción.</li>
-                <li>1 equipo destinado al área contable y financiera (facturación y cobros).</li>
-                <li>3 equipos dedicados al taller de diseño gráfico (preprensa, diseño y validación de artes).</li>
-                <li>1 equipo destinado a la Jefatura o Dirección (supervisión y toma de decisiones).</li>
-                <li>1 equipo dedicado al sistema de seguridad electrónica (cámaras de videovigilancia y alarmas).</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- 1.2.4, 1.2.5 Misión, 1.2.6 Visión y 1.2.7 Relación -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="border border-slate-200 rounded-xl p-5">
-              <h3 class="font-bold text-base text-slate-900 mb-2">1.2.4 Gestión de proveedores</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">
-                La selección busca una relación conveniente entre precio y calidad (marca, tipo de material, grosor), por lo que comparar cotizaciones y evaluar proveedores habituales es relevante para planificar adquisiciones.
-              </p>
-            </div>
-            <div class="bg-blue-50/60 border border-oag-blue/20 rounded-xl p-5">
-              <h3 class="font-bold text-base text-oag-blue mb-2">1.2.5 Misión de la organización</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">
-                Proporcionar soluciones de impresión de alta calidad que superen las expectativas de nuestros clientes, utilizando tecnología de vanguardia y un equipo comprometido con la excelencia.
-              </p>
-            </div>
-            <div class="bg-blue-50/60 border border-oag-blue/20 rounded-xl p-5">
-              <h3 class="font-bold text-base text-oag-blue mb-2">1.2.6 Visión de la organización</h3>
-              <p class="text-sm text-slate-700 leading-relaxed">
-                Ser líderes en la industria de impresión a nivel nacional e internacional, reconocidos por nuestra innovación, calidad y compromiso con la sostenibilidad ambiental.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 4: PLANTEAMIENTO DEL PROBLEMA
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-4" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-            I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.3
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-5">
-            4. Planteamiento del Problema
-          </h2>
-          <div class="space-y-4 text-slate-700 leading-relaxed text-[15px]">
-            <p>
-              Actualmente, <strong>Oruro Artes Gráficas S.R.L.</strong> no cuenta con un sistema informático de inventarios que permita registrar, controlar y consultar de manera organizada las existencias de materias primas e insumos utilizados en sus actividades de impresión. Esta situación plantea la necesidad de disponer de información precisa sobre las cantidades disponibles, las entradas y salidas de materiales y los requerimientos de reposición.
-            </p>
-            <p>
-              La variedad de materiales utilizados en la empresa, como papeles de diferentes gramajes, cartones, vinilos, tintas y otros insumos gráficos, hace necesario contar con un mecanismo que facilite su identificación y seguimiento. Asimismo, la falta de un sistema informático específico dificulta disponer de una herramienta centralizada para consultar las existencias y apoyar la planificación de las adquisiciones.
-            </p>
-            <p>
-              Por otra parte, la empresa considera diferentes proveedores para adquirir materiales según sus características, calidad y precio. Por ello, resulta conveniente organizar la información de las cotizaciones y de los proveedores habituales, de modo que pueda facilitarse la comparación de alternativas y apoyar las decisiones de compra.
-            </p>
-            <div class="p-5 rounded-xl bg-blue-50/70 border-l-4 border-oag-blue text-slate-900 font-medium">
-              En consecuencia, el problema principal radica en la ausencia de un sistema informático de inventarios adaptado a las necesidades de Oruro Artes Gráficas S.R.L., que permita gestionar de manera organizada las existencias y sus movimientos, identificar las necesidades de reposición y facilitar la consulta de información relevante para la adquisición de materiales.
-            </div>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 5: ÁRBOL DE PROBLEMAS
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-5" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-            I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.4
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-5">
-            5. Árbol de Problemas
-          </h2>
-
-        
-          <div class="mb-6 border border-slate-200 rounded-xl p-4 bg-white text-center">
-            <img src="Imagenes/ArbolProblemas.png" alt="Árbol de Problemas" class="max-h-96 mx-auto object-contain rounded">
-          </div>
-        
-
-          <div class="border border-slate-200 rounded-xl p-6 bg-slate-50 space-y-6">
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-oag-red text-center mb-3">
-                EFECTOS / CONSECUENCIAS SUPERIORES
-              </p>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
-                  <p class="font-bold text-sm text-slate-900">Retrasos en entregas al cliente</p>
-                  <p class="text-xs text-slate-500 mt-1">Demoras por falta imprevista de materiales o sustratos de impresión.</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
-                  <p class="font-bold text-sm text-slate-900">Sobreconsumo y merma de insumos</p>
-                  <p class="text-xs text-slate-500 mt-1">Desperdicio o extravío de insumos al no contar con kardex digital.</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
-                  <p class="font-bold text-sm text-slate-900">Pérdida de rentabilidad y competitividad</p>
-                  <p class="text-xs text-slate-500 mt-1">Adquisiciones de emergencia sin comparativa histórica de precios.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="max-w-xl mx-auto bg-oag-blue text-white rounded-xl p-5 text-center shadow-md border-b-4 border-oag-yellow">
-              <span class="text-[11px] font-bold uppercase tracking-widest text-oag-yellow block mb-1">
-                PROBLEMA CENTRAL
-              </span>
-              <p class="font-display font-bold text-lg">
-                BAJA PRODUCTIVIDAD Y AUSENCIA DE CONTROL SISTEMATIZADO DE INVENTARIOS EN LA IMPRENTA
-              </p>
-            </div>
-
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-oag-blue text-center mb-3">
-                CAUSAS RAÍZ INFERIORES
-              </p>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
-                  <p class="font-bold text-sm text-slate-900">Falta de integración operativa</p>
-                  <p class="text-xs text-slate-500 mt-1">Desconexión informativa entre Diseño, Almacenes (1 y 2) y Máquinas.</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
-                  <p class="font-bold text-sm text-slate-900">Gestión manual de compras ("Al mejor postor")</p>
-                  <p class="text-xs text-slate-500 mt-1">Falta de registro estructurado de cotizaciones y proveedores habituales.</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-xl p-4 text-center shadow-sm">
-                  <p class="font-bold text-sm text-slate-900">Ausencia de trazabilidad</p>
-                  <p class="text-xs text-slate-500 mt-1">Falta de control automatizado de entradas, salidas y alertas de reposición.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 6: FORMULACIÓN DEL PROBLEMA
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-6" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-            I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.5
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-5">
-            6. Formulación del Problema
-          </h2>
-          <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-oag-dark to-oag-blue text-white shadow-md">
-            <span class="text-xs font-bold uppercase tracking-widest text-oag-yellow block mb-3">
-              PREGUNTA DE INVESTIGACIÓN
-            </span>
-            <p class="text-base sm:text-lg leading-relaxed italic font-normal">
-              "¿De qué manera el análisis y diseño de un sistema informático de inventarios, desarrollado mediante los enfoques de análisis estructurado y análisis y diseño orientado a objetos con UML, permitirá mejorar la organización, el registro, el control y la consulta de las existencias de materias primas, insumos y productos terminados en Oruro Artes Gráficas S.R.L., facilitando el seguimiento de las entradas y salidas de materiales, la identificación de las cantidades disponibles y las necesidades de reposición, así como la organización de información sobre las cotizaciones y los proveedores habituales, con el propósito de apoyar la planificación de las adquisiciones y contribuir a una gestión de inventarios más ordenada y eficiente, de acuerdo con las necesidades operativas de la empresa?"
-            </p>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 7: PROPÓSITO DEL ESTUDIO (OBJETIVOS)
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-7" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-          <div>
-            <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-              I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.6
-            </span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
-              7. Propósito del Estudio (Objetivo General y Específicos)
-            </h2>
-          </div>
-
-          <div class="p-6 rounded-xl bg-oag-blue text-white border-l-8 border-oag-yellow">
-            <h3 class="font-bold text-xs uppercase tracking-wider text-oag-yellow mb-2">
-              1.6.1.1 Objetivo General
-            </h3>
-            <p class="text-sm sm:text-base leading-relaxed">
-              Realizar el análisis y diseño de un sistema informático de inventarios para Oruro Artes Gráficas S.R.L., aplicando los enfoques de Análisis Estructurado y Análisis y Diseño Orientado a Objetos mediante UML, con la finalidad de establecer una propuesta que permita organizar el registro, control y consulta de las existencias, gestionar los movimientos de materiales y facilitar la planificación de las reposiciones, considerando las necesidades operativas de la empresa.
-            </p>
-          </div>
-
-          <div>
-            <h3 class="font-bold text-lg text-slate-900 mb-3">1.6.1.2 Objetivos Específicos</h3>
-            <div class="space-y-3 text-sm sm:text-[15px] text-slate-700">
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex space-x-3">
-                <span class="font-display font-black text-oag-blue">01.</span>
-                <p>Recopilar información sobre los procesos actuales de inventario de Oruro Artes Gráficas S.R.L. mediante entrevistas, observación y revisión de la información disponible, con el propósito de identificar las necesidades de la empresa y los requerimientos del sistema propuesto.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex space-x-3">
-                <span class="font-display font-black text-oag-blue">02.</span>
-                <p>Analizar los requerimientos funcionales y las necesidades de información del sistema, delimitando la gestión de materias primas, insumos, productos terminados, almacenes, entradas, salidas, existencias y reposiciones, así como la información complementaria de cotizaciones y proveedores habituales.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex space-x-3">
-                <span class="font-display font-black text-oag-blue">03.</span>
-                <p>Modelar los procesos y flujos de información del sistema mediante Análisis Estructurado, elaborando el diagrama de contexto y los diagramas de flujo de datos correspondientes, con la identificación de los procesos, las entidades externas, los almacenes de datos y los flujos de información.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex space-x-3">
-                <span class="font-display font-black text-oag-blue">04.</span>
-                <p>Diseñar el modelo conceptual del sistema mediante UML, elaborando el diagrama de clases con sus atributos, métodos, asociaciones, herencia, agregación o composición cuando corresponda y multiplicidades, de acuerdo con los requerimientos identificados.</p>
-              </div>
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex space-x-3">
-                <span class="font-display font-black text-oag-blue">05.</span>
-                <p>Integrar los resultados del análisis y diseño en una propuesta coherente del sistema de inventarios, incluyendo el modelo de datos preliminar y la representación de la interfaz del usuario, de manera que los elementos propuestos respondan a las necesidades identificadas y sirvan como base para una futura implementación informática.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 8: MÉTODO, MEDIOS, INSTRUMENTOS Y ALCANCES
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-8" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
-          <div>
-            <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-              I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.7
-            </span>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
-              8. Método, Medios e Instrumentos de Investigación, Justificación y Alcances
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-slate-700">
-            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
-              <h3 class="font-bold text-oag-blue mb-2">1.7.1 Método</h3>
-              <ul class="space-y-2">
-                <li><strong>• Enfoque sistémico:</strong> Comprende la gestión de inventarios como un conjunto de elementos relacionados (materiales, almacenes, proveedores, entradas y salidas).</li>
-                <li><strong>• Método analítico:</strong> Examina por separado el registro de materiales, control de cantidades, movimientos, reposición y cotizaciones.</li>
-                <li><strong>• Método sintético:</strong> Integra la información obtenida para establecer una visión general del sistema y sus funciones.</li>
-              </ul>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
-              <h3 class="font-bold text-oag-blue mb-2">1.7.2 Medios de investigación</h3>
-              <ul class="space-y-2">
-                <li><strong>• Observación directa:</strong> Observación de las actividades de almacenamiento y utilización de materias primas e insumos en los Almacenes 1 y 2.</li>
-                <li><strong>• Análisis documental:</strong> Revisión de registros de materiales, órdenes de trabajo, comprobantes, cotizaciones y facturas.</li>
-                <li><strong>• Consulta al personal:</strong> Recopilación de información del personal de almacenamiento, adquisición y utilización de materiales.</li>
-              </ul>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
-              <h3 class="font-bold text-oag-blue mb-2">1.7.3 Instrumentos</h3>
-              <ul class="space-y-2">
-                <li><strong>• Guía de entrevista:</strong> Dirigida a Jefatura/Dirección, personal de almacén, área contable, diseñadores y operarios.</li>
-                <li><strong>• Guía de observación:</strong> Registro de identificación de productos, recepción de insumos, salidas y consulta de existencias.</li>
-                <li><strong>• Ficha de revisión documental:</strong> Organización de nombre/código del material, unidad de medida, cantidad, fecha y proveedor.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-700">
-            <div class="border border-slate-200 rounded-xl p-5">
-              <h3 class="font-bold text-slate-900 mb-2">Justificación del Proyecto</h3>
-              <p class="leading-relaxed">
-                El diseño del sistema informático se justifica al proporcionar a Oruro Artes Gráficas S.R.L. un mecanismo organizado y centralizado que evita quiebres de stock en tirajes de impresión, controla las entradas y salidas de materiales y respalda las decisiones de compra con información comparativa de cotizaciones.
-              </p>
-            </div>
-            <div class="border border-slate-200 rounded-xl p-5">
-              <h3 class="font-bold text-slate-900 mb-2">Alcances y Delimitación</h3>
-              <p class="leading-relaxed">
-                El alcance comprende la gestión de materias primas e insumos (Almacén 1), productos terminados (Almacén 2), movimientos de entrada/salida, alertas de reposición y registro de cotizaciones y proveedores habituales. No abarca el control de tiempos de producción ni el mantenimiento de las máquinas Heidelberg.
-              </p>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- -------------------------------------------------------------------
-             SUBPESTAÑA INDEPENDIENTE 9: PLANIFICACIÓN DE ACTIVIDADES
-             ------------------------------------------------------------------- -->
-        <div id="p1-sub-9" class="tab-fade hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-            I. GENERALIDADES Y MARCO TEÓRICO · SECCIÓN 1.8
-          </span>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-3">
-            9. Planificación de Actividades
-          </h2>
-          <p class="text-sm text-slate-600 mb-6">
-            Planificación por fases, tareas y cronograma de entregas del proyecto (Gestión 2026):
-          </p>
-
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-                  <th class="py-3.5 px-4 font-bold">Fase / Tarea del Proyecto</th>
-                  <th class="py-3.5 px-3 text-center font-bold">Sem 1–2 Oct</th>
-                  <th class="py-3.5 px-3 text-center font-bold">27–29 Oct 2026</th>
-                  <th class="py-3.5 px-3 text-center font-bold">Noviembre 2026</th>
-                  <th class="py-3.5 px-3 text-center font-bold">Diciembre 2026</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200">
-                <tr>
-                  <td class="py-3.5 px-4 font-medium text-slate-800">Fase 1: Levantamiento de información y diagnóstico en Oruro Artes Gráficas S.R.L.</td>
-                  <td class="py-3.5 px-3"><div class="h-3 bg-oag-blue rounded-full"></div></td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"></td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 px-4 font-medium text-slate-800">Fase 2: Elaboración Parte I (Generalidades y Marco Teórico) y Publicación del Sitio Web</td>
-                  <td class="py-3.5 px-3"><div class="h-3 bg-oag-blue/60 rounded-full w-1/2 ml-auto"></div></td>
-                  <td class="py-3.5 px-3"><div class="h-3 bg-oag-red rounded-full"></div></td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"></td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 px-4 font-medium text-slate-800">Fase 3: Modelado Parte II (Análisis y Diseño Estructurado: DFD, Diccionario y DER)</td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"><div class="h-3 bg-oag-yellow rounded-full"></div></td>
-                  <td class="py-3.5 px-3"></td>
-                </tr>
-                <tr>
-                  <td class="py-3.5 px-4 font-medium text-slate-800">Fase 4: Modelado Parte III (Orientado a Objetos con UML, Prototipos y Defensa Final)</td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"></td>
-                  <td class="py-3.5 px-3"><div class="h-3 bg-emerald-500 rounded-full"></div></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-
-        <!-- CONTROLES DE NAVEGACIÓN INFERIOR ENTRE SUBPESTAÑAS INDEPENDIENTES (ANTERIOR / SIGUIENTE) -->
-        <div class="mt-6 flex items-center justify-between bg-white border border-slate-200 rounded-xl px-5 py-3.5 shadow-sm">
-          <button id="p1-prev-btn" onclick="changePart1Step(-1)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors flex items-center space-x-1.5">
-            <span>←</span>
-            <span>Apartado anterior</span>
-          </button>
-          <button onclick="openPart1Sub(1)" class="text-xs font-bold text-oag-blue hover:underline">
-            Ver Tabla de Contenido
-          </button>
-          <button id="p1-next-btn" onclick="changePart1Step(1)" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-oag-blue text-white hover:bg-oag-dark transition-colors flex items-center space-x-1.5">
-            <span>Siguiente apartado</span>
-            <span>→</span>
+          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+            <span>Zoom x2</span>
           </button>
         </div>
-
       </div>
-    </section>
 
-
-    <!-- =======================================================================
-         VISTA 3: II. ANÁLISIS Y DISEÑO ESTRUCTURADO (INTERFAZ PROPIA CON SIDEBAR TÉCNICO)
-         ======================================================================= -->
-    <section id="tab-parte2" class="tab-fade hidden py-10 sm:py-12 flex-grow">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200">
-          <div>
-            <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-              MÓDULO II · PARADIGMA DE PROCESOS Y FLUJOS DE INFORMACIÓN
-            </span>
-            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">
-              Análisis y Diseño Estructurado
-            </h2>
-          </div>
+      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio -->
+      <div class="lg:col-span-4 space-y-4">
+        <div>
+          <span class="text-xs font-bold text-oag-blue block">Ficha de modelado OO</span>
+          <h3 class="font-display font-black text-xl text-slate-900">Elementos del Dominio</h3>
         </div>
 
-        <!-- Layout de 2 Columnas exclusivo para el Módulo II: Sidebar Izquierdo + Lienzo Técnico Blueprint -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-          <!-- Barra Lateral Izquierda (4 columnas) -->
-          <div class="lg:col-span-4 space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 px-2 mb-2">
-              Secuencia de Modelado Estructurado
-            </div>
-
-            <button id="p2-nav-1" onclick="showPart2Sub(1)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-oag-blue text-white border-oag-blue shadow-sm">
-              <div>
-                <span class="text-[11px] font-bold uppercase opacity-80 block">Etapa 2.1</span>
-                <span class="font-bold text-sm">Requerimientos del Sistema</span>
-              </div>
-              <span class="text-xs font-bold">→</span>
-            </button>
-
-            <button id="p2-nav-2" onclick="showPart2Sub(2)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <div>
-                <span class="text-[11px] font-bold uppercase text-slate-400 block">Etapa 2.2</span>
-                <span class="font-bold text-sm">Diagrama de Contexto (Nivel 0)</span>
-              </div>
-              <span class="text-xs text-slate-400">→</span>
-            </button>
-
-            <button id="p2-nav-3" onclick="showPart2Sub(3)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <div>
-                <span class="text-[11px] font-bold uppercase text-slate-400 block">Etapa 2.3</span>
-                <span class="font-bold text-sm">DFD por Niveles (Nivel 1 y 2)</span>
-              </div>
-              <span class="text-xs text-slate-400">→</span>
-            </button>
-
-            <button id="p2-nav-4" onclick="showPart2Sub(4)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <div>
-                <span class="text-[11px] font-bold uppercase text-slate-400 block">Etapa 2.4</span>
-                <span class="font-bold text-sm">Diccionario de Datos</span>
-              </div>
-              <span class="text-xs text-slate-400">→</span>
-            </button>
-
-            <button id="p2-nav-5" onclick="showPart2Sub(5)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <div>
-                <span class="text-[11px] font-bold uppercase text-slate-400 block">Etapa 2.5</span>
-                <span class="font-bold text-sm">Especificación de Procesos</span>
-              </div>
-              <span class="text-xs text-slate-400">→</span>
-            </button>
-
-            <button id="p2-nav-6" onclick="showPart2Sub(6)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <div>
-                <span class="text-[11px] font-bold uppercase text-slate-400 block">Etapa 2.6</span>
-                <span class="font-bold text-sm">Modelo Entidad-Relación (DER)</span>
-              </div>
-              <span class="text-xs text-slate-400">→</span>
-            </button>
+        <div id="p3-domain-list" class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">Actor: Encargado</span>
           </div>
-
-          <!-- Panel de Lienzo Técnico Derecho (8 columnas) -->
-          <div class="lg:col-span-8">
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-              
-              <!-- Barra Superior del Visor Técnico -->
-              <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                  <span class="w-2.5 h-2.5 rounded-full bg-oag-red"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-oag-yellow"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                  <span id="p2-canvas-badge" class="ml-2 text-xs font-mono text-slate-300">
-                    ARTEFACTO: 2.1_REQUERIMIENTOS_INVENTARIO
-                  </span>
-                </div>
-                <span class="text-[11px] font-semibold text-oag-yellow">
-                  Oruro Artes Gráficas S.R.L.
-                </span>
-              </div>
-
-              <!-- Cuerpo Dinámico del Lienzo con Cuadrícula Blueprint -->
-              <div class="p-6">
-                <h3 id="p2-title" class="font-display font-bold text-xl text-slate-900 mb-1">
-                  2.1 Especificación de Requerimientos del Sistema
-                </h3>
-                <p id="p2-desc" class="text-sm text-slate-600 mb-5">
-                  Delimitación de requerimientos funcionales y no funcionales para el control de los Almacenes 1 y 2, entradas, salidas, stock mínimo y cotizaciones.
-                </p>
-
-                <!-- CONTENEDOR CORREGIDO CON id="p2-content-area" PARA MOSTRAR LAS IMÁGENES AUTOMÁTICAMENTE -->
-                <div id="p2-content-area" class="blueprint-grid w-full min-h-[320px] border-2 border-dashed border-oag-blue/30 rounded-xl flex flex-col items-center justify-center p-8 text-center">
-                  <div class="w-14 h-14 rounded-2xl bg-oag-blue/10 text-oag-blue flex items-center justify-center mb-3">
-                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                  </div>
-                  <p class="font-bold text-sm text-slate-700">
-                    Espacio reservado para la tabla o documento de Requerimientos
-                  </p>
-                  <p class="text-xs text-slate-500 mt-1 max-w-md">
-                    Las imágenes definidas en <code>imageSrc</code> aparecerán aquí automáticamente al hacer clic en cada etapa.
-                  </p>
-                </div>
-              </div>
-
-            </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Registrar entrada</span>
           </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =======================================================================
-         VISTA 4: III. ANÁLISIS Y DISEÑO ORIENTADO A OBJETOS (INTERFAZ PROPIA UML)
-         ======================================================================= -->
-   <section id="tab-parte2" class="tab-fade hidden py-10 sm:py-12 flex-grow">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-slate-200">
-          <div>
-            <span class="text-oag-blue font-bold text-xs uppercase tracking-wider block mb-1">
-              MÓDULO II · PARADIGMA DE PROCESOS Y FLUJOS DE INFORMACIÓN
-            </span>
-            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">
-              Análisis y Diseño Estructurado
-            </h2>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Consultar stock</span>
           </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-4 space-y-2">
-            <button id="p2-nav-1" onclick="showPart2Sub(1)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-oag-blue text-white border-oag-blue shadow-sm">
-              <span class="font-bold text-sm">Requerimientos del Sistema</span>
-            </button>
-            <button id="p2-nav-2" onclick="showPart2Sub(2)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <span class="font-bold text-sm">Diagrama de Contexto (Nivel 0)</span>
-            </button>
-            <button id="p2-nav-3" onclick="showPart2Sub(3)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <span class="font-bold text-sm">DFD por Niveles (Nivel 1 y 2)</span>
-            </button>
-            <button id="p2-nav-4" onclick="showPart2Sub(4)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <span class="font-bold text-sm">Diccionario de Datos</span>
-            </button>
-            <button id="p2-nav-5" onclick="showPart2Sub(5)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <span class="font-bold text-sm">Especificación de Procesos</span>
-            </button>
-            <button id="p2-nav-6" onclick="showPart2Sub(6)" class="w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-              <span class="font-bold text-sm">Modelo Entidad-Relación (DER)</span>
-            </button>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Registrar salida a producción</span>
           </div>
-
-          <div class="lg:col-span-8">
-            <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-              <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
-                <span id="p2-canvas-badge" class="text-xs font-mono text-slate-300">ARTEFACTO: 2.1_REQUERIMIENTOS_INVENTARIO</span>
-              </div>
-              <div class="p-6">
-                <h3 id="p2-title" class="font-display font-bold text-xl text-slate-900 mb-1">2.1 Especificación de Requerimientos</h3>
-                <p id="p2-desc" class="text-sm text-slate-600 mb-5">Descripción de requerimientos...</p>
-                <div id="p2-content-area" class="blueprint-grid w-full min-h-[320px] border-2 border-dashed border-oag-blue/30 rounded-xl flex flex-col items-center justify-center p-8 text-center">
-                  <p class="font-bold text-sm text-slate-700">Espacio reservado para contenido</p>
-                </div>
-              </div>
-            </div>
+          <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+            <span class="text-sm font-medium text-slate-700">CU: Gestionar cotizaciones y proveedores</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- VISTA 4: MÓDULO III (ORIENTADO A OBJETOS - UML) -->
-    <section id="tab-parte3" class="tab-fade hidden py-10 sm:py-12 flex-grow">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-4 border-b border-slate-200">
-          <div>
-            <span class="text-oag-red font-bold text-xs uppercase tracking-wider block mb-1">
-              MÓDULO III · MODELADO CONCEPTUAL Y COMPORTAMIENTO CON UML 2.5
-            </span>
-            <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900">
-              Análisis y Diseño Orientado a Objetos
-            </h2>
-          </div>
-        </div>
-
-        <!-- Selector de tarjetas UML -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
-          <button id="p3-card-1" onclick="showPart3Sub(1)" class="p-3.5 rounded-xl border text-left transition-all bg-oag-dark text-white border-oag-dark shadow-sm">
-            <span class="text-[10px] font-bold uppercase text-oag-yellow block">UML 01</span>
-            <span class="font-bold text-xs sm:text-sm block mt-0.5">Casos de Uso</span>
-          </button>
-          <button id="p3-card-2" onclick="showPart3Sub(2)" class="p-3.5 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-            <span class="text-[10px] font-bold uppercase text-slate-400 block">UML 02</span>
-            <span class="font-bold text-xs sm:text-sm block mt-0.5">Diag. de Clases</span>
-          </button>
-          <button id="p3-card-3" onclick="showPart3Sub(3)" class="p-3.5 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-            <span class="text-[10px] font-bold uppercase text-slate-400 block">UML 03</span>
-            <span class="font-bold text-xs sm:text-sm block mt-0.5">Secuencia</span>
-          </button>
-          <button id="p3-card-4" onclick="showPart3Sub(4)" class="p-3.5 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-            <span class="text-[10px] font-bold uppercase text-slate-400 block">UML 04</span>
-            <span class="font-bold text-xs sm:text-sm block mt-0.5">Actividades</span>
-          </button>
-          <button id="p3-card-5" onclick="showPart3Sub(5)" class="p-3.5 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-            <span class="text-[10px] font-bold uppercase text-slate-400 block">UML 05</span>
-            <span class="font-bold text-xs sm:text-sm block mt-0.5">Estados</span>
-          </button>
-          <button id="p3-card-6" onclick="showPart3Sub(6)" class="p-3.5 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-oag-blue">
-            <span class="text-[10px] font-bold uppercase text-slate-400 block">UML 06</span>
-            <span class="font-bold text-xs sm:text-sm block mt-0.5">Componentes</span>
-          </button>
-        </div>
-
-        <!-- Visor UML -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <div class="lg:col-span-8">
-            <div class="flex items-center justify-between mb-3">
-              <h3 id="p3-title" class="font-display font-bold text-xl text-slate-900">
-                Diagrama de Casos de Uso del Sistema
-              </h3>
-              <span id="p3-badge" class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-700">
-                Vista Funcional / Actores
-              </span>
-            </div>
-            <p id="p3-desc" class="text-sm text-slate-600 mb-4">
-              Representación de las interacciones...
-            </p>
-
-            <!-- Contenedor dinámico de imagen UML -->
-            <div id="p3-image-container" class="w-full min-h-[310px] bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-4 text-center">
-              <!-- Aquí se inyectará la imagen automáticamente -->
-            </div>
-          </div>
-
-          <div class="lg:col-span-4 bg-slate-50 border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
-            <div class="space-y-4">
-              <div class="pb-3 border-b border-slate-200">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-oag-blue block">
-                  FICHA DE MODELADO OO
-                </span>
-                <h4 class="font-bold text-base text-slate-900 mt-0.5">Elementos del Dominio</h4>
-              </div>
-              <div>
-                <ul id="p3-elements-list" class="text-xs text-slate-600 space-y-1.5 pl-4 list-disc">
-                  <!-- Se llena con JS -->
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-      <div><strong>Oruro Artes Gráficas S.R.L.</strong> · Sistema Informático de Control de Inventarios</div>
-      <div>UMSA · Carrera de Informática · Análisis y Diseño de Sistemas (2026)</div>
     </div>
-  </footer>
+  </div>
 
+</div>
+</section>
 
-  <!-- =========================================================================
-       JAVASCRIPT: GESTIÓN DE PESTAÑAS PRINCIPALES Y SUBPESTAÑAS INDEPENDIENTES
-       ========================================================================= -->
-  <script>
-    const mainTabs = ['portada', 'parte1', 'parte2', 'parte3'];
-    let currentPart1Step = 1;
+</main>
 
-    // 1. Cambia entre las 4 vistas principales (Portada, Parte I, Parte II, Parte III)
-    function showMainTab(tabName) {
-      mainTabs.forEach(name => {
-        const section = document.getElementById('tab-' + name);
-        const navBtn = document.getElementById('nav-' + name);
+<script>
+// Función de Zoom x2 / x1 para cualquier imagen
+function toggleZoom(imgId, btn){
+  const img=document.getElementById(imgId);
+  if(!img||!btn)return;
+  const zoomed=img.classList.toggle('is-zoomed');
+  btn.classList.toggle('zoomed',zoomed);
+  const label=btn.querySelector('span');
+  if(label)label.textContent=zoomed?'Zoom x1':'Zoom x2';
+}
 
-        if (section) {
-          if (name === tabName) {
-            section.classList.remove('hidden');
-          } else {
-            section.classList.add('hidden');
-          }
-        }
-
-        if (navBtn) {
-          if (name === tabName) {
-            navBtn.classList.remove('nav-item-inactive');
-            navBtn.classList.add('nav-item-active');
-          } else {
-            navBtn.classList.remove('nav-item-active');
-            navBtn.classList.add('nav-item-inactive');
-          }
-        }
-      });
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 2. Abre cualquiera de los 9 puntos de la Parte I como una SUBPESTAÑA 100% INDEPENDIENTE
-    function openPart1Sub(stepNumber) {
-      showMainTab('parte1');
-      currentPart1Step = stepNumber;
-
-      for (let i = 1; i <= 9; i++) {
-        const subView = document.getElementById('p1-sub-' + i);
-        const subBtn = document.getElementById('p1-btn-' + i);
-
-        if (subView) {
-          if (i === stepNumber) {
-            subView.classList.remove('hidden');
-          } else {
-            subView.classList.add('hidden');
-          }
-        }
-
-        if (subBtn) {
-          if (i === stepNumber) {
-            subBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors bg-oag-blue text-white shadow-sm";
-          } else {
-            subBtn.className = "px-3 py-1.5 rounded-lg text-xs font-medium transition-colors text-slate-600 hover:bg-slate-100";
-          }
-        }
-      }
-
-      // Actualizar indicador "Apartado X de 9" y estado de botones Anterior/Siguiente
-      const indicator = document.getElementById('p1-step-indicator');
-      if (indicator) {
-        indicator.textContent = 'Apartado ' + stepNumber + ' de 9';
-      }
-
-      const prevBtn = document.getElementById('p1-prev-btn');
-      const nextBtn = document.getElementById('p1-next-btn');
-      if (prevBtn) prevBtn.style.visibility = stepNumber === 1 ? 'hidden' : 'visible';
-      if (nextBtn) nextBtn.style.visibility = stepNumber === 9 ? 'hidden' : 'visible';
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // Botones Anterior / Siguiente dentro de la Parte I
-    function changePart1Step(delta) {
-      const next = currentPart1Step + delta;
-      if (next >= 1 && next <= 9) {
-        openPart1Sub(next);
-      }
-    }
-
-    // 3. Datos y cambio de etapas en el Módulo II (Análisis Estructurado)
-    const part2Data = {
-      1: {
-        badge: 'ARTEFACTO: 2.1_REQUERIMIENTOS_INVENTARIO',
-        title: '2.1 Especificación de Requerimientos del Sistema',
-        desc: 'Delimitación de requerimientos funcionales y no funcionales para el control de los Almacenes 1 y 2, entradas, salidas, stock mínimo y cotizaciones.',
-       imageSrc: ''
-      },
-      2: {
-        badge: 'ARTEFACTO: 2.2_DIAGRAMA_CONTEXTO_NIVEL_0',
-        title: '2.2 Diagrama de Contexto (DFD Nivel 0)',
-        desc: 'Límites del sistema informático de inventarios, entidades externas (Proveedores, Encargado de Almacén, Jefatura) y flujos principales.',
-        imageSrc: './Imagenes/Nivel0.jpeg'
-      },
-      3: {
-        badge: 'ARTEFACTO: 2.3_DFD_POR_NIVELES',
-        title: '2.3 Diagramas de Flujo de Datos por Niveles (Nivel 1 y 2)',
-        desc: 'Descomposición de procesos: Gestión de materiales, registro de entradas/salidas, control de existencias/reposición y cotizaciones.',
-       imageSrc: './Imagenes/Nivel1.png'
-      },
-      4: {
-        badge: 'ARTEFACTO: 2.4_DICCIONARIO_DE_DATOS',
-        title: '2.4 Diccionario de Datos del Sistema',
-        desc: 'Definición formal de los flujos de datos, almacenes de datos y estructuras elementales del inventario.',
-        imageSrc: ''
-      },
-      5: {
-        badge: 'ARTEFACTO: 2.5_ESPECIFICACION_DE_PROCESOS',
-        title: '2.5 Especificación de Procesos (Miniespecificaciones)',
-        desc: 'Descripción de la lógica interna y reglas de negocio para cada proceso primitivo de los DFD.',
-        imageSrc: ''
-      },
-      6: {
-        badge: 'ARTEFACTO: 2.6_MODELO_ENTIDAD_RELACION_DER',
-        title: '2.6 Modelo de Datos Preliminar (Diagrama Entidad-Relación)',
-        desc: 'Estructura relacional de tablas para Materiales, Almacenes 1 y 2, Movimientos, Proveedores y Cotizaciones.',
-       imageSrc: ''
-      }
-    };
-
-    function showPart2Sub(index) {
-  for (let i = 1; i <= 6; i++) {
-    const btn = document.getElementById('p2-nav-' + i);
-    if (btn) {
-      if (i === index) {
-        btn.className = "w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-oag-blue text-white border-oag-blue shadow-sm";
-      } else {
-        btn.className = "w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between bg-white text-slate-700 border-slate-200 hover:border-oag-blue";
-      }
-    }
-  }
-
-  const item = part2Data[index];
-  if (item) {
-    document.getElementById('p2-canvas-badge').textContent = item.badge;
-    document.getElementById('p2-title').textContent = item.title;
-    document.getElementById('p2-desc').textContent = item.desc;
-    
-    // Contenedor dinámico donde se muestra el contenido o la imagen
-    const area = document.getElementById('p2-content-area');
-    
-    if (item.imageSrc && item.imageSrc.trim() !== '') {
-      area.innerHTML = `<img src="${item.imageSrc}" alt="${item.title}" class="max-w-full h-auto rounded-lg shadow-sm mx-auto">`;
-    } else {
-      area.innerHTML = `
-        <div class="w-14 h-14 rounded-2xl bg-oag-blue/10 text-oag-blue flex items-center justify-center mb-3 mx-auto">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        </div>
-        <p class="font-bold text-sm text-slate-700">Espacio reservado para ${item.title}</p>
-        <p class="text-xs text-slate-500 mt-1">Coloca tu imagen en la carpeta <strong>Imagenes</strong> y agrégala en <code>imageSrc</code>.</p>
-      `;
-    }
+function resetZoom(imgId, btnId){
+  const img=document.getElementById(imgId);
+  const btn=document.getElementById(btnId);
+  if(img)img.classList.remove('is-zoomed');
+  if(btn){
+    btn.classList.remove('zoomed');
+    const label=btn.querySelector('span');
+    if(label)label.textContent='Zoom x2';
   }
 }
 
-    // 4. Datos y cambio de tarjetas en el Módulo III (Orientado a Objetos - UML)
-    const part3Data = {
-      1: {
-        title: 'Diagrama de Casos de Uso del Sistema',
-        badge: 'Vista Funcional / Actores',
-        desc: 'Representación de las interacciones entre Encargado de Almacén, Jefatura y Proveedores.',
-        imageSrc: './Imagenes/CasosUsoUML.png', // <-- Tu imagen real
-        elements: [
-          'Actor: Encargado de Almacén (Almacenes 1 y 2)',
-          'Actor: Jefatura / Dirección',
-          'CU: Registrar entrada y salida de materiales',
-          'CU: Consultar existencias y alertas de reposición',
-          'CU: Registrar y comparar cotizaciones de proveedores'
-        ]
-      },
-      2: {
-        title: 'Diagrama de Clases UML (Modelo Conceptual)',
-        badge: 'Vista Estructural / Dominio',
-        desc: 'Clases del sistema con sus atributos, métodos y relaciones.',
-        imageSrc: './Imagenes/UML.png', // <-- Tu imagen real
-        elements: [
-          'Clase Material',
-          'Clase Almacen',
-          'Clase MovimientoInventario',
-          'Clase Proveedor',
-          'Clase Cotizacion'
-        ]
-      },
-      3: {
-        title: 'Diagramas de Secuencia UML',
-        badge: 'Vista de Interacción Temporal',
-        desc: 'Intercambio de mensajes entre objetos a lo largo del tiempo para el registro de movimientos.',
-        imageSrc: '', // Reemplaza con './Imagenes/Secuencia.png' cuando lo tengas
-        elements: [
-          'Línea de vida: InterfazAlmacen',
-          'Línea de vida: ControladorInventario',
-          'Línea de vida: Entidad Material / Stock'
-        ]
-      },
-      4: {
-        title: 'Diagramas de Actividades UML',
-        badge: 'Vista de Flujo de Trabajo',
-        desc: 'Flujo paso a paso de las actividades operativas desde la recepción hasta su registro.',
-        imageSrc: '', // Reemplaza con './Imagenes/Actividades.png' cuando lo tengas
-        elements: [
-          'Carril: Encargado de Almacén',
-          'Carril: Sistema de Inventarios',
-          'Carril: Jefatura (Aprobación)'
-        ]
-      },
-      5: {
-        title: 'Diagramas de Estados UML',
-        badge: 'Ciclo de Vida de Objetos',
-        desc: 'Transiciones de estado de las existencias de un material (Disponible, Stock Bajo, etc.).',
-        imageSrc: '', // Reemplaza con './Imagenes/Estados.png' cuando lo tengas
-        elements: [
-          'Estado: En Existencia Normal',
-          'Estado: Punto de Reposición Alcanzado',
-          'Estado: Cotización en Evaluación'
-        ]
-      },
-      6: {
-        title: 'Diagrama de Componentes y Despliegue UML',
-        badge: 'Vista de Arquitectura Física',
-        desc: 'Distribución de los componentes de software y su despliegue en la infraestructura.',
-        imageSrc: '', // Reemplaza con './Imagenes/Despliegue.png' cuando lo tengas
-        elements: [
-          'Nodo Servidor / Base de Datos',
-          'Nodo Cliente: Terminal de Almacén',
-          'Nodo Cliente: Jefatura'
-        ]
-      }
-    };
-  function showPart3Sub(index) {
-      for (let i = 1; i <= 6; i++) {
-        const card = document.getElementById('p3-card-' + i);
-        if (card) {
-          if (i === index) {
-            card.className = "p-3.5 rounded-xl border text-left transition-all bg-oag-dark text-white border-oag-dark shadow-sm";
-            card.querySelector('span:first-child').className = "text-[10px] font-bold uppercase text-oag-yellow block";
-          } else {
-            card.className = "p-3.5 rounded-xl border text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-oag-blue";
-            card.querySelector('span:first-child').className = "text-[10px] font-bold uppercase text-slate-400 block";
-          }
-        }
-      }
+// Tema oscuro / claro
+function toggleTheme(){
+  const html=document.documentElement;
+  const dark=html.classList.toggle('dark');
+  try{localStorage.setItem('theme',dark?'dark':'light')}catch(e){}
+  const btn=document.getElementById('theme-toggle');
+  if(btn)btn.setAttribute('aria-pressed',dark?'true':'false');
+}
 
-      const item = part3Data[index];
-      if (item) {
-        document.getElementById('p3-title').textContent = item.title;
-        document.getElementById('p3-badge').textContent = item.badge;
-        document.getElementById('p3-desc').textContent = item.desc;
+function toggleMobileMenu(){
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
 
-        // Renderizado seguro de imagen o aviso pendiente
-        const container = document.getElementById('p3-image-container');
-        if (item.imageSrc && item.imageSrc.trim() !== '') {
-          container.innerHTML = `<img src="${item.imageSrc}" alt="${item.title}" class="max-w-full h-auto rounded-lg shadow-sm mx-auto">`;
-        } else {
-          container.innerHTML = `
-            <div class="w-12 h-12 rounded-full bg-oag-red/10 text-oag-red flex items-center justify-center mb-3 mx-auto">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            </div>
-            <p class="font-bold text-sm text-slate-700">Imagen pendiente de inserción</p>
-            <p class="text-xs text-slate-500 mt-1">Coloca tu archivo en la carpeta <strong>Imagenes</strong> y actualiza su ruta en <code>imageSrc</code>.</p>
-          `;
-        }
-
-        const listEl = document.getElementById('p3-elements-list');
-        listEl.innerHTML = item.elements.map(el => `<li>${el}</li>`).join('');
-      }
+// Navegación principal
+function showMainTab(tab){
+  ['portada','parte1','estructural','parte3'].forEach(t=>{
+    const sec=document.getElementById('tab-'+t);
+    const nav=document.getElementById('nav-'+t);
+    if(sec)sec.classList.toggle('hidden',t!==tab);
+    if(nav){
+      nav.classList.toggle('nav-item-active',t===tab);
+      nav.classList.toggle('nav-item-inactive',t!==tab);
     }
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    }
-  </script>
+// Subsecciones de Generalidades
+function openPart1Sub(idx){
+  showMainTab('parte1');
+  for(let i=1;i<=9;i++){
+    const el=document.getElementById('p1-sub-'+i);
+    if(el)el.classList.toggle('hidden',i!==idx);
+  }
+}
+
+// Migas de pan dinámicas
+document.querySelectorAll('.crumbs').forEach(c=>{
+  const label=c.getAttribute('data-c');
+  c.innerHTML=`<a href="#" onclick="showMainTab('portada');return false;">Portada</a><i>/</i><a href="#" onclick="openPart1Sub(1);return false;">Generalidades</a><i>/</i><b>${label}</b>`;
+});
+
+// Despliegue por capas en Análisis Estructural
+function toggleLayerAE(id){
+  const layer=document.getElementById(id);
+  const brace=document.getElementById('brace-'+id);
+  const badge=document.getElementById('badge-'+id);
+  if(!layer)return;
+  const hidden=layer.classList.toggle('hidden');
+  if(brace)brace.classList.toggle('hidden',hidden);
+  if(badge){
+    if(id==='ae-esencial')badge.textContent=hidden?'+ Desplegar ramas':'− Contraer ramas';
+    if(id==='ae-ambiental')badge.textContent=hidden?'+ Ver DD, DC, LA':'− Ocultar DD, DC, LA';
+    if(id==='ae-conceptual')badge.textContent=hidden?'+ Ver DFD, DERE':'− Ocultar DFD, DERE';
+  }
+}
+
+function toggleAllAE(){
+  const root=document.getElementById('ae-esencial');
+  const open=root&&root.classList.contains('hidden');
+  ['ae-esencial','ae-ambiental','ae-conceptual'].forEach(id=>{
+    const l=document.getElementById(id);
+    const b=document.getElementById('brace-'+id);
+    if(l)l.classList.toggle('hidden',!open);
+    if(b)b.classList.toggle('hidden',!open);
+  });
+}
+
+// Contenido dinámico de Análisis Estructural
+const aeData={
+  dd:{
+    tag:'Modelo Ambiental',
+    title:'DD · Declaración de Datos y Propósitos',
+    desc:'Definición del alcance y propósito esencial del sistema de inventarios.',
+    hasImg:false,
+    html:`<div class="text-left p-4 space-y-2 text-sm text-slate-700"><p><strong>Propósito:</strong> Administrar de forma centralizada las existencias de materias primas e insumos (Almacén 1) y productos terminados (Almacén 2) de Oruro Artes Gráficas S.R.L., registrando entradas, salidas, alertas de stock mínimo y cotizaciones de proveedores habituales.</p></div>`
+  },
+  dc:{
+    tag:'Modelo Ambiental',
+    title:'DC · Diagrama de Contexto (DFD Nivel 0)',
+    desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
+  },
+  la:{
+    tag:'Modelo Ambiental',
+    title:'LA · Lista de Acontecimientos',
+    desc:'Eventos externos que disparan respuestas dentro del sistema de inventarios.',
+    hasImg:false,
+    html:`<ul class="text-left p-4 space-y-2 text-sm text-slate-700 list-disc pl-6"><li>El proveedor envía cotización de materias primas o insumos.</li><li>El encargado registra el ingreso de materiales al Almacén 1.</li><li>Producción solicita insumos mediante Orden de Trabajo.</li><li>Se registra el ingreso de productos terminados al Almacén 2.</li><li>Se consulta el stock disponible y alertas de reposición.</li></ul>`
+  },
+  dfd:{
+    tag:'Modelo Conceptual',
+    title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
+    desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel1.png" alt="DFD Nivel 1" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
+  },
+  dere:{
+    tag:'Modelo Conceptual',
+    title:'DERE · Diagrama Entidad Relación Extendido',
+    desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/DERE.jpeg" onerror="document.getElementById('ae-zoom-btn').classList.add('hidden');this.outerHTML='<div class=\\'p-6 text-left text-xs font-mono bg-slate-900 text-slate-100 rounded-xl\\'>[PROVEEDOR] ──&lt; ofrece &gt;── [COTIZACION] ──&lt; detalla &gt;── [MATERIAL]<br>[CLIENTE] ──&lt; solicita &gt;── [ORDEN_TRABAJO] ──&lt; usa &gt;── [ALMACEN]</div>'" alt="DERE" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
+  }
+};
+
+function openAE(key){
+  showMainTab('estructural');
+  const ess=document.getElementById('ae-esencial');
+  if(ess&&ess.classList.contains('hidden'))toggleLayerAE('ae-esencial');
+  if(['dd','dc','la'].includes(key)){
+    const amb=document.getElementById('ae-ambiental');
+    if(amb&&amb.classList.contains('hidden'))toggleLayerAE('ae-ambiental');
+  }
+  if(['dfd','dere'].includes(key)){
+    const con=document.getElementById('ae-conceptual');
+    if(con&&con.classList.contains('hidden'))toggleLayerAE('ae-conceptual');
+  }
+
+  ['dd','dc','la','dfd','dere'].forEach(k=>{
+    const el=document.getElementById('leaf-'+k);
+    if(el)el.classList.toggle('on',k===key);
+  });
+
+  const item=aeData[key];
+  if(!item)return;
+  document.getElementById('ae-tag').textContent=item.tag;
+  document.getElementById('ae-title').textContent=item.title;
+  document.getElementById('ae-desc').textContent=item.desc;
+  document.getElementById('ae-body').innerHTML=item.html;
+
+  const zoomBtn=document.getElementById('ae-zoom-btn');
+  if(zoomBtn){
+    zoomBtn.classList.toggle('hidden',!item.hasImg);
+    resetZoom('ae-img','ae-zoom-btn');
+  }
+  document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Selector UML
+const umlData={
+  1:{
+    title:'Casos de Uso del Sistema',
+    badge:'Vista Funcional',
+    subtitle:'Interacciones entre actores y casos de uso.',
+    img:'Imagenes/CasosUsoUML.png',
+    items:[
+      'Actor: Encargado',
+      'CU: Registrar entrada',
+      'CU: Consultar stock',
+      'CU: Registrar salida a producción',
+      'CU: Gestionar cotizaciones y proveedores'
+    ]
+  },
+  2:{
+    title:'Diagrama de Clases UML',
+    badge:'Vista Estructural OO',
+    subtitle:'Clases del dominio, atributos, operaciones y relaciones.',
+    img:'Imagenes/UML.png',
+    items:[
+      'Clase: Material / Insumo',
+      'Clase: Almacén (Materia Prima y Producto Terminado)',
+      'Clase: MovimientoInventario',
+      'Clase: Proveedor y Cotización',
+      'Clase: OrdenTrabajo'
+    ]
+  }
+};
+
+function selectUML(num){
+  [1,2].forEach(n=>{
+    const btn=document.getElementById('uml-btn-'+n);
+    if(btn)btn.classList.toggle('on',n===num);
+  });
+  const data=umlData[num];
+  if(!data)return;
+  document.getElementById('p3-title').textContent=data.title;
+  document.getElementById('p3-badge').textContent=data.badge;
+  document.getElementById('p3-subtitle').textContent=data.subtitle;
+  document.getElementById('p3-img').src=data.img;
+  resetZoom('p3-img','p3-zoom-btn');
+  document.getElementById('p3-domain-list').innerHTML=data.items.map(txt=>`
+    <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
+      <span class="text-sm font-medium text-slate-700">${txt}</span>
+    </div>
+  `).join('');
+}
+
+// Animación reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
 </body>
 </html>
