@@ -33,17 +33,35 @@ body{background-color:#e8f0fa;background-image:radial-gradient(rgba(11,93,166,.1
 .dd-i{@apply w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-oag-blue hover:text-white transition-all duration-300}
 .toc-i{@apply w-full text-left pl-8 pr-4 py-3 text-slate-700 flex justify-between transition-all duration-300 hover:bg-white hover:pl-10 hover:text-oag-blue}
 }
-
-/* BOTÓN DE ZOOM EXACTO COMO EN LA CAPTURA (CSS directo garantizado) */
-.zoom-box{position:relative;background:#ffffff;border-radius:1rem;border:1px solid #cbd5e1;overflow:hidden}
-.zoom-scroll{overflow:auto;max-height:75vh;padding:1rem;text-align:center}
-.zoom-img{transition:width .25s ease,max-width .25s ease;cursor:zoom-in;display:block;margin:0 auto;max-width:100%;height:auto;border-radius:.75rem}
-.zoom-img.is-zoomed{width:200%!important;max-width:none!important;cursor:zoom-out}
-.zoom-btn{position:absolute;bottom:14px;right:14px;z-index:30;display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:11px;background:#073b6b;color:#ffffff;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,0.25);box-shadow:0 6px 16px rgba(4,38,72,0.35);cursor:pointer;transition:transform .2s ease,background-color .2s ease}
-.zoom-btn:hover{background:#0b5da6;transform:scale(1.05)}
-.zoom-btn:active{transform:scale(0.95)}
-.zoom-btn.zoomed{background:#f39200}
-.zoom-btn.zoomed:hover{background:#e62e25}
+</style>
+<style>
+/* CSS PURO PARA ZOOM (Garantizado sin depender de Tailwind) */
+.zoom-btn{
+  position:absolute !important;
+  bottom:14px !important;
+  right:14px !important;
+  z-index:40 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  padding:8px 15px !important;
+  border-radius:11px !important;
+  background:#073b6b !important;
+  color:#ffffff !important;
+  font-family:'Inter',sans-serif !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  border:1px solid rgba(255,255,255,0.28) !important;
+  box-shadow:0 6px 16px rgba(4,38,72,0.4) !important;
+  cursor:pointer !important;
+  transition:transform .2s ease,background-color .2s ease !important;
+}
+.zoom-btn:hover{background:#0b5da6 !important;transform:scale(1.05) !important}
+.zoom-btn.zoomed{background:#f39200 !important}
+.zoom-btn.zoomed:hover{background:#e62e25 !important}
+.zoom-btn.is-hidden{display:none !important}
+.zoom-img{transition:width .25s ease,max-width .25s ease;cursor:zoom-in}
+.zoom-img.is-zoomed{width:200% !important;max-width:none !important;height:auto !important;cursor:zoom-out}
 
 .node.top{border-color:#042648;border-width:3px}
 .node.amb{border-color:rgba(11,93,166,.5)}
@@ -87,6 +105,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2p
 @keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes shine{to{background-position:200% center}}
 @keyframes float{50%{transform:translateY(-10px)}}
+
+.hero-img{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;
+background-color:#042648;
+background-image:url('Imagenes/maquinaria-offset.jpg'),
+radial-gradient(circle at 76% 56%,transparent 0 70px,rgba(255,255,255,.08) 71px 74px,transparent 75px 120px,rgba(255,255,255,.06) 121px 124px,transparent 125px 190px,rgba(255,255,255,.05) 191px 194px,transparent 195px),
+repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 56px),
+linear-gradient(135deg,#042648 0%,#073b6b 45%,#0b5da6 100%);
+background-size:cover,100% 100%,auto,100% 100%;background-position:var(--hero-focus,center);background-repeat:no-repeat,no-repeat,repeat,no-repeat;
+transform:perspective(1800px) translate3d(0,0,0);transform-origin:center;will-change:transform;filter:saturate(.8) contrast(1.05)}
+
+.co-photo{perspective:1100px}
+.co-photo-in{transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s ease}
+.co-photo-in img{transition:opacity .6s ease,width .25s ease,max-width .25s ease}
+.co-ph{background-color:#073b6b;background-image:linear-gradient(to right,rgba(142,216,248,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.1) 1px,transparent 1px),linear-gradient(135deg,rgba(11,93,166,.55),rgba(4,38,72,.92));background-size:24px 24px,24px 24px,100% 100%}
+
 .sun{display:none}
 html.dark .sun{display:block}
 html.dark .moon{display:none}
@@ -154,26 +187,8 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     </div>
     <nav class="hidden md:flex items-center gap-1.5">
       <button id="nav-portada" onclick="showMainTab('portada')" title="Volver al inicio del proyecto" class="pill-nav nav-item-active">Portada</button>
-      <div class="relative group">
-        <button id="nav-parte1" onclick="showMainTab('parte1')" title="Marco teórico, antecedentes y objetivos" class="pill-nav nav-item-inactive"><span>Generalidades</span>
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg></button>
-        <div class="absolute left-0 top-full pt-3 w-72 hidden group-hover:block">
-          <div class="glass rounded-2xl py-2 overflow-hidden">
-            <div class="px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-200/70">Secciones</div>
-            <button onclick="openPart1Sub(1)" class="dd-i">Tabla de contenido</button>
-            <button onclick="openPart1Sub(2)" class="dd-i">Introducción</button>
-            <button onclick="openPart1Sub(3)" class="dd-i">Antecedentes</button>
-            <button onclick="openPart1Sub(4)" class="dd-i">Planteamiento del problema</button>
-            <button onclick="openPart1Sub(5)" class="dd-i">Árbol de problemas</button>
-            <button onclick="openPart1Sub(6)" class="dd-i">Formulación del problema</button>
-            <button onclick="openPart1Sub(7)" class="dd-i">Propósito del estudio</button>
-            <button onclick="openPart1Sub(8)" class="dd-i">Método y alcances</button>
-            <button onclick="openPart1Sub(9)" class="dd-i">Planificación de actividades</button>
-          </div>
-        </div>
-      </div>
       <button id="nav-estructural" onclick="showMainTab('estructural')" title="Modelo Esencial: ambiental y conceptual" class="pill-nav nav-item-inactive">Análisis Estructural</button>
-      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y diagramas UML" class="pill-nav nav-item-inactive">Diseño OO</button>
+      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y árbol de problemas" class="pill-nav nav-item-inactive">Diseño OO</button>
     </nav>
   </div>
   <div class="flex items-center gap-3">
@@ -192,7 +207,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 </div>
 <div id="mobile-menu" class="hidden md:hidden glass rounded-2xl mt-2 p-2 space-y-1">
   <button onclick="showMainTab('portada');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-semibold text-oag-blue hover:bg-white transition-all duration-300">Portada</button>
-  <button onclick="openPart1Sub(1);toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Generalidades</button>
   <button onclick="showMainTab('estructural');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Análisis Estructural</button>
   <button onclick="showMainTab('parte3');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Diseño OO</button>
 </div>
@@ -203,103 +217,116 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 
 <!-- VISTA 1: PORTADA -->
 <section id="tab-portada" class="tab-fade relative flex-grow overflow-hidden text-white -mt-[76px] pt-[76px]">
-  <div class="absolute inset-0 bg-cover bg-center bg-oag-deeper" style="background-image:url('Imagenes/maquinaria-offset.jpg'),url('https://images.unsplash.com/photo-1562564055-71e051d33c19?q=80&w=2070')"></div>
-  <div class="absolute inset-0 bg-gradient-to-br from-oag-deeper/80 via-oag-dark/65 to-oag-blue/50"></div>
+  <div id="hero-img" class="hero-img" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-oag-deeper/90 via-oag-dark/80 to-oag-blue/65"></div>
   <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-oag-orange/20 blur-3xl"></div>
   <div class="absolute bottom-0 left-1/4 w-80 h-80 rounded-full bg-oag-red/20 blur-3xl"></div>
 
   <div class="relative max-w-6xl mx-auto px-5 py-12 sm:py-16 space-y-12">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
-        <div class="rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur">
-          <span class="w-2 h-2 rounded-full bg-oag-orange animate-pulse"></span>
-          <span class="text-oag-orange font-bold text-xs">Caso de estudio · Industria gráfica boliviana</span>
-        </div>
-        <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.08] tracking-tight drop-shadow-lg">
-          <span class="rise block" style="--d:.15s">Sistema Informático</span>
-          <span class="rise block" style="--d:.35s"><span class="grad">de Control de Inventarios</span></span>
-        </h1>
-        <div class="rise flex gap-2" style="--d:.5s"><div class="w-14 h-1.5 bg-oag-red rounded-full"></div><div class="w-8 h-1.5 bg-oag-orange rounded-full"></div><div class="w-4 h-1.5 bg-oag-sky rounded-full"></div></div>
-        <p class="rise text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl" style="--d:.6s">Propuesta de análisis y diseño para la gestión centralizada de materias primas, insumos, productos terminados (Almacenes 1 y 2), alertas de reposición y cotizaciones de proveedores en <strong class="text-white">Oruro Artes Gráficas S.R.L.</strong></p>
-        <div class="rise flex flex-wrap gap-4 pt-2" style="--d:.75s">
-          <button onclick="showMainTab('estructural')" class="btn btn-red">Explorar el proyecto</button>
-          <button onclick="showMainTab('parte3')" class="btn btn-ghost">Ver modelado</button>
-        </div>
-      </div>
 
-      <div class="lg:col-span-5 rise" style="--d:.5s">
-        <div class="float">
-        <div class="bg-white/80 backdrop-blur-xl text-slate-800 rounded-3xl p-6 shadow-2xl border border-white/60 border-t-4 border-t-oag-orange transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_25px_50px_rgba(243,146,0,.35)]">
-          <div class="flex items-center gap-4 pb-5 mb-5 border-b border-slate-200">
-            <svg class="w-14 h-20 shrink-0 rounded shadow border border-slate-200"><use href="#logo"/></svg>
-            <div>
-              <span class="text-[11px] font-bold text-oag-red block">Universidad Mayor de San Andrés</span>
-              <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">Carrera de Informática</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Materia: "Análisis y diseño de sistemas" · Paralelo "A"</p>
+    <!-- HERO: título y botones principales -->
+    <div class="max-w-3xl space-y-6">
+      <div class="rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur">
+        <span class="w-2 h-2 rounded-full bg-oag-orange animate-pulse"></span>
+        <span class="text-oag-orange font-bold text-xs">Caso de estudio · Industria gráfica boliviana</span>
+      </div>
+      <h1 class="font-display font-black text-4xl sm:text-6xl leading-[1.08] tracking-tight drop-shadow-lg">
+        <span class="rise block" style="--d:.15s">Sistema Informático</span>
+        <span class="rise block" style="--d:.35s"><span class="grad">de Control de Inventarios</span></span>
+      </h1>
+      <div class="rise flex gap-2" style="--d:.5s"><div class="w-14 h-1.5 bg-oag-red rounded-full"></div><div class="w-8 h-1.5 bg-oag-orange rounded-full"></div><div class="w-4 h-1.5 bg-oag-sky rounded-full"></div></div>
+      <p class="rise text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl" style="--d:.6s">Propuesta de análisis y diseño para la gestión centralizada de materias primas, insumos, productos terminados (Almacenes 1 y 2), alertas de reposición y cotizaciones de proveedores en <strong class="text-white">Oruro Artes Gráficas S.R.L.</strong></p>
+      <div class="rise flex flex-col sm:flex-row sm:flex-wrap gap-3 sm:gap-4 pt-2" style="--d:.75s">
+        <button onclick="showMainTab('estructural')" class="btn btn-red w-full sm:w-auto">Explorar el proyecto</button>
+        <button onclick="showMainTab('parte3')" class="btn btn-ghost w-full sm:w-auto">Ver modelado</button>
+        <button onclick="openPart1Sub(1)" title="Marco teórico, antecedentes y objetivos" class="btn btn-ghost w-full sm:w-auto">Generalidades</button>
+      </div>
+    </div>
+
+    <!-- PRESENTACIÓN DE LA EMPRESA: información (izquierda) + fotografía real con zoom (derecha) -->
+    <div id="portada-empresa" class="reveal rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl p-5 sm:p-8 lg:p-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+
+        <div class="space-y-5">
+          <h2 class="font-display font-black text-3xl sm:text-4xl lg:text-5xl leading-tight">Oruro Artes <span class="grad">Gráficas S.R.L.</span></h2>
+          <div class="flex gap-2"><div class="w-12 h-1.5 bg-oag-red rounded-full"></div><div class="w-7 h-1.5 bg-oag-orange rounded-full"></div><div class="w-3 h-1.5 bg-oag-sky rounded-full"></div></div>
+          <p class="text-slate-100 leading-relaxed">Empresa boliviana dedicada al diseño gráfico, impresión y acabados gráficos. Inició sus actividades en 2005 y cuenta con experiencia en servicios de impresión para clientes del sector público y privado.</p>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">Su actividad comprende las etapas de preprensa, prensa y postprensa, utilizando maquinaria especializada para desarrollar diferentes trabajos gráficos.</p>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+            <div class="rounded-2xl bg-white/10 border border-white/20 px-2 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-oag-orange">
+              <span class="block text-[10px] sm:text-[11px] font-semibold text-oag-sky">Desde</span>
+              <span class="block font-display font-black text-2xl sm:text-3xl grad">2005</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/20 px-2 py-3 text-center transition-all duration-300 hover:-translate-y-1 hover:border-oag-orange">
+              <span class="block font-display font-black text-2xl sm:text-3xl grad">+10</span>
+              <span class="block text-[10px] sm:text-[11px] leading-tight text-slate-200">años de experiencia gráfica a nivel nacional</span>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/20 px-2 py-3 flex flex-col items-center justify-center gap-1.5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-oag-orange">
+              <svg class="w-6 h-6 text-oag-orange" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+              <span class="text-[10px] sm:text-[11px] leading-tight font-semibold text-slate-100">Industria gráfica e impresión</span>
             </div>
           </div>
-          <div class="space-y-3 text-sm">
-            <div class="flex justify-between items-center py-1.5 border-b border-slate-200/70">
-              <span class="text-xs font-semibold text-slate-400">Docente</span>
-              <span class="font-semibold text-slate-800">Lic. Miguel Cotaña Mier</span>
+
+          <ol class="flex flex-wrap items-center gap-2 text-xs" aria-label="Etapas del proceso gráfico">
+            <li class="chip inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-oag-sky text-oag-deeper text-[10px] font-black inline-flex items-center justify-center">1</span>Preprensa</li>
+            <li aria-hidden="true" class="text-white/40">›</li>
+            <li class="chip inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-oag-orange text-white text-[10px] font-black inline-flex items-center justify-center">2</span>Prensa</li>
+            <li aria-hidden="true" class="text-white/40">›</li>
+            <li class="chip inline-flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-oag-red text-white text-[10px] font-black inline-flex items-center justify-center">3</span>Postprensa</li>
+          </ol>
+        </div>
+
+        <!-- FOTOGRAFÍA REAL DE LA EMPRESA CON BOTÓN ZOOM -->
+        <div class="reveal" style="--d:.15s">
+          <figure class="co-photo relative">
+            <div class="co-photo-in relative rounded-[1.75rem] p-2 bg-white/10 backdrop-blur-md border border-white/25 shadow-[0_25px_60px_rgba(4,38,72,.55)]">
+              <div class="relative w-full aspect-[4/3] rounded-3xl overflow-auto bg-oag-deeper">
+                <div class="co-ph absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
+                  <svg class="w-10 h-10 text-oag-sky/80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                  <span class="font-display font-extrabold text-sm sm:text-base text-white">Fotografía de la empresa</span>
+                  <span class="text-xs text-slate-300">Pendiente de incorporar</span>
+                  <code class="mt-1 text-[10px] text-oag-sky/70 font-mono break-all">Imagenes/empresa-oruro-artes-graficas.jpg</code>
+                </div>
+                <img id="img-empresa" src="Imagenes/empresa-oruro-artes-graficas.jpg" alt="Instalaciones de Oruro Artes Gráficas S.R.L." width="1200" height="900" decoding="async" onclick="toggleZoom('img-empresa', document.getElementById('empresa-zoom-btn'))" class="zoom-img w-full h-full object-cover opacity-0 relative z-10" onload="this.style.opacity=1;document.getElementById('empresa-zoom-btn').classList.remove('is-hidden')" onerror="this.remove()">
+              </div>
+              <button id="empresa-zoom-btn" type="button" onclick="toggleZoom('img-empresa', this)" class="zoom-btn is-hidden" title="Alternar zoom x2 / x1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+                <span>Zoom x2</span>
+              </button>
             </div>
-            <div class="py-1.5 border-b border-slate-200/70">
-              <span class="text-xs font-semibold text-slate-400 block mb-1.5">Integrantes</span>
-              <ul class="space-y-1 text-slate-700 font-medium pl-3 border-l-4 border-oag-blue text-xs">
-                <li>Chambi Barreto Carlos Ernesto</li><li>Mamani Leyva Abraham Severo</li><li>Mariscal Herrera Heidy Berenice</li>
-                <li>Martinez Contreras Mijael Wilmer</li><li>Narvaez Cruz Ariel Alex</li><li>Ohara Ticona Vladimir Kim</li>
-              </ul>
-            </div>
-            <div class="flex justify-between items-center pt-1 text-xs text-slate-500">
-              <span>Domicilio: Av. Núñez del Prado N.º 971</span><span class="font-bold text-oag-blue">La Paz · 2026</span>
-            </div>
+          </figure>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INFORMACIÓN ACADÉMICA (secundaria) -->
+    <div class="reveal bg-white/80 backdrop-blur-xl text-slate-800 rounded-3xl p-5 sm:p-6 shadow-2xl border border-white/60 border-t-4 border-t-oag-orange">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
+        <div class="lg:col-span-5 flex items-center gap-4">
+          <svg class="w-12 h-[68px] shrink-0 rounded shadow border border-slate-200"><use href="#logo"/></svg>
+          <div>
+            <span class="text-[11px] font-bold text-oag-red block">Universidad Mayor de San Andrés</span>
+            <h2 class="font-display font-extrabold text-lg text-slate-900 leading-snug">Carrera de Informática</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Materia: "Análisis y diseño de sistemas" · Paralelo "A"</p>
           </div>
         </div>
+        <div class="lg:col-span-3 text-sm">
+          <span class="text-xs font-semibold text-slate-400 block">Docente</span>
+          <span class="font-semibold text-slate-800">Lic. Miguel Cotaña Mier</span>
+          <div class="mt-3 text-xs text-slate-500">Domicilio: Av. Núñez del Prado N.º 971<br><span class="font-bold text-oag-blue">La Paz · 2026</span></div>
+        </div>
+        <div class="lg:col-span-4">
+          <span class="text-xs font-semibold text-slate-400 block mb-1.5">Integrantes</span>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-slate-700 font-medium pl-3 border-l-4 border-oag-blue text-xs">
+            <li>Chambi Barreto Carlos Ernesto</li><li>Mamani Leyva Abraham Severo</li><li>Mariscal Herrera Heidy Berenice</li>
+            <li>Martinez Contreras Mijael Wilmer</li><li>Narvaez Cruz Ariel Alex</li><li>Ohara Ticona Vladimir Kim</li>
+          </ul>
         </div>
       </div>
     </div>
 
-    <!-- BENTO GRID -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-8 border-t border-white/15">
-      <div onclick="showMainTab('estructural')" class="bento group reveal lg:col-span-2 lg:row-span-2 flex flex-col justify-between gap-6 hover:border-oag-sky hover:shadow-[0_0_40px_rgba(142,216,248,.35)]">
-        <div class="flex items-start justify-between">
-          <div class="ico w-20 h-20 from-oag-blue to-oag-sky"><svg class="w-11 h-11" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
-          <span class="badge bg-emerald-400/20 text-emerald-300">Completado</span>
-        </div>
-        <div>
-          <h3 class="font-display font-black text-3xl group-hover:text-oag-sky transition-colors">Análisis Estructural</h3>
-          <p class="text-sm text-slate-200 mt-2 leading-relaxed max-w-md">Modelo Esencial en un esquema interactivo por capas: Modelo Ambiental y Modelo Conceptual.</p>
-          <div class="flex flex-wrap gap-2 mt-4"><span class="chip">Modelo Esencial</span><span class="chip">Ambiental</span><span class="chip">Conceptual</span><span class="chip">DFD · DERE</span></div>
-        </div>
-      </div>
-
-      <div onclick="openAE('dc')" class="bento group reveal lg:col-span-2 flex flex-col justify-between gap-5 hover:border-oag-orange hover:shadow-[0_0_40px_rgba(243,146,0,.4)]" style="--d:.1s">
-        <div class="flex items-start justify-between">
-          <div class="ico w-16 h-16 from-oag-orange to-yellow-400"><svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg></div>
-          <span class="badge bg-white/15 text-slate-200">En progreso</span>
-        </div>
-        <div>
-          <h3 class="font-display font-black text-2xl group-hover:text-oag-orange transition-colors">Diagramas de Flujo</h3>
-          <p class="text-sm text-slate-200 mt-1.5">Diagrama de Contexto, DFD Nivel 1 y Entidad-Relación.</p>
-        </div>
-      </div>
-
-      <div onclick="showMainTab('parte3')" class="bento group reveal flex flex-col justify-between gap-5 hover:border-oag-red hover:shadow-[0_0_40px_rgba(230,46,37,.45)]" style="--d:.2s">
-        <div class="flex items-start justify-between">
-          <div class="ico w-14 h-14 from-oag-red to-oag-orange"><svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
-          <span class="badge bg-white/15 text-slate-200">Completado</span>
-        </div>
-        <div>
-          <h3 class="font-display font-black text-xl group-hover:text-red-300 transition-colors">Orientado a Objetos</h3>
-          <p class="text-xs text-slate-300 mt-1.5">Casos de Uso, Clases UML y Árbol de Problemas.</p>
-        </div>
-      </div>
-
-      <div class="bento group reveal flex flex-col justify-center text-center hover:border-oag-orange" style="--d:.3s">
-        <span class="font-display font-black text-6xl grad">+10</span>
-        <span class="text-sm text-slate-200 mt-1">años de experiencia gráfica a nivel nacional</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -341,7 +368,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     </div>
   </div>
 
-  <!-- SUB 3: TIMELINE -->
+  <!-- SUB 3 -->
   <div id="p1-sub-3" class="tab-fade hidden card">
     <nav class="crumbs" data-c="Antecedentes"></nav>
     <h2 class="font-display font-black text-3xl text-slate-900 mb-8">Antecedentes de la <span class="grad">Organización</span></h2>
@@ -361,16 +388,16 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
   </div>
 
-  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN ZOOM x2 / x1 -->
+  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN ZOOM -->
   <div id="p1-sub-5" class="tab-fade hidden card">
     <nav class="crumbs" data-c="Árbol de Problemas"></nav>
     <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
-    <div class="zoom-box shadow-inner">
-      <div class="zoom-scroll">
-        <img id="img-arbol" src="Imagenes/ArbolProblemas.png" alt="Árbol de Problemas" onclick="toggleZoom('img-arbol','btn-arbol-zoom')" class="zoom-img">
+    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+      <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="img-arbol" src="Imagenes/ArbolProblemas.png" alt="Árbol de Problemas" onclick="toggleZoom('img-arbol', document.getElementById('arbol-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
       </div>
-      <button id="btn-arbol-zoom" type="button" onclick="toggleZoom('img-arbol','btn-arbol-zoom')" class="zoom-btn" title="Alternar zoom x2 / x1">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+      <button id="arbol-zoom-btn" type="button" onclick="toggleZoom('img-arbol', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
         <span>Zoom x2</span>
       </button>
     </div>
@@ -450,7 +477,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
         </div>
 
         <div class="grid grid-cols-12 items-center gap-4 min-h-[240px]">
-          <!-- Capa 1: Modelo Esencial -->
           <div class="col-span-3 flex justify-end">
             <div onclick="toggleLayerAE('ae-esencial')" class="node tip text-right w-full">
               <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 1 · Clic</span>
@@ -464,9 +490,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
             <svg class="w-10 h-60" viewBox="0 0 40 240"><use href="#brace"/></svg>
           </div>
 
-          <!-- Capa 2: Ambiental y Conceptual -->
           <div id="ae-esencial" class="hidden col-span-8 space-y-8">
-            <!-- Rama Ambiental -->
             <div class="grid grid-cols-8 items-center gap-2">
               <div class="col-span-3">
                 <div onclick="toggleLayerAE('ae-ambiental')" class="node amb tip">
@@ -498,7 +522,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
               </div>
             </div>
 
-            <!-- Rama Conceptual -->
             <div class="grid grid-cols-8 items-center gap-2">
               <div class="col-span-3">
                 <div onclick="toggleLayerAE('ae-conceptual')" class="node con tip">
@@ -546,12 +569,12 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       </div>
     </div>
     <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
-    <div class="zoom-box">
-      <div id="ae-body" class="zoom-scroll">
-        <img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-img">
+    <div class="relative bg-white rounded-2xl border border-slate-200">
+      <div id="ae-body" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
       </div>
-      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-btn" title="Alternar zoom x2 / x1">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
         <span>Zoom x2</span>
       </button>
     </div>
@@ -563,7 +586,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 <section id="tab-parte3" class="tab-fade hidden py-8 sm:py-10 flex-grow">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
 
-  <!-- Selector superior con únicamente los 2 botones: Casos de Uso y Clases -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <button id="uml-btn-1" onclick="selectUML(1)" class="ucard on">
       <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 01</span>
@@ -575,7 +597,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     </button>
   </div>
 
-  <!-- Panel principal UML -->
   <div class="card">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
@@ -587,12 +608,12 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
         </div>
         <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
 
-        <div id="p3-image-container" class="zoom-box shadow-inner">
-          <div class="zoom-scroll">
-            <img id="p3-img" src="Imagenes/CasosUsoUML.png" alt="Diagrama UML" onclick="toggleZoom('p3-img','p3-zoom-btn')" class="zoom-img">
+        <div id="p3-image-container" class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+          <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+            <img id="p3-img" src="Imagenes/CasosUsoUML.png" alt="Diagrama UML" onclick="toggleZoom('p3-img', document.getElementById('p3-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
           </div>
-          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img','p3-zoom-btn')" class="zoom-btn" title="Alternar zoom x2 / x1">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
             <span>Zoom x2</span>
           </button>
         </div>
@@ -638,10 +659,9 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 </main>
 
 <script>
-// Función de Zoom x2 / x1 idéntica a la captura
-function toggleZoom(imgId, btnId){
+// Función de Zoom x2 / x1 para cualquier imagen
+function toggleZoom(imgId, btn){
   const img=document.getElementById(imgId);
-  const btn=document.getElementById(btnId);
   if(!img||!btn)return;
   const zoomed=img.classList.toggle('is-zoomed');
   btn.classList.toggle('zoomed',zoomed);
@@ -728,7 +748,7 @@ function toggleAllAE(){
   });
 }
 
-// Contenido dinámico de Análisis Estructural
+// Contenido dinámico de Análisis Estructural (con Imagenes/DERE.jpeg intacto)
 const aeData={
   dd:{
     tag:'Modelo Ambiental',
@@ -742,7 +762,7 @@ const aeData={
     title:'DC · Diagrama de Contexto (DFD Nivel 0)',
     desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
     hasImg:true,
-    html:`<img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-img">`
+    html:`<img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   },
   la:{
     tag:'Modelo Ambiental',
@@ -756,14 +776,14 @@ const aeData={
     title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
     desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
     hasImg:true,
-    html:`<img id="ae-img" src="Imagenes/Nivel1.png" alt="DFD Nivel 1" onclick="toggleZoom('ae-img','ae-zoom-btn')" class="zoom-img">`
+    html:`<img id="ae-img" src="Imagenes/Nivel1.png" alt="DFD Nivel 1" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   },
   dere:{
     tag:'Modelo Conceptual',
     title:'DERE · Diagrama Entidad Relación Extendido',
     desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
     hasImg:true,
-    html:`<img id="ae-img" src="Imagenes/DERE.jpeg" onclick="toggleZoom('ae-img','ae-zoom-btn')" onerror="document.getElementById('ae-zoom-btn').style.display='none';this.outerHTML='<div class=\\'p-6 text-left text-xs font-mono bg-slate-900 text-slate-100 rounded-xl\\'>[PROVEEDOR] ──&lt; ofrece &gt;── [COTIZACION] ──&lt; detalla &gt;── [MATERIAL]<br>[CLIENTE] ──&lt; solicita &gt;── [ORDEN_TRABAJO] ──&lt; usa &gt;── [ALMACEN]</div>'" alt="DERE" class="zoom-img">`
+    html:`<img id="ae-img" src="Imagenes/DERE.jpeg" alt="Diagrama Entidad Relación (DERE)" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   }
 };
 
@@ -794,7 +814,7 @@ function openAE(key){
 
   const zoomBtn=document.getElementById('ae-zoom-btn');
   if(zoomBtn){
-    zoomBtn.style.display=item.hasImg?'inline-flex':'none';
+    zoomBtn.classList.toggle('is-hidden',!item.hasImg);
     resetZoom('ae-img','ae-zoom-btn');
   }
   document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});

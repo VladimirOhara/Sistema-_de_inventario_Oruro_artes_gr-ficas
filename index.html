@@ -76,13 +76,35 @@ a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2p
 @keyframes shine{to{background-position:200% center}}
 @keyframes float{50%{transform:translateY(-10px)}}
 
-/* ===== PORTADA: capa de imagen del hero (parallax 3D) =====
-   Solo esta capa se transforma (JS: "Parallax 3D del fondo"). El overlay azul es un elemento aparte y queda fijo.
-   FOTOGRAFÍA: Imagenes/maquinaria-offset.jpg  (máquina offset industrial, encuadre horizontal).
-   Si el archivo no existe, la capa muestra el fondo alternativo (rodillos/engranajes en gradiente) sin imagen rota.
-   La capa es position:fixed con tamaño de viewport: el encuadre de la foto NO depende de lo larga que sea la portada.
-   El JS recalcula width/height/left/top con la sobre-escala exacta para que nunca aparezcan bordes vacíos.
-   --hero-focus: punto de la foto que se prioriza al recortar (ej.: 70% 50% para ver más la derecha). */
+/* BOTÓN Y COMPORTAMIENTO DE ZOOM EN DIAGRAMAS */
+.zoom-btn{
+  position:absolute !important;
+  bottom:14px !important;
+  right:14px !important;
+  z-index:40 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:6px !important;
+  padding:8px 15px !important;
+  border-radius:11px !important;
+  background:#073b6b !important;
+  color:#ffffff !important;
+  font-family:'Inter',sans-serif !important;
+  font-size:12px !important;
+  font-weight:700 !important;
+  border:1px solid rgba(255,255,255,0.28) !important;
+  box-shadow:0 6px 16px rgba(4,38,72,0.4) !important;
+  cursor:pointer !important;
+  transition:transform .2s ease,background-color .2s ease !important;
+}
+.zoom-btn:hover{background:#0b5da6 !important;transform:scale(1.05) !important}
+.zoom-btn.zoomed{background:#f39200 !important}
+.zoom-btn.zoomed:hover{background:#e62e25 !important}
+.zoom-btn.is-hidden{display:none !important}
+.zoom-img{transition:width .25s ease,max-width .25s ease;cursor:zoom-in}
+.zoom-img.is-zoomed{width:200% !important;max-width:none !important;height:auto !important;cursor:zoom-out}
+
+/* ===== PORTADA: capa de imagen del hero (parallax 3D) ===== */
 .hero-img{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;
 background-color:#042648;
 background-image:url('Imagenes/maquinaria-offset.jpg'),
@@ -174,7 +196,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       <button id="nav-sistema" onclick="showMainTab('sistema')" title="Acceso al sistema funcional de inventarios" class="pill-nav nav-item-inactive">Sistema</button>
     </nav>
   </div>
- <div class="flex items-center gap-3">
+  <div class="flex items-center gap-3">
     <div class="hidden lg:flex items-center gap-3">
       <span class="px-3 py-1 rounded-full bg-gradient-to-r from-oag-blue to-oag-dark text-white font-bold text-xs shadow">UMSA · INF</span>
       <div class="text-xs text-slate-500 leading-tight border-l border-slate-300 pl-3">Análisis y Diseño<br>de Sistemas · "A"</div>
@@ -192,6 +214,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
   <button onclick="showMainTab('portada');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-semibold text-oag-blue hover:bg-white transition-all duration-300">Portada</button>
   <button onclick="showMainTab('estructural');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Análisis Estructural</button>
   <button onclick="showMainTab('parte3');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Diseño OO</button>
+  <button onclick="showMainTab('sistema');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Sistema</button>
 </div>
 </div>
 </header>
@@ -200,10 +223,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 
 <!-- VISTA 1: PORTADA -->
 <section id="tab-portada" class="tab-fade relative flex-grow overflow-hidden text-white -mt-[76px] pt-[76px]">
-  <!-- ==== FONDO DEL HERO ====
-       >>> AQUÍ VA LA FOTOGRAFÍA INDUSTRIAL: Imagenes/maquinaria-offset.jpg (máquina offset tipo Heidelberg, horizontal).
-       La ruta está definida en la clase .hero-img (bloque <style>). Si el archivo no existe, se ve el fondo alternativo.
-       Solo esta capa se mueve (parallax 3D por mouse; fija al viewport); el overlay azul de abajo permanece fijo. -->
   <div id="hero-img" class="hero-img" aria-hidden="true"></div>
   <div class="absolute inset-0 bg-gradient-to-br from-oag-deeper/95 via-oag-dark/85 to-oag-blue/70"></div>
   <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-oag-orange/20 blur-3xl"></div>
@@ -230,7 +249,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       </div>
     </div>
 
-    <!-- PRESENTACIÓN DE LA EMPRESA: información (izquierda) + fotografía real (derecha) -->
+    <!-- PRESENTACIÓN DE LA EMPRESA: información (izquierda) + fotografía real SIN botón de zoom (derecha) -->
     <div id="portada-empresa" class="reveal rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl p-5 sm:p-8 lg:p-12">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
@@ -264,10 +283,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
           </ol>
         </div>
 
-        <!-- ==== FOTOGRAFÍA REAL DE LA EMPRESA (proporción 4:3) ====
-             >>> AQUÍ VA LA FOTO DE LAS INSTALACIONES: Imagenes/empresa-oruro-artes-graficas.jpg
-             Es distinta de la imagen de maquinaria del fondo. Al agregar el archivo a la carpeta se muestra sola;
-             mientras no exista, se ve el placeholder (la <img> se quita si falla la carga: nunca queda imagen rota). -->
+        <!-- FOTOGRAFÍA DE LA MAQUINARIA / EMPRESA (SIN BOTÓN DE ZOOM) -->
         <div class="reveal" style="--d:.15s">
           <figure class="co-photo relative">
             <div class="co-photo-in relative rounded-[1.75rem] p-2 bg-white/10 backdrop-blur-md border border-white/25 shadow-[0_25px_60px_rgba(4,38,72,.55)]">
@@ -276,7 +292,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
                   <svg class="w-10 h-10 text-oag-sky/80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 012-2h2l1.5-2h7L17 6h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/><circle cx="12" cy="13" r="3.5"/></svg>
                   <span class="font-display font-extrabold text-sm sm:text-base text-white">Fotografía de la empresa</span>
                   <span class="text-xs text-slate-300">Pendiente de incorporar</span>
-                  <code class="mt-1 text-[10px] text-oag-sky/70 font-mono break-all"><Imagenes/maquinaria-offset.jpg></code>
+                  <code class="mt-1 text-[10px] text-oag-sky/70 font-mono break-all">Imagenes/maquinaria-offset.jpg</code>
                 </div>
                 <img src="Imagenes/maquinaria-offset.jpg" alt="Instalaciones de Oruro Artes Gráficas S.R.L." width="1200" height="900" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-0" onload="this.style.opacity=1" onerror="this.remove()">
               </div>
@@ -374,12 +390,18 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
   </div>
 
-  <!-- SUB 5 -->
+  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN DE ZOOM -->
   <div id="p1-sub-5" class="tab-fade hidden card">
     <nav class="crumbs" data-c="Árbol de Problemas"></nav>
     <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
-    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-inner text-center">
-      <img src="Imagenes/ArbolProblemas.png" onerror="tryNextImg(this,['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg'])" alt="Árbol de Problemas" class="max-w-full h-auto mx-auto rounded-xl">
+    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+      <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="img-arbol-p1" src="Imagenes/ArbolProblemas.png" onerror="tryNextImg(this,['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg'],'arbol-p1-zoom-btn')" onclick="toggleZoom('img-arbol-p1', document.getElementById('arbol-p1-zoom-btn'))" alt="Árbol de Problemas" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+      </div>
+      <button id="arbol-p1-zoom-btn" type="button" onclick="toggleZoom('img-arbol-p1', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
     </div>
   </div>
 
@@ -457,7 +479,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
         </div>
 
         <div class="grid grid-cols-12 items-center gap-4 min-h-[240px]">
-          <!-- Capa 1: Modelo Esencial -->
           <div class="col-span-3 flex justify-end">
             <div onclick="toggleLayerAE('ae-esencial')" class="node tip text-right w-full">
               <span class="text-[10px] font-bold uppercase text-oag-blue block">Capa 1 · Clic</span>
@@ -471,9 +492,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
             <svg class="w-10 h-60" viewBox="0 0 40 240"><use href="#brace"/></svg>
           </div>
 
-          <!-- Capa 2: Ambiental y Conceptual -->
           <div id="ae-esencial" class="hidden col-span-8 space-y-8">
-            <!-- Rama Ambiental -->
             <div class="grid grid-cols-8 items-center gap-2">
               <div class="col-span-3">
                 <div onclick="toggleLayerAE('ae-ambiental')" class="node amb tip">
@@ -505,7 +524,6 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
               </div>
             </div>
 
-            <!-- Rama Conceptual -->
             <div class="grid grid-cols-8 items-center gap-2">
               <div class="col-span-3">
                 <div onclick="toggleLayerAE('ae-conceptual')" class="node con tip">
@@ -537,7 +555,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     </div>
   </div>
 
-  <!-- Contenedor dinámico del apartado seleccionado -->
+  <!-- Contenedor dinámico del apartado seleccionado CON BOTÓN DE ZOOM -->
   <div id="ae-content" class="card">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <div>
@@ -553,8 +571,14 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       </div>
     </div>
     <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
-    <div id="ae-body" class="bg-white rounded-2xl p-4 border border-slate-200 text-center">
-      <img src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'])" alt="Diagrama de Contexto (DFD Nivel 0)" class="max-w-full h-auto mx-auto rounded-xl">
+    <div class="relative bg-white rounded-2xl border border-slate-200">
+      <div id="ae-body" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="ae-img" src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="Diagrama de Contexto (DFD Nivel 0)" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+      </div>
+      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
     </div>
   </div>
 </div>
@@ -584,7 +608,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
   <div class="card">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
-      <!-- Columna izquierda: Imagen del diagrama -->
+      <!-- Columna izquierda: Imagen del diagrama CON BOTÓN DE ZOOM -->
       <div class="lg:col-span-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
           <h2 id="p3-title" class="font-display font-black text-2xl sm:text-3xl text-slate-900">Casos de Uso del Sistema</h2>
@@ -592,12 +616,18 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
         </div>
         <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
 
-        <div id="p3-image-container" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-inner text-center">
-          <img id="p3-img" src="Imagenes/CasosUsoUML.png" onerror="tryNextImg(this,['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'])" alt="Diagrama UML" class="max-w-full h-auto mx-auto rounded-xl">
+        <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+          <div id="p3-image-container" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+            <img id="p3-img" src="Imagenes/CasosUsoUML.png" onerror="tryNextImg(this,['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'],'p3-zoom-btn')" onclick="toggleZoom('p3-img', document.getElementById('p3-zoom-btn'))" alt="Diagrama UML" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+          </div>
+          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+            <span>Zoom x2</span>
+          </button>
         </div>
       </div>
 
-      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio (SIN NÚMEROS) -->
+      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio -->
       <div class="lg:col-span-4 space-y-4">
         <div>
           <span id="p3-side-tag" class="text-xs font-bold text-oag-blue block">Ficha de modelado OO</span>
@@ -954,10 +984,35 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 </main>
 
 <script>
+// Funciones de Zoom x2 / x1 para diagramas
+function toggleZoom(imgId, btn){
+  const img=document.getElementById(imgId);
+  if(!img||!btn)return;
+  const zoomed=img.classList.toggle('is-zoomed');
+  btn.classList.toggle('zoomed',zoomed);
+  const label=btn.querySelector('span');
+  if(label)label.textContent=zoomed?'Zoom x1':'Zoom x2';
+}
+
+function resetZoom(imgId, btnId){
+  const img=document.getElementById(imgId);
+  const btn=document.getElementById(btnId);
+  if(img)img.classList.remove('is-zoomed');
+  if(btn){
+    btn.classList.remove('zoomed');
+    const label=btn.querySelector('span');
+    if(label)label.textContent='Zoom x2';
+  }
+}
+
 // Función inteligente para probar nombres alternativos si una imagen no carga a la primera
-function tryNextImg(imgEl, candidates){
+function tryNextImg(imgEl, candidates, zoomBtnId){
   if(!candidates || candidates.length === 0){
     const failedSrc = imgEl.getAttribute('src');
+    if(zoomBtnId){
+      const zBtn = document.getElementById(zoomBtnId);
+      if(zBtn) zBtn.classList.add('is-hidden');
+    }
     imgEl.outerHTML = `<div class="p-6 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs text-left">
       <strong class="block text-sm mb-1">No se encontró la imagen en la ruta:</strong>
       <code class="px-2 py-0.5 rounded bg-amber-100 font-mono">${failedSrc}</code>
@@ -966,7 +1021,7 @@ function tryNextImg(imgEl, candidates){
   }
   const next = candidates[0];
   const rest = candidates.slice(1);
-  imgEl.onerror = function(){ tryNextImg(imgEl, rest); };
+  imgEl.onerror = function(){ tryNextImg(imgEl, rest, zoomBtnId); };
   imgEl.src = next;
 }
 
@@ -1005,6 +1060,7 @@ function openPart1Sub(idx){
     const el=document.getElementById('p1-sub-'+i);
     if(el)el.classList.toggle('hidden',i!==idx);
   }
+  if(idx===5) resetZoom('img-arbol-p1','arbol-p1-zoom-btn');
 }
 
 // Migas de pan dinámicas
@@ -1045,31 +1101,36 @@ const aeData={
     tag:'Modelo Ambiental',
     title:'DD · Declaración de Datos y Propósitos',
     desc:'Definición del alcance y propósito esencial del sistema de inventarios.',
+    hasImg:false,
     html:`<div class="text-left p-4 space-y-2 text-sm text-slate-700"><p><strong>Propósito:</strong> Administrar de forma centralizada las existencias de materias primas e insumos (Almacén 1) y productos terminados (Almacén 2) de Oruro Artes Gráficas S.R.L., registrando entradas, salidas, alertas de stock mínimo y cotizaciones de proveedores habituales.</p></div>`
   },
   dc:{
     tag:'Modelo Ambiental',
     title:'DC · Diagrama de Contexto (DFD Nivel 0)',
     desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
-    html:`<img src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'])" alt="Diagrama de Contexto (DFD Nivel 0)" class="max-w-full h-auto mx-auto rounded-xl">`
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="Diagrama de Contexto (DFD Nivel 0)" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   },
   la:{
     tag:'Modelo Ambiental',
     title:'LA · Lista de Acontecimientos',
     desc:'Eventos externos que disparan respuestas dentro del sistema de inventarios.',
+    hasImg:false,
     html:`<ul class="text-left p-4 space-y-2 text-sm text-slate-700 list-disc pl-6"><li>El proveedor envía cotización de materias primas o insumos.</li><li>El encargado registra el ingreso de materiales al Almacén 1.</li><li>Producción solicita insumos mediante Orden de Trabajo.</li><li>Se registra el ingreso de productos terminados al Almacén 2.</li><li>Se consulta el stock disponible y alertas de reposición.</li></ul>`
   },
   dfd:{
     tag:'Modelo Conceptual',
     title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
     desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
-    html:`<img src="Imagenes/Nivel1.png" onerror="tryNextImg(this,['Imagenes/nivel1.png','Imagenes/Nivel1.jpg','Imagenes/Nivel1.jpeg','Imagenes/Nivel1.PNG'])" alt="DFD Nivel 1" class="max-w-full h-auto mx-auto rounded-xl">`
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel1.png" onerror="tryNextImg(this,['Imagenes/nivel1.png','Imagenes/Nivel1.jpg','Imagenes/Nivel1.jpeg','Imagenes/Nivel1.PNG'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="DFD Nivel 1" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   },
   dere:{
     tag:'Modelo Conceptual',
     title:'DERE · Diagrama Entidad Relación Extendido',
     desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
-    html:`<img src="Imagenes/DERE.png" onerror="tryNextImg(this,['Imagenes/dere.png','Imagenes/DERE.jpg','Imagenes/DERE.png'])" alt="DERE" class="max-w-full h-auto mx-auto rounded-xl">`
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/DERE.png" onerror="tryNextImg(this,['Imagenes/dere.png','Imagenes/DERE.jpg','Imagenes/DERE.jpeg','Imagenes/DERE.PNG'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="DERE" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   }
 };
 
@@ -1097,6 +1158,12 @@ function openAE(key){
   document.getElementById('ae-title').textContent=item.title;
   document.getElementById('ae-desc').textContent=item.desc;
   document.getElementById('ae-body').innerHTML=item.html;
+
+  const zoomBtn=document.getElementById('ae-zoom-btn');
+  if(zoomBtn){
+    zoomBtn.classList.toggle('is-hidden',!item.hasImg);
+    resetZoom('ae-img','ae-zoom-btn');
+  }
   document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
@@ -1165,10 +1232,14 @@ function selectUML(num){
   document.getElementById('p3-side-tag').textContent=data.sideTag;
   document.getElementById('p3-side-title').textContent=data.sideTitle;
 
+  const zoomBtn = document.getElementById('p3-zoom-btn');
+  if(zoomBtn) zoomBtn.classList.remove('is-hidden');
+
   const container = document.getElementById('p3-image-container');
-  container.innerHTML = `<img id="p3-img" src="${data.img}" alt="${data.title}" class="max-w-full h-auto mx-auto rounded-xl">`;
+  container.innerHTML = `<img id="p3-img" src="${data.img}" alt="${data.title}" onclick="toggleZoom('p3-img', document.getElementById('p3-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`;
   const imgEl = document.getElementById('p3-img');
-  imgEl.onerror = function(){ tryNextImg(imgEl, data.fallbacks); };
+  imgEl.onerror = function(){ tryNextImg(imgEl, data.fallbacks, 'p3-zoom-btn'); };
+  resetZoom('p3-img','p3-zoom-btn');
 
   document.getElementById('p3-domain-list').innerHTML=data.items.map(txt=>`
     <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
@@ -1670,25 +1741,21 @@ async function toggleUsuarioEstado(id, nuevoEstado) {
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   const fine=window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  // ---- Movimiento (mismos valores de antes; solo cambia la perspectiva 1200 -> 1800) ----
-  const TX=65,TY=38;      // desplazamiento máximo (px) con el mouse en el borde
-  const RX=4.5,RY=8.5;    // inclinación máxima (grados)
-  const PERSP=1800;       // perspectiva (px). Menos distorsión en el lado lejano = menos zoom necesario
-  const TILT=1;           // 1 = mismo sentido de giro que antes; -1 = giro invertido (cubre con ~10 % menos zoom)
-  const SAFETY=2;         // colchón de seguridad (px)
+  const TX=65,TY=38;
+  const RX=4.5,RY=8.5;
+  const PERSP=1800;
+  const TILT=1;
+  const SAFETY=2;
   const RAD=Math.PI/180;
 
   let tx=0,ty=0,x=0,y=0,raf=0,mRaf=0;
 
-  // Altura del viewport "grande" (lvh): estable aunque la barra de URL del móvil aparezca o desaparezca.
   const probe=document.createElement('div');
   probe.setAttribute('aria-hidden','true');
   probe.style.cssText='position:fixed;left:0;top:0;width:0;height:100lvh;visibility:hidden;pointer-events:none';
   document.body.appendChild(probe);
   const viewH=()=>probe.offsetHeight||window.innerHeight;
 
-  // Proyecta un punto de la capa (origen = centro de la capa) con la MISMA secuencia que el CSS:
-  // perspective -> translate3d -> rotateX -> rotateY.
   function project(px,py,mx,my,ax,ay){
     const cy=Math.cos(ay),sy=Math.sin(ay),cx=Math.cos(ax),sx=Math.sin(ax);
     const x1=px*cy,z1=-px*sy;
@@ -1696,7 +1763,6 @@ async function toggleUsuarioEstado(id, nuevoEstado) {
     const f=PERSP/(PERSP-z2);
     return [(x1+mx)*f,(y2+my)*f];
   }
-  // Distancia con signo de un punto al borde más cercano del cuadrilátero proyectado (>0 = dentro).
   function inset(q,px,py){
     let area=0,m=Infinity;
     for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];area+=a[0]*b[1]-b[0]*a[1]}
@@ -1708,8 +1774,6 @@ async function toggleUsuarioEstado(id, nuevoEstado) {
     }
     return m;
   }
-  // ¿Una capa de Z veces el viewport cubre las 4 esquinas visibles en todas las posiciones del mouse?
-  // (un cuadrilátero proyectado es convexo: si contiene las 4 esquinas, contiene todo el rectángulo)
   function covers(Z,W,H,amp){
     const A=W/2,B=H/2,a=A*Z,b=B*Z;
     for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){
@@ -1719,13 +1783,12 @@ async function toggleUsuarioEstado(id, nuevoEstado) {
     }
     return true;
   }
-  // Menor sobre-escala Z que garantiza cobertura (sin mouse fino/reduced-motion: ~1.00x).
   function solveZ(W,H,amp){let Z=1;while(Z<2.5&&!covers(Z,W,H,amp))Z+=.005;return Z}
 
   function measure(){
     mRaf=0;
     const W=sec.clientWidth,H=viewH();
-    if(!W||!H)return;                       // sección oculta (otra pestaña): se mide al volver
+    if(!W||!H)return;
     const amp=(!reduce.matches&&fine.matches)?1:0;
     const Z=solveZ(W,H,amp),w=W*Z,h=H*Z;
     layer.style.width=w.toFixed(1)+'px';
@@ -1755,7 +1818,7 @@ async function toggleUsuarioEstado(id, nuevoEstado) {
   sec.addEventListener('pointerleave',rest);
   document.documentElement.addEventListener('mouseleave',rest);
   window.addEventListener('resize',scheduleMeasure,{passive:true});
-  if('ResizeObserver' in window)new ResizeObserver(scheduleMeasure).observe(sec);   // re-mide al volver a la pestaña Portada
+  if('ResizeObserver' in window)new ResizeObserver(scheduleMeasure).observe(sec);
   [reduce,fine].forEach(m=>{if(m.addEventListener)m.addEventListener('change',()=>{scheduleMeasure();rest()})});
   measure();
 })();
