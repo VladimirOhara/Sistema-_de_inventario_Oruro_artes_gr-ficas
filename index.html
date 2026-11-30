@@ -32,6 +32,8 @@ body{background-color:#e8f0fa;background-image:radial-gradient(rgba(11,93,166,.1
 .btn-blue{@apply bg-gradient-to-b from-oag-blue to-oag-dark shadow-[0_5px_0_#042648]}
 .dd-i{@apply w-full text-left px-4 py-2 text-xs font-medium text-slate-700 hover:bg-oag-blue hover:text-white transition-all duration-300}
 .toc-i{@apply w-full text-left pl-8 pr-4 py-3 text-slate-700 flex justify-between transition-all duration-300 hover:bg-white hover:pl-10 hover:text-oag-blue}
+.zoom-btn{@apply absolute bottom-3 right-3 z-20 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-oag-dark/90 hover:bg-oag-blue text-white text-xs font-bold shadow-lg backdrop-blur border border-white/20 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer}
+.zoom-btn.zoomed{@apply bg-oag-orange hover:bg-oag-red}
 }
 .node.top{border-color:#042648;border-width:3px}
 .node.amb{border-color:rgba(11,93,166,.5)}
@@ -70,6 +72,8 @@ body{background-color:#e8f0fa;background-image:radial-gradient(rgba(11,93,166,.1
 .tt.l:after{left:2.5rem}
 .tip:hover>.tt.l{transform:none}
 .tt b{color:#ffd100;display:block;margin-bottom:.2rem}
+.zoom-img{transition:width .25s ease,max-width .25s ease}
+.zoom-img.is-zoomed{width:200%!important;max-width:none!important}
 a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2px}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes slideUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -161,7 +165,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
         </div>
       </div>
       <button id="nav-estructural" onclick="showMainTab('estructural')" title="Modelo Esencial: ambiental y conceptual" class="pill-nav nav-item-inactive">Análisis Estructural</button>
-      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y árbol de problemas" class="pill-nav nav-item-inactive">Diseño OO</button>
+      <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y diagramas UML" class="pill-nav nav-item-inactive">Diseño OO</button>
     </nav>
   </div>
   <div class="flex items-center gap-3">
@@ -349,12 +353,18 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
   </div>
 
-  <!-- SUB 5 -->
+  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN ZOOM x2 / x1 -->
   <div id="p1-sub-5" class="tab-fade hidden card">
     <nav class="crumbs" data-c="Árbol de Problemas"></nav>
     <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
-    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-inner text-center">
-      <img src="Imagenes/ArbolProblemas.png" onerror="tryNextImg(this,['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg'])" alt="Árbol de Problemas" class="max-w-full h-auto mx-auto rounded-xl">
+    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+      <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="img-arbol" src="Imagenes/ArbolProblemas.png" alt="Árbol de Problemas" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+      </div>
+      <button type="button" onclick="toggleZoom('img-arbol', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
     </div>
   </div>
 
@@ -467,7 +477,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
                   <span class="text-xs font-bold">Ver →</span>
                   <div class="tt"><b>DD · Declaración de Datos</b>Define el propósito principal del sistema, sus límites y responsabilidades.</div>
                 </div>
-                <div id="leaf-dc" onclick="openAE('dc')" class="leaf on tip">
+                <div id="leaf-dc" onclick="openAE('dc')" class="leaf tip">
                   <div><strong class="font-display">DC</strong> <span class="text-xs opacity-80">(Diagrama de Contexto)</span></div>
                   <span class="text-xs font-bold">Ver imagen →</span>
                   <div class="tt"><b>DC · Diagrama de Contexto</b>Muestra el sistema como un proceso único interactuando con entidades externas.</div>
@@ -512,12 +522,12 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     </div>
   </div>
 
-  <!-- Contenedor dinámico del apartado seleccionado -->
+  <!-- Contenedor dinámico del apartado seleccionado con botón Zoom x2 / x1 -->
   <div id="ae-content" class="card">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <div>
         <span id="ae-tag" class="badge bg-oag-blue text-white">Modelo Ambiental</span>
-        <h3 id="ae-title" class="font-display font-black text-2xl text-slate-900 mt-1">DC · Diagrama de Contexto (DFD Nivel 0)</h3>
+        <h3 id="ae-title" class="font-display font-black text-2xl text-slate-900 mt-1">Diagrama de Contexto (DFD Nivel 0)</h3>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="openAE('dd')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">DD</button>
@@ -528,38 +538,40 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       </div>
     </div>
     <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
-    <div id="ae-body" class="bg-white rounded-2xl p-4 border border-slate-200 text-center">
-      <img src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'])" alt="Diagrama de Contexto (DFD Nivel 0)" class="max-w-full h-auto mx-auto rounded-xl">
+    <div class="relative bg-white rounded-2xl border border-slate-200">
+      <div id="ae-body" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+        <img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+      </div>
+      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+        <span>Zoom x2</span>
+      </button>
     </div>
   </div>
 </div>
 </section>
 
-<!-- VISTA 4: DISEÑO ORIENTADO A OBJETOS (CON CASOS DE USO, CLASES Y ÁRBOL DE PROBLEMAS) -->
+<!-- VISTA 4: DISEÑO ORIENTADO A OBJETOS -->
 <section id="tab-parte3" class="tab-fade hidden py-8 sm:py-10 flex-grow">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
 
-  <!-- Selector superior con 3 botones: Casos de Uso, Clases y Árbol de Problemas -->
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <!-- Selector superior con únicamente los 2 botones: Casos de Uso y Clases -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     <button id="uml-btn-1" onclick="selectUML(1)" class="ucard on">
-      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 01</span>
       <span class="font-display font-extrabold text-lg block mt-0.5">Casos de Uso</span>
     </button>
     <button id="uml-btn-2" onclick="selectUML(2)" class="ucard">
-      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">UML 02</span>
       <span class="font-display font-extrabold text-lg block mt-0.5">Clases</span>
-    </button>
-    <button id="uml-btn-3" onclick="selectUML(3)" class="ucard">
-      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagnóstico</span>
-      <span class="font-display font-extrabold text-lg block mt-0.5">Árbol de Problemas</span>
     </button>
   </div>
 
-  <!-- Panel principal -->
+  <!-- Panel principal UML -->
   <div class="card">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
-      <!-- Columna izquierda: Imagen del diagrama -->
+      <!-- Columna izquierda: Diagrama UML con botón Zoom x2 / x1 -->
       <div class="lg:col-span-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
           <h2 id="p3-title" class="font-display font-black text-2xl sm:text-3xl text-slate-900">Casos de Uso del Sistema</h2>
@@ -567,16 +579,22 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
         </div>
         <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
 
-        <div id="p3-image-container" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-inner text-center">
-          <img id="p3-img" src="Imagenes/CasosUsoUML.png" onerror="tryNextImg(this,['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'])" alt="Diagrama UML" class="max-w-full h-auto mx-auto rounded-xl">
+        <div id="p3-image-container" class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+          <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
+            <img id="p3-img" src="Imagenes/CasosUsoUML.png" alt="Diagrama UML" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+          </div>
+          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
+            <span>Zoom x2</span>
+          </button>
         </div>
       </div>
 
-      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio (SIN NÚMEROS) -->
+      <!-- Columna derecha: Ficha de modelado OO · Elementos del Dominio -->
       <div class="lg:col-span-4 space-y-4">
         <div>
-          <span id="p3-side-tag" class="text-xs font-bold text-oag-blue block">Ficha de modelado OO</span>
-          <h3 id="p3-side-title" class="font-display font-black text-xl text-slate-900">Elementos del Dominio</h3>
+          <span class="text-xs font-bold text-oag-blue block">Ficha de modelado OO</span>
+          <h3 class="font-display font-black text-xl text-slate-900">Elementos del Dominio</h3>
         </div>
 
         <div id="p3-domain-list" class="space-y-3">
@@ -612,20 +630,25 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 </main>
 
 <script>
-// Función inteligente para probar nombres alternativos si una imagen no carga a la primera
-function tryNextImg(imgEl, candidates){
-  if(!candidates || candidates.length === 0){
-    const failedSrc = imgEl.getAttribute('src');
-    imgEl.outerHTML = `<div class="p-6 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs text-left">
-      <strong class="block text-sm mb-1">No se encontró la imagen en la ruta:</strong>
-      <code class="px-2 py-0.5 rounded bg-amber-100 font-mono">${failedSrc}</code>
-    </div>`;
-    return;
+// Función de Zoom x2 / x1 para cualquier imagen
+function toggleZoom(imgId, btn){
+  const img=document.getElementById(imgId);
+  if(!img||!btn)return;
+  const zoomed=img.classList.toggle('is-zoomed');
+  btn.classList.toggle('zoomed',zoomed);
+  const label=btn.querySelector('span');
+  if(label)label.textContent=zoomed?'Zoom x1':'Zoom x2';
+}
+
+function resetZoom(imgId, btnId){
+  const img=document.getElementById(imgId);
+  const btn=document.getElementById(btnId);
+  if(img)img.classList.remove('is-zoomed');
+  if(btn){
+    btn.classList.remove('zoomed');
+    const label=btn.querySelector('span');
+    if(label)label.textContent='Zoom x2';
   }
-  const next = candidates[0];
-  const rest = candidates.slice(1);
-  imgEl.onerror = function(){ tryNextImg(imgEl, rest); };
-  imgEl.src = next;
 }
 
 // Tema oscuro / claro
@@ -702,31 +725,36 @@ const aeData={
     tag:'Modelo Ambiental',
     title:'DD · Declaración de Datos y Propósitos',
     desc:'Definición del alcance y propósito esencial del sistema de inventarios.',
+    hasImg:false,
     html:`<div class="text-left p-4 space-y-2 text-sm text-slate-700"><p><strong>Propósito:</strong> Administrar de forma centralizada las existencias de materias primas e insumos (Almacén 1) y productos terminados (Almacén 2) de Oruro Artes Gráficas S.R.L., registrando entradas, salidas, alertas de stock mínimo y cotizaciones de proveedores habituales.</p></div>`
   },
   dc:{
     tag:'Modelo Ambiental',
     title:'DC · Diagrama de Contexto (DFD Nivel 0)',
     desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
-    html:`<img src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'])" alt="Diagrama de Contexto (DFD Nivel 0)" class="max-w-full h-auto mx-auto rounded-xl">`
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel0.jpeg" alt="Diagrama de Contexto" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   },
   la:{
     tag:'Modelo Ambiental',
     title:'LA · Lista de Acontecimientos',
     desc:'Eventos externos que disparan respuestas dentro del sistema de inventarios.',
+    hasImg:false,
     html:`<ul class="text-left p-4 space-y-2 text-sm text-slate-700 list-disc pl-6"><li>El proveedor envía cotización de materias primas o insumos.</li><li>El encargado registra el ingreso de materiales al Almacén 1.</li><li>Producción solicita insumos mediante Orden de Trabajo.</li><li>Se registra el ingreso de productos terminados al Almacén 2.</li><li>Se consulta el stock disponible y alertas de reposición.</li></ul>`
   },
   dfd:{
     tag:'Modelo Conceptual',
     title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
     desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
-    html:`<img src="Imagenes/Nivel1.png" onerror="tryNextImg(this,['Imagenes/nivel1.png','Imagenes/Nivel1.jpg','Imagenes/Nivel1.jpeg','Imagenes/Nivel1.PNG'])" alt="DFD Nivel 1" class="max-w-full h-auto mx-auto rounded-xl">`
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/Nivel1.png" alt="DFD Nivel 1" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   },
   dere:{
     tag:'Modelo Conceptual',
     title:'DERE · Diagrama Entidad Relación Extendido',
     desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
-    html:`<img src="Imagenes/DERE.png" onerror="tryNextImg(this,['Imagenes/dere.png','Imagenes/DERE.jpg','Imagenes/DER.png'])" alt="DERE" class="max-w-full h-auto mx-auto rounded-xl">`
+    hasImg:true,
+    html:`<img id="ae-img" src="Imagenes/DERE.jpeg" onerror="document.getElementById('ae-zoom-btn').classList.add('hidden');this.outerHTML='<div class=\\'p-6 text-left text-xs font-mono bg-slate-900 text-slate-100 rounded-xl\\'>[PROVEEDOR] ──&lt; ofrece &gt;── [COTIZACION] ──&lt; detalla &gt;── [MATERIAL]<br>[CLIENTE] ──&lt; solicita &gt;── [ORDEN_TRABAJO] ──&lt; usa &gt;── [ALMACEN]</div>'" alt="DERE" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
   }
 };
 
@@ -754,19 +782,22 @@ function openAE(key){
   document.getElementById('ae-title').textContent=item.title;
   document.getElementById('ae-desc').textContent=item.desc;
   document.getElementById('ae-body').innerHTML=item.html;
+
+  const zoomBtn=document.getElementById('ae-zoom-btn');
+  if(zoomBtn){
+    zoomBtn.classList.toggle('hidden',!item.hasImg);
+    resetZoom('ae-img','ae-zoom-btn');
+  }
   document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
-// Selector de la tercera parte: Casos de Uso, Clases y Árbol de Problemas
+// Selector UML
 const umlData={
   1:{
     title:'Casos de Uso del Sistema',
     badge:'Vista Funcional',
     subtitle:'Interacciones entre actores y casos de uso.',
     img:'Imagenes/CasosUsoUML.png',
-    fallbacks:['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'],
-    sideTag:'Ficha de modelado OO',
-    sideTitle:'Elementos del Dominio',
     items:[
       'Actor: Encargado',
       'CU: Registrar entrada',
@@ -780,9 +811,6 @@ const umlData={
     badge:'Vista Estructural OO',
     subtitle:'Clases del dominio, atributos, operaciones y relaciones.',
     img:'Imagenes/UML.png',
-    fallbacks:['Imagenes/uml.png','Imagenes/ClasesUML.png','Imagenes/UML.jpg'],
-    sideTag:'Ficha de modelado OO',
-    sideTitle:'Elementos del Dominio',
     items:[
       'Clase: Material / Insumo',
       'Clase: Almacén (Materia Prima y Producto Terminado)',
@@ -790,27 +818,11 @@ const umlData={
       'Clase: Proveedor y Cotización',
       'Clase: OrdenTrabajo'
     ]
-  },
-  3:{
-    title:'Árbol de Problemas',
-    badge:'Diagnóstico Causal',
-    subtitle:'Relación entre causas raíz, problema central y efectos en Oruro Artes Gráficas S.R.L.',
-    img:'Imagenes/ArbolProblemas.png',
-    fallbacks:['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg','Imagenes/Arbol.png'],
-    sideTag:'Análisis de Causa y Efecto',
-    sideTitle:'Componentes del Árbol',
-    items:[
-      'Problema Central: Deficiente control y seguimiento de inventarios',
-      'Causa: Registros manuales en planillas dispersas',
-      'Causa: Ausencia de alertas de stock mínimo',
-      'Efecto: Desfase en reposición de materias primas',
-      'Efecto: Dificultad al comparar cotizaciones de proveedores'
-    ]
   }
 };
 
 function selectUML(num){
-  [1,2,3].forEach(n=>{
+  [1,2].forEach(n=>{
     const btn=document.getElementById('uml-btn-'+n);
     if(btn)btn.classList.toggle('on',n===num);
   });
@@ -819,14 +831,8 @@ function selectUML(num){
   document.getElementById('p3-title').textContent=data.title;
   document.getElementById('p3-badge').textContent=data.badge;
   document.getElementById('p3-subtitle').textContent=data.subtitle;
-  document.getElementById('p3-side-tag').textContent=data.sideTag;
-  document.getElementById('p3-side-title').textContent=data.sideTitle;
-
-  const container = document.getElementById('p3-image-container');
-  container.innerHTML = `<img id="p3-img" src="${data.img}" alt="${data.title}" class="max-w-full h-auto mx-auto rounded-xl">`;
-  const imgEl = document.getElementById('p3-img');
-  imgEl.onerror = function(){ tryNextImg(imgEl, data.fallbacks); };
-
+  document.getElementById('p3-img').src=data.img;
+  resetZoom('p3-img','p3-zoom-btn');
   document.getElementById('p3-domain-list').innerHTML=data.items.map(txt=>`
     <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">
       <span class="w-2.5 h-2.5 rounded-full bg-oag-orange shrink-0"></span>
