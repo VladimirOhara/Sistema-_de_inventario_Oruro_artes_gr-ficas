@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" width="100%" role="img" aria-label="Diagrama de contexto (DFD Nivel 0) — Sistema informático de gestión de inventarios y adquisiciones">
+  <defs>
+    <style>
+      text { font-family: Inter, sans-serif; text-anchor: middle; }
+      .title { font-size: 14px; font-weight: 700; fill: #1B3A5F; }
+      .subtitle { font-size: 9px; fill: #444444; }
+      .box { font-size: 8.3px; font-weight: 700; fill: #0F1F3D; }
+      .hdr { font-size: 9px; font-weight: 700; fill: #FFFFFF; }
+      .lbl { font-size: 7.3px; fill: #222222; }
+    </style>
+    <marker id="mNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#1B3A5F"/>
+    </marker>
+    <marker id="mTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0F766E"/>
+    </marker>
+    <marker id="mRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#D9411E"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="920" height="600" fill="#FFFFFF"/>
+
+  <!-- Títulos -->
+  <text x="460" y="21" class="title">DIAGRAMA DE CONTEXTO (DFD NIVEL 0) — NOTACIÓN ESTRUCTURADA</text>
+  <text x="460" y="38" class="subtitle">Límites del Sistema, Entidades Externas y Flujos de Datos Nominales (Sin Multiplicidades UML)</text>
+
+  <!-- ===== Sombras de entidades ===== -->
+  <g fill="#C9D3E6">
+    <rect x="20" y="90" width="208" height="64"/>
+    <rect x="699" y="90" width="208" height="64"/>
+    <rect x="20" y="410" width="208" height="64"/>
+    <rect x="699" y="410" width="208" height="64"/>
+    <rect x="350" y="525" width="240" height="56"/>
+  </g>
+
+  <!-- ===== Flujos (curvas) ===== -->
+  <g fill="none" stroke-width="1.6">
+    <!-- Encargado -> Proceso -->
+    <path d="M225 106 Q322 122 345 216" stroke="#1B3A5F" marker-end="url(#mNavy)"/>
+    <!-- Proceso -> Encargado -->
+    <path d="M327 265 Q250 222 229 152" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <!-- Proceso -> Proveedor -->
+    <path d="M575 216 Q604 130 693 108" stroke="#D9411E" marker-end="url(#mRed)"/>
+    <!-- Proveedor -> Proceso -->
+    <path d="M691 152 Q672 232 595 264" stroke="#1B3A5F" marker-end="url(#mNavy)"/>
+    <!-- Producción -> Proceso -->
+    <path d="M225 410 Q250 340 325 311" stroke="#1B3A5F" marker-end="url(#mNavy)"/>
+    <!-- Proceso -> Producción -->
+    <path d="M345 351 Q320 422 227 455" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <!-- Proceso -> Contable -->
+    <path d="M411 353 Q388 432 402 519" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <!-- Contable -> Proceso -->
+    <path d="M517 521 Q532 432 508 355" stroke="#1B3A5F" marker-end="url(#mNavy)"/>
+    <!-- Proceso -> Jefatura -->
+    <path d="M593 309 Q622 372 695 410" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <!-- Jefatura -> Proceso -->
+    <path d="M695 455 Q630 430 575 352" stroke="#1B3A5F" marker-end="url(#mNavy)"/>
+  </g>
+
+  <!-- ===== Entidades externas ===== -->
+  <g fill="#FFFFFF" stroke="#1B3A5F" stroke-width="2.2">
+    <rect x="16" y="86" width="208" height="64"/>
+    <rect x="695" y="86" width="208" height="64"/>
+    <rect x="16" y="406" width="208" height="64"/>
+    <rect x="695" y="406" width="208" height="64"/>
+    <rect x="346" y="521" width="240" height="56"/>
+  </g>
+
+  <text x="120" y="111" class="box">ENCARGADO DE</text>
+  <text x="120" y="122" class="box">ALMACÉN</text>
+  <text x="120" y="132" class="box">(Almacén 1 y Almacén 2)</text>
+
+  <text x="799" y="111" class="box">PROVEEDOR</text>
+  <text x="799" y="122" class="box">(Papeles, Tintas, Placas</text>
+  <text x="799" y="132" class="box">e Insumos Gráficos)</text>
+
+  <text x="120" y="431" class="box">ÁREA DE PRODUCCIÓN</text>
+  <text x="120" y="442" class="box">(Preprensa, Prensa y</text>
+  <text x="120" y="452" class="box">Postprensa)</text>
+
+  <text x="799" y="431" class="box">JEFATURA / DIRECCIÓN</text>
+  <text x="799" y="442" class="box">(Administración y</text>
+  <text x="799" y="452" class="box">Toma de Decisiones)</text>
+
+  <text x="466" y="546" class="box">ÁREA CONTABLE</text>
+  <text x="466" y="557" class="box">Y FINANCIERA</text>
+
+  <!-- ===== Proceso 0 ===== -->
+  <rect x="331" y="220" width="266" height="136" rx="14" fill="#C9D3E6"/>
+  <rect x="327" y="216" width="266" height="136" rx="14" fill="#EAF1FA" stroke="#1B3A5F" stroke-width="2.4"/>
+  <path d="M327 244V230Q327 216 341 216H579Q593 216 593 230V244Z" fill="#1B3A5F"/>
+  <text x="460" y="234" class="hdr">PROCESO 0</text>
+  <text x="460" y="281" class="box" style="font-size:8.6px">SISTEMA INFORMÁTICO</text>
+  <text x="460" y="293" class="box" style="font-size:8.6px">DE GESTIÓN DE</text>
+  <text x="460" y="305" class="box" style="font-size:8.6px">INVENTARIOS Y</text>
+  <text x="460" y="317" class="box" style="font-size:8.6px">ADQUISICIONES</text>
+  <text x="460" y="329" class="box" style="font-size:8.6px">(Oruro Artes Gráficas SRL)</text>
+
+  <!-- ===== Etiquetas de flujos ===== -->
+  <g fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.7">
+    <rect x="191" y="133" width="123" height="19"/>
+    <rect x="152" y="213" width="124" height="19"/>
+    <rect x="615" y="133" width="104" height="19"/>
+    <rect x="640" y="213" width="128" height="19"/>
+    <rect x="155" y="329" width="119" height="19"/>
+    <rect x="197" y="409" width="110" height="19"/>
+    <rect x="258" y="484" width="120" height="19"/>
+    <rect x="548" y="484" width="106" height="19"/>
+    <rect x="640" y="329" width="132" height="19"/>
+    <rect x="611" y="409" width="113" height="19"/>
+  </g>
+
+  <text x="252" y="141" class="lbl">Registro de Materiales/Insumos,</text>
+  <text x="252" y="150" class="lbl">Ingresos, Salidas y Ajustes Físicos</text>
+
+  <text x="214" y="221" class="lbl">Kardex de Existencias, Alertas de</text>
+  <text x="214" y="230" class="lbl">Stock Mínimo y Comprobantes</text>
+
+  <text x="667" y="141" class="lbl">Solicitud de Cotización y</text>
+  <text x="667" y="150" class="lbl">Orden de Compra Aprobada</text>
+
+  <text x="704" y="221" class="lbl">Cotización Formal (Precios/Calidad)</text>
+  <text x="704" y="230" class="lbl">y Nota de Remisión de Insumos</text>
+
+  <text x="214" y="337" class="lbl">Solicitud de Materiales por OT y</text>
+  <text x="214" y="346" class="lbl">Entrega de Producto Terminado</text>
+
+  <text x="252" y="417" class="lbl">Vale de Salida de Insumos y</text>
+  <text x="252" y="426" class="lbl">Disponibilidad en Almacén 1</text>
+
+  <text x="318" y="492" class="lbl">Informe Valorado de Movimientos</text>
+  <text x="318" y="501" class="lbl">y Órdenes de Compra</text>
+
+  <text x="601" y="492" class="lbl">Datos de Facturas de Compra</text>
+  <text x="601" y="501" class="lbl">y Validación Presupuestaria</text>
+
+  <text x="706" y="337" class="lbl">Reportes Gerenciales de Existencias,</text>
+  <text x="706" y="346" class="lbl">Reposición y Cuadro Comparativo</text>
+
+  <text x="667" y="417" class="lbl">Aprobación de Adquisiciones y</text>
+  <text x="667" y="426" class="lbl">Parámetros de Control de Stock</text>
+</svg>

@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 630" width="100%" role="img" aria-label="Árbol de problemas reestructurado — Oruro Artes Gráficas SRL">
+  <defs>
+    <style>
+      text { font-family: Inter, sans-serif; text-anchor: middle; }
+      .title { font-size: 14px; font-weight: 700; fill: #1F3A5F; }
+      .subtitle { font-size: 9px; fill: #444444; }
+      .lbl { font-size: 7.5px; font-weight: 700; }
+      .hdr { font-size: 8.5px; font-weight: 700; fill: #FFFFFF; }
+      .body { font-size: 8px; fill: #222222; }
+      .root { font-size: 7.3px; fill: #2D3A55; }
+      .big { font-size: 8.6px; font-weight: 700; }
+    </style>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#C84B31"/>
+    </marker>
+    <marker id="aNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#1F3A5F"/>
+    </marker>
+    <marker id="aTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#0F766E"/>
+    </marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#3A4560"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="950" height="630" fill="#FFFFFF"/>
+
+  <!-- Títulos -->
+  <text x="475" y="24" class="title">ÁRBOL DE PROBLEMAS REESTRUCTURADO — ORURO ARTES GRÁFICAS SRL</text>
+  <text x="475" y="42" class="subtitle">Análisis Causal Enfocado en el Alcance del Sistema de Inventarios, Almacenes y Adquisiciones</text>
+
+  <!-- ===== Etiquetas laterales ===== -->
+  <g>
+    <rect x="25" y="64" width="83" height="59" rx="9" fill="#FDEDEA" stroke="#C84B31" stroke-width="1.3"/>
+    <text x="66.5" y="90" class="lbl" fill="#C0392B">EFECTOS</text>
+    <text x="66.5" y="100" class="lbl" fill="#C0392B">FINALES</text>
+    <text x="66.5" y="110" class="lbl" fill="#C0392B">(Impacto)</text>
+
+    <rect x="25" y="157" width="83" height="84" rx="9" fill="#FEF4EA" stroke="#B7541A" stroke-width="1.3"/>
+    <text x="66.5" y="195" class="lbl" fill="#B5530F">EFECTOS</text>
+    <text x="66.5" y="205" class="lbl" fill="#B5530F">DIRECTOS</text>
+    <text x="66.5" y="215" class="lbl" fill="#B5530F">(Operativos)</text>
+
+    <rect x="25" y="279" width="83" height="78" rx="9" fill="#EAF1FA" stroke="#1F3A5F" stroke-width="1.3"/>
+    <text x="66.5" y="314" class="lbl" fill="#1F3A5F">PROBLEMA</text>
+    <text x="66.5" y="324" class="lbl" fill="#1F3A5F">CENTRAL</text>
+    <text x="66.5" y="334" class="lbl" fill="#1F3A5F">(Tronco)</text>
+
+    <rect x="25" y="394" width="83" height="84" rx="9" fill="#E4F3F0" stroke="#0F766E" stroke-width="1.3"/>
+    <text x="66.5" y="432" class="lbl" fill="#0F766E">CAUSAS</text>
+    <text x="66.5" y="442" class="lbl" fill="#0F766E">DIRECTAS</text>
+    <text x="66.5" y="452" class="lbl" fill="#0F766E">(Nivel 1)</text>
+
+    <rect x="25" y="516" width="83" height="90" rx="9" fill="#F7F9FC" stroke="#3A4560" stroke-width="1.3"/>
+    <text x="66.5" y="558" class="lbl" fill="#2D3A55">CAUSAS</text>
+    <text x="66.5" y="568" class="lbl" fill="#2D3A55">RAÍZ</text>
+    <text x="66.5" y="578" class="lbl" fill="#2D3A55">(Nivel 2)</text>
+  </g>
+
+  <!-- ===== Efecto superior ===== -->
+  <g>
+    <rect x="133" y="64" width="792" height="59" rx="10" fill="#FDEDEA" stroke="#C84B31" stroke-width="1.5"/>
+    <text x="529" y="85" class="big" fill="#1A1A2E">EFECTO SUPERIOR / IMPACTO ORGANIZACIONAL:</text>
+    <text x="529" y="97" class="big" fill="#1A1A2E">Pérdida de rentabilidad, sobrecostos en adquisiciones de emergencia y retrasos en la entrega de trabajos gráficos</text>
+    <text x="529" y="109" class="big" fill="#1A1A2E">a clientes del sector público (Ministerio de Educación) y privado, afectando la competitividad de la imprenta</text>
+  </g>
+
+  <!-- Flechas efectos directos -> efecto superior -->
+  <g stroke="#C84B31" stroke-width="1.5" fill="none">
+    <line x1="260" y1="157" x2="372" y2="124" marker-end="url(#aRed)"/>
+    <line x1="529" y1="157" x2="529" y2="124" marker-end="url(#aRed)"/>
+    <line x1="798" y1="157" x2="687" y2="124" marker-end="url(#aRed)"/>
+  </g>
+
+  <!-- ===== Efectos directos ===== -->
+  <g>
+    <!-- Efecto 1 -->
+    <rect x="137" y="157" width="246" height="84" rx="10" fill="#FFF9E6" stroke="#B7541A" stroke-width="1.3"/>
+    <path d="M137 185V167Q137 157 147 157H373Q383 157 383 167V185Z" fill="#B7541A"/>
+    <text x="260" y="175" class="hdr">EFECTO DIRECTO 1</text>
+    <text x="260" y="203" class="body">Quiebres de stock imprevistos</text>
+    <text x="260" y="214" class="body">o sobrealmacenamiento de</text>
+    <text x="260" y="225" class="body">papeles, tintas y sustratos</text>
+    <text x="260" y="236" class="body">para Prensa y Postprensa</text>
+
+    <!-- Efecto 2 -->
+    <rect x="406" y="157" width="246" height="84" rx="10" fill="#FFF9E6" stroke="#B7541A" stroke-width="1.3"/>
+    <path d="M406 185V167Q406 157 416 157H642Q652 157 652 167V185Z" fill="#B7541A"/>
+    <text x="529" y="175" class="hdr">EFECTO DIRECTO 2</text>
+    <text x="529" y="203" class="body">Diferencias de inventario,</text>
+    <text x="529" y="214" class="body">mermas no contabilizadas y</text>
+    <text x="529" y="225" class="body">falta de control sobre saldos</text>
+    <text x="529" y="236" class="body">en Almacén 1 y Almacén 2</text>
+
+    <!-- Efecto 3 -->
+    <rect x="675" y="157" width="246" height="84" rx="10" fill="#FFF9E6" stroke="#B7541A" stroke-width="1.3"/>
+    <path d="M675 185V167Q675 157 685 157H911Q921 157 921 167V185Z" fill="#B7541A"/>
+    <text x="798" y="175" class="hdr">EFECTO DIRECTO 3</text>
+    <text x="798" y="203" class="body">Decisiones de compra lentas</text>
+    <text x="798" y="214" class="body">y subjetivas sin respaldo</text>
+    <text x="798" y="225" class="body">histórico de precios, calidad</text>
+    <text x="798" y="236" class="body">ni tiempos de proveedores</text>
+  </g>
+
+  <!-- Flechas problema central -> efectos directos -->
+  <g stroke="#1F3A5F" stroke-width="1.5" fill="none">
+    <line x1="260" y1="279" x2="260" y2="244" marker-end="url(#aNavy)"/>
+    <line x1="529" y1="279" x2="529" y2="244" marker-end="url(#aNavy)"/>
+    <line x1="798" y1="279" x2="798" y2="244" marker-end="url(#aNavy)"/>
+  </g>
+
+  <!-- ===== Problema central ===== -->
+  <g>
+    <rect x="133" y="279" width="792" height="78" rx="10" fill="#EAF1FA" stroke="#1F3A5F" stroke-width="2"/>
+    <text x="529" y="302" class="big" fill="#1F3A5F">PROBLEMA CENTRAL:</text>
+    <text x="529" y="316" class="big" fill="#1F3A5F">Inexistencia de un sistema informático centralizado para el registro, control y consulta de existencias</text>
+    <text x="529" y="329" class="big" fill="#1F3A5F">y movimientos de inventario (Almacén 1: Materias Primas/Insumos y Almacén 2: Productos Terminados),</text>
+    <text x="529" y="342" class="big" fill="#1F3A5F">así como para la evaluación estructurada de cotizaciones y proveedores en Oruro Artes Gráficas SRL</text>
+  </g>
+
+  <!-- Flechas causas directas -> problema central -->
+  <g stroke="#0F766E" stroke-width="1.5" fill="none">
+    <line x1="260" y1="394" x2="260" y2="360" marker-end="url(#aTeal)"/>
+    <line x1="529" y1="394" x2="529" y2="360" marker-end="url(#aTeal)"/>
+    <line x1="798" y1="394" x2="798" y2="360" marker-end="url(#aTeal)"/>
+  </g>
+
+  <!-- ===== Causas directas ===== -->
+  <g>
+    <!-- Causa 1 -->
+    <rect x="137" y="394" width="246" height="84" rx="10" fill="#E4F3F0" stroke="#0F766E" stroke-width="1.3"/>
+    <path d="M137 422V404Q137 394 147 394H373Q383 394 383 404V422Z" fill="#0F766E"/>
+    <text x="260" y="412" class="hdr">CAUSA DIRECTA 1</text>
+    <text x="260" y="440" class="body">Registro manual, disperso y</text>
+    <text x="260" y="451" class="body">no estandarizado del catálogo</text>
+    <text x="260" y="462" class="body">de materiales, insumos y</text>
+    <text x="260" y="473" class="body">productos terminados</text>
+
+    <!-- Causa 2 -->
+    <rect x="406" y="394" width="246" height="84" rx="10" fill="#E4F3F0" stroke="#0F766E" stroke-width="1.3"/>
+    <path d="M406 422V404Q406 394 416 394H642Q652 394 652 404V422Z" fill="#0F766E"/>
+    <text x="529" y="412" class="hdr">CAUSA DIRECTA 2</text>
+    <text x="529" y="440" class="body">Ausencia de control automatizado</text>
+    <text x="529" y="451" class="body">de movimientos (entradas/salidas)</text>
+    <text x="529" y="462" class="body">y de alertas de punto de</text>
+    <text x="529" y="473" class="body">reorden / stock mínimo</text>
+
+    <!-- Causa 3 -->
+    <rect x="675" y="394" width="246" height="84" rx="10" fill="#E4F3F0" stroke="#0F766E" stroke-width="1.3"/>
+    <path d="M675 422V404Q675 394 685 394H911Q921 394 921 404V422Z" fill="#0F766E"/>
+    <text x="798" y="412" class="hdr">CAUSA DIRECTA 3</text>
+    <text x="798" y="440" class="body">Gestión empírica de compras</text>
+    <text x="798" y="451" class="body">y cotizaciones ('al mejor postor')</text>
+    <text x="798" y="462" class="body">sin registro comparativo de</text>
+    <text x="798" y="473" class="body">proveedores habituales</text>
+  </g>
+
+  <!-- Flechas causas raíz -> causas directas -->
+  <g stroke="#3A4560" stroke-width="1.3" fill="none">
+    <line x1="195" y1="516" x2="233" y2="481" marker-end="url(#aGray)"/>
+    <line x1="327" y1="516" x2="289" y2="481" marker-end="url(#aGray)"/>
+    <line x1="462" y1="516" x2="500" y2="481" marker-end="url(#aGray)"/>
+    <line x1="595" y1="516" x2="558" y2="481" marker-end="url(#aGray)"/>
+    <line x1="730" y1="516" x2="768" y2="481" marker-end="url(#aGray)"/>
+    <line x1="863" y1="516" x2="826" y2="481" marker-end="url(#aGray)"/>
+  </g>
+
+  <!-- ===== Causas raíz ===== -->
+  <g fill="#F7F9FC" stroke="#3A4560" stroke-width="1.2">
+    <rect x="132" y="516" width="126" height="90" rx="8"/>
+    <rect x="266" y="516" width="126" height="90" rx="8"/>
+    <rect x="400" y="516" width="126" height="90" rx="8"/>
+    <rect x="534" y="516" width="126" height="90" rx="8"/>
+    <rect x="668" y="516" width="126" height="90" rx="8"/>
+    <rect x="802" y="516" width="126" height="90" rx="8"/>
+  </g>
+
+  <g>
+    <!-- C1.1 -->
+    <text x="195" y="546" class="root">C1.1: Falta de codificación</text>
+    <text x="195" y="557" class="root">técnica por gramaje, tipo</text>
+    <text x="195" y="568" class="root">de papel, formato, color</text>
+    <text x="195" y="579" class="root">de tinta y placa CTP</text>
+
+    <!-- C1.2 -->
+    <text x="329" y="546" class="root">C1.2: Separación física</text>
+    <text x="329" y="557" class="root">entre Almacén 1 (MP)</text>
+    <text x="329" y="568" class="root">y Almacén 2 (PT) sin</text>
+    <text x="329" y="579" class="root">Kardex digital unificado</text>
+
+    <!-- C2.1 -->
+    <text x="463" y="546" class="root">C2.1: Despacho de insumos</text>
+    <text x="463" y="557" class="root">a Preprensa, Prensa y</text>
+    <text x="463" y="568" class="root">Postprensa sin vales</text>
+    <text x="463" y="579" class="root">sistematizados por OT</text>
+
+    <!-- C2.2 -->
+    <text x="597" y="546" class="root">C2.2: Desconocimiento en</text>
+    <text x="597" y="557" class="root">tiempo real de saldos</text>
+    <text x="597" y="568" class="root">disponibles, faltantes</text>
+    <text x="597" y="579" class="root">y excedentes en almacén</text>
+
+    <!-- C3.1 -->
+    <text x="731" y="546" class="root">C3.1: Cotizaciones físicas</text>
+    <text x="731" y="557" class="root">no archivadas ni cruzadas</text>
+    <text x="731" y="568" class="root">con especificaciones de</text>
+    <text x="731" y="579" class="root">calidad, grosor y marca</text>
+
+    <!-- C3.2 -->
+    <text x="865" y="546" class="root">C3.2: Falta de enlace</text>
+    <text x="865" y="557" class="root">entre necesidades de</text>
+    <text x="865" y="568" class="root">reposición de almacén y</text>
+    <text x="865" y="579" class="root">órdenes de compra</text>
+  </g>
+</svg>

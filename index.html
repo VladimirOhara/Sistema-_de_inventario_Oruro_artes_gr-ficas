@@ -76,33 +76,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #f39200;outline-offset:2p
 @keyframes shine{to{background-position:200% center}}
 @keyframes float{50%{transform:translateY(-10px)}}
 
-/* BOTÓN Y COMPORTAMIENTO DE ZOOM EN DIAGRAMAS */
-.zoom-btn{
-  position:absolute !important;
-  bottom:14px !important;
-  right:14px !important;
-  z-index:40 !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  gap:6px !important;
-  padding:8px 15px !important;
-  border-radius:11px !important;
-  background:#073b6b !important;
-  color:#ffffff !important;
-  font-family:'Inter',sans-serif !important;
-  font-size:12px !important;
-  font-weight:700 !important;
-  border:1px solid rgba(255,255,255,0.28) !important;
-  box-shadow:0 6px 16px rgba(4,38,72,0.4) !important;
-  cursor:pointer !important;
-  transition:transform .2s ease,background-color .2s ease !important;
-}
-.zoom-btn:hover{background:#0b5da6 !important;transform:scale(1.05) !important}
-.zoom-btn.zoomed{background:#f39200 !important}
-.zoom-btn.zoomed:hover{background:#e62e25 !important}
-.zoom-btn.is-hidden{display:none !important}
-.zoom-img{transition:width .25s ease,max-width .25s ease;cursor:zoom-in}
-.zoom-img.is-zoomed{width:200% !important;max-width:none !important;height:auto !important;cursor:zoom-out}
+/* ===== VISOR DE DIAGRAMAS: zoom (+ / -) y desplazamiento con clic izquierdo =====
+   CORRECCIÓN: antes .dv-stage no tenía ancho definido (era un flex item que se
+   ajustaba al contenido). Como el <img> SVG usaba max-width en porcentaje y los SVG
+   suelen no traer width/height fijos, el navegador calculaba ancho 0 y la imagen
+   se "colapsaba". Ahora el contenedor ocupa SIEMPRE el 100% del recuadro y la
+   imagen se adapta a ese ancho con object-fit:contain. */
+.dv-viewport{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.dv-stage{width:100%;min-width:0;max-width:100%;transform-origin:center center;will-change:transform;transition:transform .2s ease}
+.dv-link{display:block;width:100%}
+.dv-img{display:block;box-sizing:border-box;width:100%;height:auto;max-height:500px;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.dv.is-zoomed .dv-viewport{touch-action:none}
+.dv.is-zoomed .dv-viewport,.dv.is-zoomed .dv-link{cursor:grab}
+.dv.is-dragging .dv-stage{transition:none}
+.dv.is-dragging,.dv.is-dragging *{cursor:grabbing!important;user-select:none}
+.dv-empty .dv-controls,.dv-text .dv-controls{display:none}
 
 /* ===== PORTADA: capa de imagen del hero (parallax 3D) ===== */
 .hero-img{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;pointer-events:none;
@@ -156,6 +144,7 @@ html.dark .node.top{border-color:#8ed8f8}
 html.dark :is(.leaf.on,.ucard.on){color:#fff}
 html.dark .blueprint-grid{background-color:#0a1628;background-image:linear-gradient(to right,rgba(142,216,248,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.08) 1px,transparent 1px)}
 html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;padding:.5rem}
+html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff;box-shadow:0 0 0 1000px #1e293b inset}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
 </style>
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
@@ -390,18 +379,18 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     <p class="text-slate-700 leading-relaxed text-[15px]">En <strong>Oruro Artes Gráficas S.R.L.</strong>, el registro y control de materias primas (Almacén 1) y productos terminados (Almacén 2) se realiza de forma manual y descentralizada, dificultando el seguimiento de existencias en tiempo real, alertas de stock mínimo y evaluación oportuna de cotizaciones de proveedores.</p>
   </div>
 
-  <!-- SUB 5: ÁRBOL DE PROBLEMAS CON BOTÓN DE ZOOM -->
+  <!-- SUB 5: ÁRBOL DE PROBLEMAS (visor con zoom +/- y arrastre) -->
   <div id="p1-sub-5" class="tab-fade hidden card">
     <nav class="crumbs" data-c="Árbol de Problemas"></nav>
     <h2 class="font-display font-black text-3xl text-slate-900 mb-5">Árbol de <span class="grad">Problemas</span></h2>
-    <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
-      <div class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
-        <img id="img-arbol-p1" src="Imagenes/ArbolProblemas.png" onerror="tryNextImg(this,['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg'],'arbol-p1-zoom-btn')" onclick="toggleZoom('img-arbol-p1', document.getElementById('arbol-p1-zoom-btn'))" alt="Árbol de Problemas" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+    <div id="arbol-viewer" class="dv relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+      <div class="dv-viewport p-4 rounded-2xl">
+        <div class="dv-stage">
+          <a href="Imagenes/ArbolProblemas.svg" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity">
+            <img id="img-arbol-p1" src="Imagenes/ArbolProblemas.svg" onerror="tryNextImg(this,['Imagenes/arbolproblemas.svg','Imagenes/Arbol.svg'])" alt="Árbol de Problemas" draggable="false" class="dv-img block w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl">
+          </a>
+        </div>
       </div>
-      <button id="arbol-p1-zoom-btn" type="button" onclick="toggleZoom('img-arbol-p1', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
-        <span>Zoom x2</span>
-      </button>
     </div>
   </div>
 
@@ -555,7 +544,7 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
     </div>
   </div>
 
-  <!-- Contenedor dinámico del apartado seleccionado CON BOTÓN DE ZOOM -->
+  <!-- Contenedor dinámico del apartado seleccionado (visor con zoom +/- y arrastre) -->
   <div id="ae-content" class="card">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
       <div>
@@ -571,14 +560,14 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       </div>
     </div>
     <p id="ae-desc" class="text-sm text-slate-600 mb-5">Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.</p>
-    <div class="relative bg-white rounded-2xl border border-slate-200">
-      <div id="ae-body" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
-        <img id="ae-img" src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="Diagrama de Contexto (DFD Nivel 0)" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+    <div id="ae-viewer" class="dv relative bg-white rounded-2xl border border-slate-200">
+      <div id="ae-body" class="dv-viewport p-4 rounded-2xl">
+        <div class="dv-stage">
+          <a href="Imagenes/Nivel0.svg" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity">
+            <img id="ae-img" src="Imagenes/Nivel0.svg" onerror="tryNextImg(this,['Imagenes/nivel0.svg','Imagenes/DiagramaContexto.svg'])" alt="Diagrama de Contexto (DFD Nivel 0)" draggable="false" class="dv-img block w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl">
+          </a>
+        </div>
       </div>
-      <button id="ae-zoom-btn" type="button" onclick="toggleZoom('ae-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
-        <span>Zoom x2</span>
-      </button>
     </div>
   </div>
 </div>
@@ -608,22 +597,22 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
   <div class="card">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       
-      <!-- Columna izquierda: Imagen del diagrama CON BOTÓN DE ZOOM -->
-      <div class="lg:col-span-8">
+      <!-- Columna izquierda: Imagen del diagrama (visor con zoom +/- y arrastre) -->
+      <div class="lg:col-span-8 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
           <h2 id="p3-title" class="font-display font-black text-2xl sm:text-3xl text-slate-900">Casos de Uso del Sistema</h2>
           <span id="p3-badge" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-xs font-bold shadow">Vista Funcional</span>
         </div>
         <p id="p3-subtitle" class="text-sm text-slate-600 mb-5">Interacciones entre actores y casos de uso.</p>
 
-        <div class="relative bg-white rounded-2xl border border-slate-200 shadow-inner">
-          <div id="p3-image-container" class="overflow-auto max-h-[75vh] p-4 text-center rounded-2xl">
-            <img id="p3-img" src="Imagenes/CasosUsoUML.png" onerror="tryNextImg(this,['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'],'p3-zoom-btn')" onclick="toggleZoom('p3-img', document.getElementById('p3-zoom-btn'))" alt="Diagrama UML" class="zoom-img max-w-full h-auto mx-auto rounded-xl">
+        <div id="p3-viewer" class="dv relative bg-white rounded-2xl border border-slate-200 shadow-inner">
+          <div id="p3-image-container" class="dv-viewport p-4 rounded-2xl">
+            <div class="dv-stage">
+              <a href="Imagenes/CasosUsoUML.svg" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity">
+                <img id="p3-img" src="Imagenes/CasosUsoUML.svg" onerror="tryNextImg(this,['Imagenes/casosusouml.svg','Imagenes/CasosUso.svg'])" alt="Diagrama UML" draggable="false" class="dv-img block w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl">
+              </a>
+            </div>
           </div>
-          <button id="p3-zoom-btn" type="button" onclick="toggleZoom('p3-img', this)" class="zoom-btn" title="Alternar zoom x2 / x1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0zm-6-3v6m-3-3h6"/></svg>
-            <span>Zoom x2</span>
-          </button>
         </div>
       </div>
 
@@ -684,11 +673,11 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
       <form id="sys-login-form" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Usuario o Correo</label>
-          <input id="login-user" type="text" required placeholder="Ej. admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue">
+          <input id="login-user" type="text" required placeholder="Ej. admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue dark:bg-slate-800 dark:text-white dark:placeholder-slate-400">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña</label>
-          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue">
+          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue dark:bg-slate-800 dark:text-white dark:placeholder-slate-400">
         </div>
         <div id="login-error" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400 text-red-700 text-xs font-semibold"></div>
         <button type="submit" class="btn btn-blue w-full">Ingresar al Sistema</button>
@@ -984,36 +973,171 @@ html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;pad
 </main>
 
 <script>
-// Funciones de Zoom x2 / x1 para diagramas
-function toggleZoom(imgId, btn){
-  const img=document.getElementById(imgId);
-  if(!img||!btn)return;
-  const zoomed=img.classList.toggle('is-zoomed');
-  btn.classList.toggle('zoomed',zoomed);
-  const label=btn.querySelector('span');
-  if(label)label.textContent=zoomed?'Zoom x1':'Zoom x2';
+// =========================================================================
+// VISOR DE DIAGRAMAS: zoom con botones + / - y desplazamiento (panning)
+// con el clic izquierdo del ratón (mousedown / mousemove / mouseup).
+// Cada visor es un <div class="dv"> que contiene .dv-viewport > .dv-stage.
+// Clase común de las imágenes (CORREGIDA): se adaptan al ancho del recuadro.
+// =========================================================================
+const DV_IMG_CLASS = 'dv-img block w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl';
+
+const DV_MIN = 1;          // escala mínima (estado original)
+const DV_MAX = 3;          // escala máxima
+const DV_STEP = 0.5;       // incremento por clic en + / -
+const DV_CLICK_TOL = 5;    // px de arrastre a partir de los cuales NO se abre el enlace
+
+const DV_BTN = 'w-10 h-10 inline-flex items-center justify-center rounded-xl bg-slate-50 dark:bg-slate-800 text-oag-dark dark:text-white border border-slate-300 dark:border-slate-600 shadow-lg select-none transition-all duration-200 hover:scale-110 hover:border-oag-blue active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100';
+const DV_LABEL = 'min-w-[3rem] text-center px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-oag-dark dark:text-white border border-slate-300 dark:border-slate-600 shadow-lg text-[11px] font-bold select-none';
+const DV_LENS = p => `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="${p}"/></svg>`;
+const DV_RESET_ICON = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
+
+let dvActive = null; // visor que se está arrastrando
+
+function dvState(v) {
+  return v._dv || (v._dv = { scale: 1, tx: 0, ty: 0, drag: null, moved: false });
 }
 
-function resetZoom(imgId, btnId){
-  const img=document.getElementById(imgId);
-  const btn=document.getElementById(btnId);
-  if(img)img.classList.remove('is-zoomed');
-  if(btn){
-    btn.classList.remove('zoomed');
-    const label=btn.querySelector('span');
-    if(label)label.textContent='Zoom x2';
-  }
+// Inserta los controles flotantes (−, nivel, +, restablecer) dentro del visor
+function dvInit(v) {
+  if (v.querySelector('.dv-controls')) return;
+  const c = document.createElement('div');
+  c.className = 'dv-controls absolute bottom-3 right-3 z-40 flex items-center gap-2';
+  c.innerHTML = `
+    <button type="button" onclick="dvZoom(this,-1)" aria-label="Reducir zoom" title="Reducir (en 1x restablece la vista)" class="${DV_BTN}">${DV_LENS('M8 11h6')}</button>
+    <span data-dv-label class="${DV_LABEL}">100%</span>
+    <button type="button" data-dv-in onclick="dvZoom(this,1)" aria-label="Aumentar zoom" title="Aumentar" class="${DV_BTN}">${DV_LENS('M11 8v6M8 11h6')}</button>
+    <button type="button" onclick="dvZoom(this,0)" aria-label="Restablecer vista" title="Restablecer vista (1x)" class="${DV_BTN}">${DV_RESET_ICON}</button>`;
+  v.appendChild(c);
+  dvApply(v);
 }
+
+// Mantiene la imagen dentro de los bordes del contenedor
+function dvClamp(v) {
+  const s = dvState(v);
+  const vp = v.querySelector('.dv-viewport');
+  const st = v.querySelector('.dv-stage');
+  if (!vp || !st) return;
+  const vw = vp.clientWidth, vh = vp.clientHeight;
+  const w = st.offsetWidth, h = st.offsetHeight;
+  const cx = st.offsetLeft + w / 2, cy = st.offsetTop + h / 2;
+  const sw = w * s.scale, sh = h * s.scale;
+  // Si la imagen escalada es menor que el contenedor se mantiene centrada;
+  // si es mayor, sus bordes nunca se despegan de los bordes del contenedor.
+  s.tx = sw <= vw ? 0 : Math.min(sw / 2 - cx, Math.max(vw - sw / 2 - cx, s.tx));
+  s.ty = sh <= vh ? 0 : Math.min(sh / 2 - cy, Math.max(vh - sh / 2 - cy, s.ty));
+}
+
+function dvApply(v) {
+  const s = dvState(v);
+  const st = v.querySelector('.dv-stage');
+  if (!st) return;
+  dvClamp(v);
+  st.style.transform = `translate(${s.tx.toFixed(1)}px, ${s.ty.toFixed(1)}px) scale(${s.scale})`;
+  v.classList.toggle('is-zoomed', s.scale > DV_MIN);
+  const label = v.querySelector('[data-dv-label]');
+  if (label) label.textContent = Math.round(s.scale * 100) + '%';
+  const btnIn = v.querySelector('[data-dv-in]');
+  if (btnIn) btnIn.disabled = s.scale >= DV_MAX;
+}
+
+function dvReset(v) {
+  if (!v) return;
+  const s = dvState(v);
+  s.scale = 1; s.tx = 0; s.ty = 0; s.drag = null; s.moved = false;
+  v.classList.remove('is-dragging');
+  dvApply(v);
+}
+
+// dir: +1 acerca, -1 aleja (en 1x vuelve al estado original), 0 restablece
+function dvZoom(btn, dir) {
+  const v = btn.closest('.dv');
+  const s = dvState(v);
+  if (dir > 0) {
+    s.scale = Math.min(DV_MAX, +(s.scale + DV_STEP).toFixed(2));
+  } else if (dir < 0) {
+    if (s.scale <= DV_MIN) { dvReset(v); return; }
+    s.scale = Math.max(DV_MIN, +(s.scale - DV_STEP).toFixed(2));
+  } else {
+    dvReset(v); return;
+  }
+  dvApply(v);
+}
+
+// ---- Arrastre (panning) con clic izquierdo ----
+function dvDragStart(v, x, y) {
+  const s = dvState(v);
+  s.moved = false;
+  if (s.scale <= DV_MIN) return false;
+  s.drag = { sx: x, sy: y, lx: x, ly: y };
+  dvActive = v;
+  v.classList.add('is-dragging');
+  return true;
+}
+
+function dvDragMove(x, y) {
+  if (!dvActive) return;
+  const s = dvState(dvActive);
+  if (!s.drag) return;
+  s.tx += x - s.drag.lx;
+  s.ty += y - s.drag.ly;
+  s.drag.lx = x; s.drag.ly = y;
+  if (Math.abs(x - s.drag.sx) + Math.abs(y - s.drag.sy) > DV_CLICK_TOL) s.moved = true;
+  dvApply(dvActive);
+}
+
+function dvDragEnd() {
+  if (!dvActive) return;
+  dvActive.classList.remove('is-dragging');
+  dvState(dvActive).drag = null;
+  dvActive = null;
+}
+
+document.addEventListener('mousedown', e => {
+  if (e.button !== 0) return; // solo clic izquierdo
+  const vp = e.target.closest('.dv-viewport');
+  if (!vp) return;
+  if (dvDragStart(vp.closest('.dv'), e.clientX, e.clientY)) e.preventDefault();
+});
+window.addEventListener('mousemove', e => {
+  if (!dvActive) return;
+  if (e.buttons === 0) { dvDragEnd(); return; }
+  dvDragMove(e.clientX, e.clientY);
+});
+window.addEventListener('mouseup', dvDragEnd);
+window.addEventListener('blur', dvDragEnd);
+
+// Soporte táctil (un dedo) para no perder el desplazamiento en móviles
+document.addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) return;
+  const vp = e.target.closest('.dv-viewport');
+  if (!vp) return;
+  dvDragStart(vp.closest('.dv'), e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+document.addEventListener('touchmove', e => {
+  if (dvActive && e.touches.length === 1) dvDragMove(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: true });
+document.addEventListener('touchend', dvDragEnd);
+document.addEventListener('touchcancel', dvDragEnd);
+
+// Si el usuario arrastró la imagen, no se abre el enlace en la nueva pestaña
+document.addEventListener('click', e => {
+  const a = e.target.closest('.dv-link');
+  if (!a) return;
+  const s = dvState(a.closest('.dv'));
+  if (s.moved) { e.preventDefault(); e.stopPropagation(); s.moved = false; }
+}, true);
+
+window.addEventListener('resize', () => document.querySelectorAll('.dv').forEach(dvApply));
+document.querySelectorAll('.dv').forEach(dvInit);
 
 // Función inteligente para probar nombres alternativos si una imagen no carga a la primera
-function tryNextImg(imgEl, candidates, zoomBtnId){
-  if(!candidates || candidates.length === 0){
+function tryNextImg(imgEl, candidates) {
+  const link = imgEl.closest('.dv-link');
+  if (!candidates || candidates.length === 0) {
     const failedSrc = imgEl.getAttribute('src');
-    if(zoomBtnId){
-      const zBtn = document.getElementById(zoomBtnId);
-      if(zBtn) zBtn.classList.add('is-hidden');
-    }
-    imgEl.outerHTML = `<div class="p-6 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs text-left">
+    const viewer = imgEl.closest('.dv');
+    if (viewer) viewer.classList.add('dv-empty'); // oculta los controles de zoom
+    (link || imgEl).outerHTML = `<div class="p-6 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs text-left">
       <strong class="block text-sm mb-1">No se encontró la imagen en la ruta:</strong>
       <code class="px-2 py-0.5 rounded bg-amber-100 font-mono">${failedSrc}</code>
     </div>`;
@@ -1021,8 +1145,9 @@ function tryNextImg(imgEl, candidates, zoomBtnId){
   }
   const next = candidates[0];
   const rest = candidates.slice(1);
-  imgEl.onerror = function(){ tryNextImg(imgEl, rest, zoomBtnId); };
+  imgEl.onerror = function () { tryNextImg(imgEl, rest); };
   imgEl.src = next;
+  if (link) link.href = next; // el enlace de la nueva pestaña apunta al mismo archivo
 }
 
 // Tema oscuro / claro
@@ -1060,7 +1185,7 @@ function openPart1Sub(idx){
     const el=document.getElementById('p1-sub-'+i);
     if(el)el.classList.toggle('hidden',i!==idx);
   }
-  if(idx===5) resetZoom('img-arbol-p1','arbol-p1-zoom-btn');
+  if(idx===5) dvReset(document.getElementById('arbol-viewer'));
 }
 
 // Migas de pan dinámicas
@@ -1109,7 +1234,7 @@ const aeData={
     title:'DC · Diagrama de Contexto (DFD Nivel 0)',
     desc:'Frontera del sistema con los terminadores externos: Proveedores, Producción, Ventas y Gerencia.',
     hasImg:true,
-    html:`<img id="ae-img" src="Imagenes/Nivel0.png" onerror="tryNextImg(this,['Imagenes/nivel0.png','Imagenes/Nivel0.jpg','Imagenes/Nivel0.jpeg','Imagenes/Nivel0.PNG','Imagenes/DiagramaContexto.png'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="Diagrama de Contexto (DFD Nivel 0)" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
+    html:`<a href="Imagenes/Nivel0.svg" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity"><img id="ae-img" src="Imagenes/Nivel0.svg" onerror="tryNextImg(this,['Imagenes/nivel0.svg','Imagenes/DiagramaContexto.svg'])" alt="Diagrama de Contexto (DFD Nivel 0)" draggable="false" class="${DV_IMG_CLASS}"></a>`
   },
   la:{
     tag:'Modelo Ambiental',
@@ -1123,14 +1248,14 @@ const aeData={
     title:'DFD · Diagrama de Flujo de Datos (Nivel 1)',
     desc:'Descomposición funcional de procesos y almacenes de datos del sistema.',
     hasImg:true,
-    html:`<img id="ae-img" src="Imagenes/Nivel1.png" onerror="tryNextImg(this,['Imagenes/nivel1.png','Imagenes/Nivel1.jpg','Imagenes/Nivel1.jpeg','Imagenes/Nivel1.PNG'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="DFD Nivel 1" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
+    html:`<a href="Imagenes/Nivel1.svg" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity"><img id="ae-img" src="Imagenes/Nivel1.svg" onerror="tryNextImg(this,['Imagenes/nivel1.svg'])" alt="DFD Nivel 1" draggable="false" class="${DV_IMG_CLASS}"></a>`
   },
   dere:{
     tag:'Modelo Conceptual',
     title:'DERE · Diagrama Entidad Relación Extendido',
     desc:'Modelo conceptual de entidades, atributos y relaciones del dominio.',
     hasImg:true,
-    html:`<img id="ae-img" src="Imagenes/DERE.png" onerror="tryNextImg(this,['Imagenes/dere.png','Imagenes/DERE.jpg','Imagenes/DERE.jpeg','Imagenes/DERE.PNG'],'ae-zoom-btn')" onclick="toggleZoom('ae-img', document.getElementById('ae-zoom-btn'))" alt="DERE" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`
+    html:`<a href="Imagenes/DERE.svg" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity"><img id="ae-img" src="Imagenes/DERE.svg" onerror="tryNextImg(this,['Imagenes/dere.svg'])" alt="DERE" draggable="false" class="${DV_IMG_CLASS}"></a>`
   }
 };
 
@@ -1157,13 +1282,14 @@ function openAE(key){
   document.getElementById('ae-tag').textContent=item.tag;
   document.getElementById('ae-title').textContent=item.title;
   document.getElementById('ae-desc').textContent=item.desc;
-  document.getElementById('ae-body').innerHTML=item.html;
 
-  const zoomBtn=document.getElementById('ae-zoom-btn');
-  if(zoomBtn){
-    zoomBtn.classList.toggle('is-hidden',!item.hasImg);
-    resetZoom('ae-img','ae-zoom-btn');
-  }
+  // Carga el contenido en el visor; los apartados de solo texto no muestran controles de zoom
+  const viewer=document.getElementById('ae-viewer');
+  viewer.classList.remove('dv-empty');
+  viewer.classList.toggle('dv-text',!item.hasImg);
+  viewer.querySelector('.dv-stage').innerHTML=item.html;
+  dvReset(viewer);
+
   document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
@@ -1173,8 +1299,8 @@ const umlData={
     title:'Casos de Uso del Sistema',
     badge:'Vista Funcional',
     subtitle:'Interacciones entre actores y casos de uso.',
-    img:'Imagenes/CasosUsoUML.png',
-    fallbacks:['Imagenes/casosusouml.png','Imagenes/CasosUso.png','Imagenes/CasosUsoUML.jpg'],
+    img:'Imagenes/CasosUsoUML.svg',
+    fallbacks:['Imagenes/casosusouml.svg','Imagenes/CasosUso.svg'],
     sideTag:'Ficha de modelado OO',
     sideTitle:'Elementos del Dominio',
     items:[
@@ -1189,8 +1315,8 @@ const umlData={
     title:'Diagrama de Clases UML',
     badge:'Vista Estructural OO',
     subtitle:'Clases del dominio, atributos, operaciones y relaciones.',
-    img:'Imagenes/UML.png',
-    fallbacks:['Imagenes/uml.png','Imagenes/ClasesUML.png','Imagenes/UML.jpg'],
+    img:'Imagenes/UML.svg',
+    fallbacks:['Imagenes/uml.svg','Imagenes/ClasesUML.svg'],
     sideTag:'Ficha de modelado OO',
     sideTitle:'Elementos del Dominio',
     items:[
@@ -1205,8 +1331,8 @@ const umlData={
     title:'Árbol de Problemas',
     badge:'Diagnóstico Causal',
     subtitle:'Relación entre causas raíz, problema central y efectos en Oruro Artes Gráficas S.R.L.',
-    img:'Imagenes/ArbolProblemas.png',
-    fallbacks:['Imagenes/arbolproblemas.png','Imagenes/ArbolProblemas.jpg','Imagenes/ArbolProblemas.jpeg','Imagenes/Arbol.png'],
+    img:'Imagenes/ArbolProblemas.svg',
+    fallbacks:['Imagenes/arbolproblemas.svg','Imagenes/Arbol.svg'],
     sideTag:'Análisis de Causa y Efecto',
     sideTitle:'Componentes del Árbol',
     items:[
@@ -1232,14 +1358,12 @@ function selectUML(num){
   document.getElementById('p3-side-tag').textContent=data.sideTag;
   document.getElementById('p3-side-title').textContent=data.sideTitle;
 
-  const zoomBtn = document.getElementById('p3-zoom-btn');
-  if(zoomBtn) zoomBtn.classList.remove('is-hidden');
-
-  const container = document.getElementById('p3-image-container');
-  container.innerHTML = `<img id="p3-img" src="${data.img}" alt="${data.title}" onclick="toggleZoom('p3-img', document.getElementById('p3-zoom-btn'))" class="zoom-img max-w-full h-auto mx-auto rounded-xl">`;
-  const imgEl = document.getElementById('p3-img');
-  imgEl.onerror = function(){ tryNextImg(imgEl, data.fallbacks, 'p3-zoom-btn'); };
-  resetZoom('p3-img','p3-zoom-btn');
+  const viewer=document.getElementById('p3-viewer');
+  viewer.classList.remove('dv-empty');
+  viewer.querySelector('.dv-stage').innerHTML=`<a href="${data.img}" target="_blank" rel="noopener" draggable="false" class="dv-link cursor-pointer hover:opacity-80 transition-opacity"><img id="p3-img" src="${data.img}" alt="${data.title}" draggable="false" class="${DV_IMG_CLASS}"></a>`;
+  const imgEl=document.getElementById('p3-img');
+  imgEl.onerror=function(){ tryNextImg(imgEl, data.fallbacks); };
+  dvReset(viewer);
 
   document.getElementById('p3-domain-list').innerHTML=data.items.map(txt=>`
     <div class="p-3.5 rounded-2xl bg-white/80 border border-slate-200/80 shadow-sm flex items-center gap-3">

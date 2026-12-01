@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 830" width="100%" role="img" aria-label="Diagrama Entidad-Relación Extendido (DERE) — Sistema de Control de Inventarios">
+  <defs>
+    <style>
+      text { font-family: Inter, sans-serif; text-anchor: middle; }
+      .l { text-anchor: start; }
+      .title { font-size: 20px; font-weight: 700; fill: #1B3A5F; }
+      .subtitle { font-size: 10.5px; fill: #444444; }
+      .ent { font-size: 12.5px; font-weight: 700; fill: #1B3A5F; }
+      .entw { font-size: 13.5px; font-weight: 700; fill: #FFFFFF; }
+      .rel { font-size: 10.5px; font-weight: 700; fill: #C8701A; }
+      .attr { font-size: 10.5px; fill: #1B3A5F; }
+      .pk { font-size: 10.5px; font-weight: 700; fill: #1B3A5F; text-decoration: underline; }
+      .card { font-size: 10px; font-weight: 700; fill: #2E9484; }
+      .tag { font-size: 9.5px; font-weight: 700; fill: #2E9484; }
+      .small { font-size: 8px; font-style: italic; fill: #555555; }
+      .sub { font-size: 9px; font-style: italic; fill: #2E9484; }
+      .hdr { font-size: 10.5px; font-weight: 700; fill: #FFFFFF; }
+      .leg { font-size: 9px; fill: #333333; }
+      .note { font-size: 8.3px; fill: #333333; }
+    </style>
+  </defs>
+
+  <!-- Fondo y marco -->
+  <rect width="1280" height="830" fill="#FFFFFF"/>
+  <rect x="5" y="5" width="1270" height="820" rx="4" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+
+  <!-- Títulos -->
+  <text x="640" y="35" class="title">DIAGRAMA ENTIDAD-RELACIÓN EXTENDIDO (DERE) — SISTEMA DE CONTROL DE INVENTARIOS</text>
+  <text x="640" y="55" class="subtitle">Oruro Artes Gráficas S.R.L.  ·  Notación de Chen extendida  ·  Almacén 1 (materias primas e insumos) y Almacén 2 (productos gráficos terminados)</text>
+
+  <!-- ===== Líneas de atributos ===== -->
+  <g stroke="#9AAEC4" stroke-width="1.2" fill="none">
+    <line x1="412" y1="109" x2="412" y2="139"/>
+    <line x1="138" y1="247" x2="180" y2="311"/>
+    <line x1="101" y1="333" x2="128" y2="333"/>
+    <line x1="143" y1="425" x2="180" y2="356"/>
+    <line x1="594" y1="222" x2="630" y2="311"/>
+    <line x1="673" y1="223" x2="648" y2="311"/>
+    <line x1="758" y1="222" x2="665" y2="311"/>
+    <line x1="845" y1="220" x2="682" y2="311"/>
+    <line x1="1004" y1="248" x2="1036" y2="311"/>
+    <line x1="1100" y1="248" x2="1058" y2="311"/>
+    <line x1="1118" y1="545" x2="1147" y2="545"/>
+    <line x1="1114" y1="756" x2="1138" y2="756"/>
+    <line x1="260" y1="625" x2="380" y2="534"/>
+    <line x1="352" y1="625" x2="397" y2="534"/>
+    <line x1="437" y1="622" x2="418" y2="534"/>
+    <line x1="523" y1="626" x2="438" y2="534"/>
+  </g>
+
+  <!-- ===== Líneas entidad-relación ===== -->
+  <g stroke="#1B3A5F" stroke-width="2" fill="none">
+    <line x1="375" y1="194" x2="328" y2="232"/>
+    <line x1="280" y1="270" x2="225" y2="311"/>
+    <line x1="450" y1="194" x2="500" y2="232"/>
+    <line x1="548" y1="268" x2="608" y2="311"/>
+    <line x1="222" y1="356" x2="278" y2="404"/>
+    <line x1="330" y1="440" x2="392" y2="489"/>
+    <line x1="608" y1="356" x2="550" y2="404"/>
+    <line x1="500" y1="440" x2="440" y2="489"/>
+    <line x1="716" y1="333" x2="795" y2="333"/>
+    <line x1="891" y1="333" x2="966" y2="333"/>
+    <line x1="1046" y1="356" x2="1046" y2="413"/>
+    <line x1="1046" y1="465" x2="1046" y2="522"/>
+    <line x1="1046" y1="567" x2="1046" y2="624"/>
+    <line x1="1046" y1="676" x2="1046" y2="734"/>
+  </g>
+
+  <!-- ===== Especialización ===== -->
+  <g stroke="#2E9484" stroke-width="2" fill="none">
+    <line x1="715" y1="356" x2="715" y2="433"/>
+    <line x1="721" y1="356" x2="721" y2="433"/>
+    <line x1="707" y1="458" x2="612" y2="557"/>
+    <line x1="729" y1="458" x2="829" y2="557"/>
+    <path d="M634 521 A8 8 0 0 0 650 531"/>
+    <path d="M803 522 A8 8 0 0 1 791 535"/>
+  </g>
+  <circle cx="718" cy="447" r="15" fill="#FFFFFF" stroke="#2E9484" stroke-width="2"/>
+  <text x="718" y="452" style="font-size:14px;font-style:italic;font-weight:700;fill:#2E9484">d</text>
+
+  <rect x="659" y="393" width="35" height="14" rx="3" fill="#FFFFFF" stroke="#C5D6D2" stroke-width="1"/>
+  <text x="676" y="404" class="tag">TOTAL</text>
+  <rect x="750" y="415" width="50" height="14" rx="3" fill="#FFFFFF" stroke="#C5D6D2" stroke-width="1"/>
+  <text x="775" y="426" class="tag">DISJUNTA</text>
+  <text x="772" y="456" class="small">Especialización</text>
+
+  <!-- ===== Atributos ===== -->
+  <g fill="#E8F0FA" stroke="#1B3A5F" stroke-width="1.3">
+    <ellipse cx="412" cy="94" rx="59" ry="15"/>
+    <ellipse cx="127" cy="233" rx="45" ry="15"/>
+    <ellipse cx="61" cy="333" rx="40" ry="15"/>
+    <ellipse cx="127" cy="439" rx="36" ry="15"/>
+    <ellipse cx="572" cy="208" rx="47" ry="15"/>
+    <ellipse cx="679" cy="208" rx="45" ry="15"/>
+    <ellipse cx="772" cy="208" rx="45" ry="15"/>
+    <ellipse cx="868" cy="208" rx="45" ry="15"/>
+    <ellipse cx="997" cy="233" rx="43" ry="15"/>
+    <ellipse cx="1112" cy="233" rx="55" ry="15"/>
+    <ellipse cx="1194" cy="545" rx="47" ry="15"/>
+    <ellipse cx="1185" cy="756" rx="47" ry="15"/>
+    <ellipse cx="239" cy="639" rx="47" ry="15"/>
+    <ellipse cx="344" cy="639" rx="37" ry="15"/>
+    <ellipse cx="443" cy="639" rx="40" ry="17"/>
+    <ellipse cx="556" cy="639" rx="48" ry="15"/>
+  </g>
+  <text x="412" y="98" class="attr">cantidadDisponible</text>
+  <text x="127" y="237" class="pk">idAlmacen</text>
+  <text x="61" y="337" class="attr">nombre</text>
+  <text x="127" y="443" class="attr">tipo</text>
+  <text x="572" y="212" class="pk">codigoArticulo</text>
+  <text x="679" y="212" class="attr">nombre</text>
+  <text x="772" y="212" class="attr">descripcion</text>
+  <text x="868" y="212" class="attr">unidadMedida</text>
+  <text x="997" y="237" class="pk">idDetalle</text>
+  <text x="1112" y="237" class="attr">precioCotizado</text>
+  <text x="1194" y="549" class="pk">idCotizacion</text>
+  <text x="1185" y="760" class="pk">idProveedor</text>
+  <text x="239" y="643" class="pk">idMovimiento</text>
+  <text x="344" y="643" class="attr">fecha</text>
+  <text x="443" y="637" class="attr">tipoOperacion</text>
+  <text x="443" y="648" class="small">entrada / salida</text>
+  <text x="556" y="643" class="attr">cantidad</text>
+
+  <!-- ===== Relaciones (rombos) ===== -->
+  <g fill="#FEF0BC" stroke="#D17A22" stroke-width="1.8">
+    <polygon points="304,224 352,250 304,276 256,250"/>
+    <polygon points="525,224 573,250 525,276 477,250"/>
+    <polygon points="843,307 891,333 843,359 795,333"/>
+    <polygon points="303,396 351,422 303,448 255,422"/>
+    <polygon points="525,396 573,422 525,448 477,422"/>
+    <polygon points="1046,413 1094,439 1046,465 998,439"/>
+    <polygon points="1046,624 1094,650 1046,676 998,650"/>
+  </g>
+  <text x="304" y="254" class="rel">mantiene</text>
+  <text x="525" y="254" class="rel">tiene</text>
+  <text x="843" y="337" class="rel">figura en</text>
+  <text x="303" y="426" class="rel">registra</text>
+  <text x="525" y="426" class="rel">afecta</text>
+  <text x="1046" y="443" class="rel">incluye</text>
+  <text x="1046" y="654" class="rel">emite</text>
+
+  <!-- ===== Entidades ===== -->
+  <!-- Existencia (asociativa) -->
+  <rect x="333" y="139" width="157" height="55" fill="#FFFFFF" stroke="#2E9484" stroke-width="2.2"/>
+  <polygon points="346,145 352,151 346,157 340,151" fill="none" stroke="#2E9484" stroke-width="1.5"/>
+  <text x="412" y="165" class="ent">EXISTENCIA</text>
+  <text x="412" y="180" class="sub">«entidad asociativa»</text>
+
+  <rect x="128" y="311" width="134" height="45" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="195" y="338" class="ent">ALMACÉN</text>
+
+  <rect x="565" y="311" width="151" height="45" fill="#1B3A5F" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="640" y="338" class="entw">ARTÍCULO</text>
+
+  <rect x="966" y="311" width="161" height="45" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="1046" y="337" class="ent">DETALLE_COTIZACION</text>
+
+  <rect x="974" y="522" width="144" height="45" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="1046" y="549" class="ent">COTIZACION</text>
+
+  <rect x="979" y="734" width="135" height="45" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="1046" y="761" class="ent">PROVEEDOR</text>
+
+  <rect x="323" y="489" width="178" height="45" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="412" y="515" class="ent">MOVIMIENTO_INVENTARIO</text>
+
+  <rect x="537" y="557" width="151" height="43" fill="#E8F0FA" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="612" y="583" class="ent">MATERIAL_INSUMO</text>
+
+  <rect x="743" y="557" width="172" height="43" fill="#E8F0FA" stroke="#1B3A5F" stroke-width="2.2"/>
+  <text x="829" y="583" class="ent">PRODUCTO_TERMINADO</text>
+
+  <!-- ===== Cardinalidades ===== -->
+  <g fill="#FFFFFF" stroke="#BFD5D1" stroke-width="1">
+    <rect x="350" y="188" width="16" height="14" rx="3"/>
+    <rect x="448" y="203" width="16" height="14" rx="3"/>
+    <rect x="235" y="301" width="16" height="14" rx="3"/>
+    <rect x="593" y="286" width="16" height="14" rx="3"/>
+    <rect x="220" y="366" width="16" height="14" rx="3"/>
+    <rect x="370" y="463" width="16" height="14" rx="3"/>
+    <rect x="451" y="479" width="16" height="14" rx="3"/>
+    <rect x="583" y="351" width="16" height="14" rx="3"/>
+    <rect x="724" y="335" width="16" height="14" rx="3"/>
+    <rect x="940" y="316" width="16" height="14" rx="3"/>
+    <rect x="1029" y="365" width="16" height="14" rx="3"/>
+    <rect x="1046" y="498" width="16" height="14" rx="3"/>
+    <rect x="1029" y="576" width="16" height="14" rx="3"/>
+    <rect x="1046" y="710" width="16" height="14" rx="3"/>
+  </g>
+  <text x="358" y="199" class="card">N</text>
+  <text x="456" y="214" class="card">N</text>
+  <text x="243" y="312" class="card">1</text>
+  <text x="601" y="297" class="card">1</text>
+  <text x="228" y="377" class="card">1</text>
+  <text x="378" y="474" class="card">N</text>
+  <text x="459" y="490" class="card">N</text>
+  <text x="591" y="362" class="card">1</text>
+  <text x="732" y="346" class="card">1</text>
+  <text x="948" y="327" class="card">N</text>
+  <text x="1037" y="376" class="card">N</text>
+  <text x="1054" y="509" class="card">1</text>
+  <text x="1037" y="587" class="card">N</text>
+  <text x="1054" y="721" class="card">1</text>
+
+  <!-- ===== Simbología ===== -->
+  <rect x="33" y="701" width="612" height="115" rx="8" fill="#F5F8FC" stroke="#C5D0DE" stroke-width="1"/>
+  <path d="M33 721V709Q33 701 41 701H637Q645 701 645 709V721Z" fill="#1B3A5F"/>
+  <text x="339" y="715" class="hdr">SIMBOLOGÍA</text>
+
+  <rect x="61" y="727" width="36" height="15" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="1.6"/>
+  <text x="108" y="738" class="leg l">Entidad</text>
+
+  <rect x="61" y="750" width="36" height="15" fill="#FFFFFF" stroke="#2E9484" stroke-width="1.6"/>
+  <polygon points="68,753 72,757.5 68,762 64,757.5" fill="none" stroke="#2E9484" stroke-width="1.2"/>
+  <text x="108" y="761" class="leg l">Entidad asociativa</text>
+
+  <polygon points="79,770 97,779 79,788 61,779" fill="#FEF0BC" stroke="#D17A22" stroke-width="1.5"/>
+  <text x="108" y="783" class="leg l">Relación</text>
+
+  <ellipse cx="79" cy="801" rx="18" ry="8" fill="#E8F0FA" stroke="#1B3A5F" stroke-width="1.3"/>
+  <text x="108" y="805" class="leg l">Atributo</text>
+
+  <ellipse cx="373" cy="734" rx="18" ry="8" fill="#E8F0FA" stroke="#1B3A5F" stroke-width="1.3"/>
+  <text x="373" y="737.5" style="font-size:8px;font-weight:700;fill:#1B3A5F">PK</text>
+  <text x="402" y="738" class="leg l">Atributo clave primaria (subrayado)</text>
+
+  <rect x="355" y="750" width="36" height="14" fill="#1B3A5F" stroke="#1B3A5F" stroke-width="1.5"/>
+  <text x="402" y="761" class="leg l">Entidad principal (superclase)</text>
+
+  <g stroke="#2E9484" stroke-width="1.6">
+    <line x1="355" y1="776" x2="372" y2="776"/>
+    <line x1="355" y1="780" x2="372" y2="780"/>
+  </g>
+  <circle cx="379" cy="778" r="7" fill="#FFFFFF" stroke="#2E9484" stroke-width="1.5"/>
+  <text x="379" y="781" style="font-size:8px;font-style:italic;font-weight:700;fill:#2E9484">d</text>
+  <text x="402" y="783" class="leg l">Especialización total (doble línea) y disjunta (d)</text>
+
+  <rect x="355" y="795" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#BFD5D1" stroke-width="1"/>
+  <text x="361" y="804" class="card">1</text>
+  <rect x="375" y="795" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#BFD5D1" stroke-width="1"/>
+  <text x="381" y="804" class="card">N</text>
+  <text x="402" y="805" class="leg l">Cardinalidad 1:N (lado 1 / lado N)</text>
+
+  <!-- ===== Notas de modelado ===== -->
+  <rect x="667" y="701" width="268" height="115" rx="8" fill="#F5F8FC" stroke="#C5D0DE" stroke-width="1"/>
+  <path d="M667 721V709Q667 701 675 701H927Q935 701 935 709V721Z" fill="#1B3A5F"/>
+  <text x="801" y="715" class="hdr">NOTAS DE MODELADO</text>
+  <text x="678" y="735" class="note l">• EXISTENCIA se identifica por (codigoArticulo, idAlmacen).</text>
+  <text x="678" y="748" class="note l">• idMovimiento, idProveedor, idCotizacion e idDetalle son</text>
+  <text x="686" y="759" class="note l">identificadores técnicos propuestos.</text>
+  <text x="678" y="772" class="note l">• DETALLE_COTIZACION es una propuesta de modelado para</text>
+  <text x="686" y="783" class="note l">comparar precios cotizados por artículo.</text>
+  <text x="678" y="796" class="note l">• Cada movimiento corresponde a un artículo y a un almacén.</text>
+  <text x="678" y="808" class="note l">• ALMACÉN: Almacén 1 (insumos) y Almacén 2 (terminados).</text>
+</svg>

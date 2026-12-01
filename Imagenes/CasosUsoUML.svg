@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" width="100%" role="img" aria-label="Diagrama de casos de uso UML — Sistema de inventarios y adquisiciones">
+  <defs>
+    <style>
+      text { font-family: Inter, sans-serif; text-anchor: middle; }
+      .title { font-size: 14px; font-weight: 700; fill: #12294F; }
+      .subtitle { font-size: 9px; fill: #333333; }
+      .sys { font-size: 9px; font-weight: 700; fill: #12294F; }
+      .cu { font-size: 7.5px; font-weight: 700; fill: #0B0B1F; }
+      .an { font-size: 8px; font-weight: 700; }
+      .ad { font-size: 6.8px; fill: #333333; }
+      .rel { font-size: 6.3px; fill: #333333; }
+    </style>
+    <marker id="mNavy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#12294F"/>
+    </marker>
+    <marker id="mTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0F766E"/>
+    </marker>
+    <marker id="mRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#C0392B"/>
+    </marker>
+    <marker id="mPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#5B21B6"/>
+    </marker>
+    <marker id="mOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#B45309"/>
+    </marker>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="900" height="680" fill="#FFFFFF"/>
+
+  <!-- Títulos -->
+  <text x="452" y="30" class="title">DIAGRAMA DE CASOS DE USO UML — SISTEMA DE INVENTARIOS Y ADQUISICIONES</text>
+  <text x="452" y="48" class="subtitle">Organizado por Subsistemas Funcionales con Relaciones «include» y «extend» según Estándar OMG UML 2.5</text>
+
+  <!-- Frontera del subsistema -->
+  <rect x="160" y="66" width="585" height="594" rx="18" fill="#F8FAFC" stroke="#12294F" stroke-width="2"/>
+  <text x="452" y="88" class="sys">«subsystem» SISTEMA DE GESTIÓN DE INVENTARIOS Y ADQUISICIONES — ORURO ARTES GRÁFICAS SRL</text>
+
+  <!-- ===== Asociaciones actor - caso de uso ===== -->
+  <!-- Encargado de Almacén -->
+  <g stroke="#12294F" stroke-width="1.2" fill="none">
+    <line x1="84" y1="184" x2="207" y2="137"/>
+    <line x1="84" y1="190" x2="207" y2="217"/>
+    <line x1="84" y1="196" x2="490" y2="309"/>
+    <line x1="84" y1="203" x2="207" y2="302"/>
+    <line x1="84" y1="210" x2="207" y2="387"/>
+    <line x1="84" y1="217" x2="207" y2="572"/>
+  </g>
+  <!-- Jefe / Operador de Producción -->
+  <g stroke="#0F766E" stroke-width="1.2" fill="none">
+    <line x1="84" y1="483" x2="207" y2="302"/>
+    <line x1="84" y1="489" x2="207" y2="387"/>
+    <line x1="84" y1="502" x2="207" y2="481"/>
+    <line x1="84" y1="515" x2="207" y2="572"/>
+  </g>
+  <!-- Proveedor -->
+  <g stroke="#C0392B" stroke-width="1.2" fill="none">
+    <line x1="822" y1="190" x2="698" y2="309"/>
+    <line x1="822" y1="203" x2="698" y2="481"/>
+  </g>
+  <!-- Jefatura / Dirección -->
+  <g stroke="#5B21B6" stroke-width="1.2" fill="none">
+    <line x1="822" y1="376" x2="698" y2="395"/>
+    <line x1="822" y1="389" x2="698" y2="481"/>
+    <line x1="822" y1="402" x2="698" y2="572"/>
+  </g>
+  <!-- Contador -->
+  <g stroke="#B45309" stroke-width="1.2" fill="none">
+    <line x1="822" y1="560" x2="698" y2="572"/>
+    <line x1="822" y1="567" x2="698" y2="572"/>
+  </g>
+
+  <!-- ===== Relaciones include / extend ===== -->
+  <g fill="none" stroke-width="1.4" stroke-dasharray="4 3">
+    <line x1="415" y1="213" x2="526" y2="151" stroke="#12294F" marker-end="url(#mNavy)"/>
+    <line x1="415" y1="300" x2="537" y2="158" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <line x1="415" y1="385" x2="551" y2="166" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <path d="M397 321 Q445 395 399 490" stroke="#0F766E" marker-end="url(#mTeal)"/>
+    <line x1="594" y1="198" x2="594" y2="164" stroke="#C0392B" marker-end="url(#mRed)"/>
+    <line x1="594" y1="370" x2="594" y2="336" stroke="#5B21B6" marker-end="url(#mPurple)"/>
+    <line x1="594" y1="456" x2="594" y2="422" stroke="#5B21B6" marker-end="url(#mPurple)"/>
+    <line x1="490" y1="572" x2="417" y2="573" stroke="#B45309" marker-end="url(#mOrange)"/>
+  </g>
+
+  <!-- Etiquetas de relaciones -->
+  <g fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.6">
+    <rect x="430" y="165" width="36" height="11" rx="2"/>
+    <rect x="434" y="231" width="36" height="11" rx="2"/>
+    <rect x="448" y="290" width="36" height="11" rx="2"/>
+    <rect x="424" y="457" width="36" height="11" rx="2"/>
+    <rect x="627" y="346" width="36" height="11" rx="2"/>
+    <rect x="627" y="460" width="36" height="11" rx="2"/>
+    <rect x="434" y="547" width="36" height="11" rx="2"/>
+    <rect x="641" y="172" width="56" height="20" rx="2"/>
+  </g>
+  <text x="448" y="173" class="rel">«include»</text>
+  <text x="452" y="239" class="rel">«include»</text>
+  <text x="466" y="298" class="rel">«include»</text>
+  <text x="442" y="465" class="rel">«include»</text>
+  <text x="645" y="354" class="rel">«include»</text>
+  <text x="645" y="468" class="rel">«include»</text>
+  <text x="452" y="555" class="rel">«include»</text>
+  <text x="669" y="180" class="rel">«extend»</text>
+  <text x="669" y="188" class="rel">[stock ≤ reorden]</text>
+
+  <!-- ===== Casos de uso: columna izquierda ===== -->
+  <g stroke-width="1.8">
+    <ellipse cx="311" cy="137" rx="104" ry="25" fill="#EAF1FA" stroke="#12294F"/>
+    <ellipse cx="311" cy="217" rx="104" ry="25" fill="#EAF1FA" stroke="#12294F"/>
+    <ellipse cx="311" cy="302" rx="104" ry="25" fill="#E4F3F0" stroke="#0F766E"/>
+    <ellipse cx="311" cy="387" rx="104" ry="25" fill="#E4F3F0" stroke="#0F766E"/>
+    <ellipse cx="311" cy="481" rx="104" ry="25" fill="#E4F3F0" stroke="#0F766E"/>
+    <ellipse cx="311" cy="572" rx="104" ry="25" fill="#FEF3C7" stroke="#B45309"/>
+  </g>
+  <g>
+    <text x="311" y="129" class="cu">CU-01</text>
+    <text x="311" y="139" class="cu">Gestionar Catálogo de</text>
+    <text x="311" y="149" class="cu">Materiales, Insumos y PT</text>
+
+    <text x="311" y="209" class="cu">CU-02</text>
+    <text x="311" y="219" class="cu">Registrar Entrada de</text>
+    <text x="311" y="229" class="cu">Materiales e Insumos</text>
+
+    <text x="311" y="294" class="cu">CU-03</text>
+    <text x="311" y="304" class="cu">Registrar Salida de Insumos</text>
+    <text x="311" y="314" class="cu">a Producción (por OT)</text>
+
+    <text x="311" y="379" class="cu">CU-04</text>
+    <text x="311" y="389" class="cu">Registrar Ingreso y Despacho</text>
+    <text x="311" y="399" class="cu">de Productos Terminados</text>
+
+    <text x="311" y="473" class="cu">CU-05</text>
+    <text x="311" y="483" class="cu">Solicitar Requerimiento</text>
+    <text x="311" y="493" class="cu">de Materiales para OT</text>
+
+    <text x="311" y="564" class="cu">CU-06</text>
+    <text x="311" y="574" class="cu">Consultar Existencias y</text>
+    <text x="311" y="584" class="cu">Kardex Físico-Valorado</text>
+  </g>
+
+  <!-- ===== Casos de uso: columna derecha ===== -->
+  <g stroke-width="1.8">
+    <ellipse cx="594" cy="137" rx="104" ry="25" fill="#FEF3C7" stroke="#B45309"/>
+    <ellipse cx="594" cy="223" rx="104" ry="25" fill="#FDEEEB" stroke="#C0392B"/>
+    <ellipse cx="594" cy="309" rx="104" ry="25" fill="#FDEEEB" stroke="#C0392B"/>
+    <ellipse cx="594" cy="395" rx="104" ry="25" fill="#F3E8FF" stroke="#5B21B6"/>
+    <ellipse cx="594" cy="481" rx="104" ry="25" fill="#F3E8FF" stroke="#5B21B6"/>
+    <ellipse cx="594" cy="572" rx="104" ry="25" fill="#FEF3C7" stroke="#B45309"/>
+  </g>
+  <g>
+    <text x="594" y="129" class="cu">CU-07</text>
+    <text x="594" y="139" class="cu">Actualizar Saldos y Verificar</text>
+    <text x="594" y="149" class="cu">Punto de Reorden (Alm. 1 y 2)</text>
+
+    <text x="594" y="215" class="cu">CU-08</text>
+    <text x="594" y="225" class="cu">Emitir Alerta de Reposición</text>
+    <text x="594" y="235" class="cu">y Faltantes de Stock</text>
+
+    <text x="594" y="301" class="cu">CU-09</text>
+    <text x="594" y="311" class="cu">Gestionar Proveedores y</text>
+    <text x="594" y="321" class="cu">Registrar Cotizaciones</text>
+
+    <text x="594" y="387" class="cu">CU-10</text>
+    <text x="594" y="397" class="cu">Evaluar Cuadro Comparativo</text>
+    <text x="594" y="407" class="cu">(Precio, Calidad y Grosor)</text>
+
+    <text x="594" y="473" class="cu">CU-11</text>
+    <text x="594" y="483" class="cu">Aprobar y Generar</text>
+    <text x="594" y="493" class="cu">Orden de Compra</text>
+
+    <text x="594" y="564" class="cu">CU-12</text>
+    <text x="594" y="574" class="cu">Emitir Reportes Gerenciales</text>
+    <text x="594" y="584" class="cu">y Contables de Inventario</text>
+  </g>
+
+  <!-- ===== Actor: Encargado de Almacén ===== -->
+  <g stroke="#12294F" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <circle cx="57" cy="170" r="10" fill="#FFFFFF"/>
+    <line x1="57" y1="180" x2="57" y2="200"/>
+    <line x1="38" y1="189" x2="76" y2="189"/>
+    <line x1="57" y1="200" x2="40" y2="218"/>
+    <line x1="57" y1="200" x2="74" y2="218"/>
+  </g>
+  <text x="57" y="231" class="an" fill="#12294F">ENCARGADO DE</text>
+  <text x="57" y="241" class="an" fill="#12294F">ALMACÉN</text>
+  <text x="57" y="251" class="ad">(Almacén 1 MP y</text>
+  <text x="57" y="260" class="ad">Almacén 2 PT)</text>
+
+  <!-- ===== Actor: Jefe / Operador de Producción ===== -->
+  <g stroke="#0F766E" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <circle cx="57" cy="447" r="10" fill="#FFFFFF"/>
+    <line x1="57" y1="457" x2="57" y2="477"/>
+    <line x1="38" y1="466" x2="76" y2="466"/>
+    <line x1="57" y1="477" x2="40" y2="495"/>
+    <line x1="57" y1="477" x2="74" y2="495"/>
+  </g>
+  <text x="57" y="507" class="an" fill="#0F766E">JEFE / OPERADOR</text>
+  <text x="57" y="517" class="an" fill="#0F766E">DE PRODUCCIÓN</text>
+  <text x="57" y="527" class="ad">(Preprensa, Prensa</text>
+  <text x="57" y="536" class="ad">y Postprensa)</text>
+
+  <!-- ===== Actor: Proveedor ===== -->
+  <g stroke="#C0392B" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <circle cx="849" cy="158" r="10" fill="#FFFFFF"/>
+    <line x1="849" y1="168" x2="849" y2="188"/>
+    <line x1="830" y1="177" x2="868" y2="177"/>
+    <line x1="849" y1="188" x2="832" y2="206"/>
+    <line x1="849" y1="188" x2="866" y2="206"/>
+  </g>
+  <text x="849" y="221" class="an" fill="#C0392B">PROVEEDOR</text>
+  <text x="849" y="232" class="ad">(Actor Secundario:</text>
+  <text x="849" y="241" class="ad">Cotizaciones/Insumos)</text>
+
+  <!-- ===== Actor: Jefatura / Dirección ===== -->
+  <g stroke="#5B21B6" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <circle cx="849" cy="354" r="10" fill="#FFFFFF"/>
+    <line x1="849" y1="364" x2="849" y2="384"/>
+    <line x1="830" y1="373" x2="868" y2="373"/>
+    <line x1="849" y1="384" x2="832" y2="402"/>
+    <line x1="849" y1="384" x2="866" y2="402"/>
+  </g>
+  <text x="849" y="414" class="an" fill="#5B21B6">JEFATURA /</text>
+  <text x="849" y="424" class="an" fill="#5B21B6">DIRECCIÓN</text>
+  <text x="849" y="434" class="ad">(Supervisión y</text>
+  <text x="849" y="443" class="ad">Aprobación Compras)</text>
+
+  <!-- ===== Actor: Contador ===== -->
+  <g stroke="#B45309" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <circle cx="849" cy="538" r="10" fill="#FFFFFF"/>
+    <line x1="849" y1="548" x2="849" y2="568"/>
+    <line x1="830" y1="557" x2="868" y2="557"/>
+    <line x1="849" y1="568" x2="832" y2="586"/>
+    <line x1="849" y1="568" x2="866" y2="586"/>
+  </g>
+  <text x="849" y="603" class="an" fill="#B45309">CONTADOR</text>
+  <text x="849" y="619" class="ad">(Valoración y</text>
+  <text x="849" y="628" class="ad">Control Contable)</text>
+</svg>

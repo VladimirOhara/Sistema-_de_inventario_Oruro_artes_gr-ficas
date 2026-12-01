@@ -1,0 +1,310 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 700" width="100%" role="img" aria-label="Diagrama de clases UML reestructurado — Modelo estructural completo">
+  <defs>
+    <style>
+      text { font-family: Inter, sans-serif; text-anchor: middle; }
+      .l { text-anchor: start; }
+      .title { font-size: 14px; font-weight: 700; fill: #1B3A5F; }
+      .subtitle { font-size: 9px; fill: #333333; }
+      .h { font-size: 8.5px; font-weight: 700; fill: #FFFFFF; }
+      .st { font-size: 6.3px; font-style: italic; fill: #DDE8F5; }
+      .a { font-size: 6.8px; fill: #1A1A2E; text-anchor: start; }
+      .m { font-size: 6.8px; font-weight: 700; }
+      .rl { font-size: 6.5px; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="930" height="700" fill="#FFFFFF"/>
+
+  <!-- Títulos -->
+  <text x="465" y="24" class="title">DIAGRAMA DE CLASES UML REESTRUCTURADO — MODELO ESTRUCTURAL COMPLETO</text>
+  <text x="465" y="41" class="subtitle">Atributos Tipados, Métodos de Negocio, Herencia (Generalización), Composición (◆), Agregación (◇) y Multiplicidades</text>
+
+  <!-- ===== Relación punteada (detrás de las clases) ===== -->
+  <line x1="440" y1="604" x2="728" y2="634" stroke="#1B3A5F" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- ===== Líneas de relación ===== -->
+  <g fill="none" stroke-width="1.4">
+    <!-- Almacen - StockAlmacen -->
+    <line x1="234" y1="129" x2="279" y2="129" stroke="#1B3A5F"/>
+    <!-- StockAlmacen - ItemInventario -->
+    <line x1="478" y1="129" x2="582" y2="129" stroke="#1B3A5F"/>
+    <!-- Almacen - Movimiento -->
+    <line x1="114" y1="194" x2="114" y2="258" stroke="#0F766E"/>
+    <!-- Stock - Detalle -->
+    <line x1="379" y1="194" x2="379" y2="265" stroke="#0F766E"/>
+    <!-- Movimiento - Detalle (composición) -->
+    <line x1="234" y1="326" x2="284" y2="326" stroke="#0F766E"/>
+    <!-- Herencia -->
+    <line x1="690" y1="195" x2="690" y2="217" stroke="#1B3A5F"/>
+    <polyline points="568,241 568,217 813,217 813,241" stroke="#1B3A5F"/>
+    <!-- Movimiento - Orden Producción -->
+    <line x1="114" y1="394" x2="114" y2="489" stroke="#5B21B6"/>
+    <!-- Movimiento - Usuario -->
+    <line x1="190" y1="394" x2="260" y2="516" stroke="#1B3A5F"/>
+    <!-- MateriaPrima - Cotización -->
+    <line x1="568" y1="356" x2="568" y2="489" stroke="#C84B31"/>
+    <!-- Proveedor - Cotización -->
+    <line x1="728" y1="469" x2="634" y2="530" stroke="#C84B31"/>
+    <!-- Cotización - OrdenCompra -->
+    <line x1="634" y1="583" x2="728" y2="606" stroke="#B45309"/>
+  </g>
+
+  <!-- Rombos y triángulo -->
+  <polygon points="214,129 224,123 234,129 224,135" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="1.4"/>
+  <polygon points="214,326 224,320 234,326 224,332" fill="#0F766E" stroke="#0F766E" stroke-width="1.4"/>
+  <polygon points="680,195 690,184 700,195" fill="#FFFFFF" stroke="#1B3A5F" stroke-width="1.4"/>
+
+  <!-- ===== Clases ===== -->
+
+  <!-- Almacen -->
+  <g>
+    <rect x="15" y="65" width="199" height="129" fill="#F8FAFC" stroke="#1B3A5F" stroke-width="1.5"/>
+    <rect x="15" y="65" width="199" height="22" fill="#1B3A5F"/>
+    <text x="114.500" y="80" class="h">Almacen</text>
+    <line x1="15" y1="158" x2="214" y2="158" stroke="#1B3A5F" stroke-width="1"/>
+    <text x="23" y="95" class="a">- idAlmacen: int {PK}</text>
+    <text x="23" y="105" class="a">- codigo: String</text>
+    <text x="23" y="114" class="a">- nombre: String</text>
+    <text x="23" y="124" class="a">- tipoAlmacen: TipoAlmacen</text>
+    <text x="23" y="133" class="a">- ubicacion: String</text>
+    <text x="23" y="143" class="a">- capacidadMax: double</text>
+    <text x="23" y="167" class="a">+ consultarExistencias(): List</text>
+    <text x="23" y="177" class="a">+ verificarCapacidad(): boolean</text>
+    <text x="23" y="186" class="a">+ generarKardexAlmacen(): Reporte</text>
+  </g>
+
+  <!-- StockAlmacen -->
+  <g>
+    <rect x="279" y="65" width="199" height="129" fill="#E4F3F0" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="279" y="65" width="199" height="29" fill="#0F766E"/>
+    <text x="378.500" y="76" class="st">«Asociativa»</text>
+    <text x="378.500" y="88" class="h">StockAlmacen</text>
+    <line x1="279" y1="161" x2="478" y2="161" stroke="#0F766E" stroke-width="1"/>
+    <text x="287" y="103" class="a">- idStock: int {PK}</text>
+    <text x="287" y="113" class="a">- stockActual: double</text>
+    <text x="287" y="122" class="a">- stockMinimo: double</text>
+    <text x="287" y="132" class="a">- stockMaximo: double</text>
+    <text x="287" y="141" class="a">- puntoReorden: double</text>
+    <text x="287" y="151" class="a">- ubicacionPasillo: String</text>
+    <text x="287" y="170" class="a">+ actualizarSaldo(cant: double): void</text>
+    <text x="287" y="179" class="a">+ requiereReposicion(): boolean</text>
+    <text x="287" y="189" class="a">+ calcularDisponible(): double</text>
+  </g>
+
+  <!-- ItemInventario -->
+  <g>
+    <rect x="582" y="62" width="227" height="122" fill="#EAF1FA" stroke="#1B3A5F" stroke-width="1.5"/>
+    <rect x="582" y="62" width="227" height="29" fill="#1B3A5F"/>
+    <text x="695.500" y="73" class="st">«abstract»</text>
+    <text x="695.500" y="85" class="h">ItemInventario</text>
+    <line x1="582" y1="152" x2="809" y2="152" stroke="#1B3A5F" stroke-width="1"/>
+    <text x="590" y="102" class="a"># idItem: int {PK}</text>
+    <text x="590" y="112" class="a"># codigoSKU: String</text>
+    <text x="590" y="121" class="a"># nombre: String</text>
+    <text x="590" y="131" class="a"># descripcion: String</text>
+    <text x="590" y="140" class="a"># unidadMedida: String</text>
+    <text x="590" y="149" class="a"># costoPromedio: double</text>
+    <text x="590" y="162" class="a">+ obtenerSaldoTotal(): double</text>
+    <text x="590" y="171" class="a">+ registrarFicha(): boolean</text>
+    <text x="590" y="180" class="a">+ calcularValorInventario(): double</text>
+  </g>
+
+  <!-- MovimientoInventario -->
+  <g>
+    <rect x="15" y="258" width="199" height="136" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="15" y="258" width="199" height="22" fill="#0F766E"/>
+    <text x="114.500" y="273" class="h">MovimientoInventario</text>
+    <line x1="15" y1="356" x2="214" y2="356" stroke="#0F766E" stroke-width="1"/>
+    <text x="23" y="290" class="a">- idMovimiento: int {PK}</text>
+    <text x="23" y="299" class="a">- nroComprobante: String</text>
+    <text x="23" y="309" class="a">- fechaHora: DateTime</text>
+    <text x="23" y="318" class="a">- tipo: TipoMovimiento</text>
+    <text x="23" y="328" class="a">- glosaObservacion: String</text>
+    <text x="23" y="337" class="a">- estado: String</text>
+    <text x="23" y="365" class="a">+ registrarMovimiento(): boolean</text>
+    <text x="23" y="374" class="a">+ afectarStockAlmacen(): void</text>
+    <text x="23" y="384" class="a">+ emitirComprobante(): PDF</text>
+  </g>
+
+  <!-- DetalleMovimiento -->
+  <g>
+    <rect x="284" y="265" width="189" height="122" fill="#E4F3F0" stroke="#0F766E" stroke-width="1.5"/>
+    <rect x="284" y="265" width="189" height="23" fill="#0F766E"/>
+    <text x="378.500" y="280" class="h">DetalleMovimiento</text>
+    <line x1="284" y1="358" x2="473" y2="358" stroke="#0F766E" stroke-width="1"/>
+    <text x="292" y="298" class="a">- idDetalleMov: int {PK}</text>
+    <text x="292" y="308" class="a">- cantidad: double</text>
+    <text x="292" y="317" class="a">- costoUnitario: double</text>
+    <text x="292" y="327" class="a">- subtotal: double</text>
+    <text x="292" y="336" class="a">- nroLote: String</text>
+    <text x="292" y="367" class="a">+ calcularSubtotal(): double</text>
+    <text x="292" y="376" class="a">+ validarStockSuficiente(): boolean</text>
+  </g>
+
+  <!-- MateriaPrimaInsumo -->
+  <g>
+    <rect x="473" y="241" width="189" height="115" fill="#F8FAFC" stroke="#28547E" stroke-width="1.5"/>
+    <rect x="473" y="241" width="189" height="29" fill="#28547E"/>
+    <text x="567.500" y="252" class="st">«Almacén 1»</text>
+    <text x="567.500" y="264" class="h">MateriaPrimaInsumo</text>
+    <line x1="473" y1="332" x2="662" y2="332" stroke="#28547E" stroke-width="1"/>
+    <text x="481" y="279" class="a">- tipoMaterial: String</text>
+    <text x="481" y="289" class="a">- gramajeGsm: int</text>
+    <text x="481" y="298" class="a">- dimensionPliego: String</text>
+    <text x="481" y="308" class="a">- marca: String</text>
+    <text x="481" y="317" class="a">- colorTinta / grosor: String</text>
+    <text x="481" y="341" class="a">+ validarEspecificacion(): boolean</text>
+    <text x="481" y="350" class="a">+ obtenerProveedores(): List</text>
+  </g>
+
+  <!-- ProductoTerminado -->
+  <g>
+    <rect x="719" y="241" width="189" height="115" fill="#F8FAFC" stroke="#28547E" stroke-width="1.5"/>
+    <rect x="719" y="241" width="189" height="29" fill="#28547E"/>
+    <text x="813.500" y="252" class="st">«Almacén 2»</text>
+    <text x="813.500" y="264" class="h">ProductoTerminado</text>
+    <line x1="719" y1="332" x2="908" y2="332" stroke="#28547E" stroke-width="1"/>
+    <text x="727" y="279" class="a">- codigoArte: String</text>
+    <text x="727" y="289" class="a">- tirajeImpreso: int</text>
+    <text x="727" y="298" class="a">- tipoAcabado: String</text>
+    <text x="727" y="308" class="a">- clienteDestino: String</text>
+    <text x="727" y="317" class="a">- fechaEmpaque: Date</text>
+    <text x="727" y="341" class="a">+ autorizarDespacho(): boolean</text>
+    <text x="727" y="350" class="a">+ vincularOrdenTrabajo(): void</text>
+  </g>
+
+  <!-- OrdenProduccion -->
+  <g>
+    <rect x="15" y="489" width="199" height="135" fill="#F3E8FF" stroke="#5B21B6" stroke-width="1.5"/>
+    <rect x="15" y="489" width="199" height="29" fill="#5B21B6"/>
+    <text x="114.500" y="500" class="st">«Preprensa/Prensa/Post»</text>
+    <text x="114.500" y="512" class="h">OrdenProduccion</text>
+    <line x1="15" y1="588" x2="214" y2="588" stroke="#5B21B6" stroke-width="1"/>
+    <text x="23" y="526" class="a">- idOrdenProd: int {PK}</text>
+    <text x="23" y="536" class="a">- nroOrdenTrabajo: String</text>
+    <text x="23" y="545" class="a">- cliente: String</text>
+    <text x="23" y="555" class="a">- fechaEmision: Date</text>
+    <text x="23" y="564" class="a">- maquinaAsignada: String</text>
+    <text x="23" y="574" class="a">- etapaActual: EtapaGrafica</text>
+    <text x="23" y="597" class="a">+ solicitarInsumos(): Movimiento</text>
+    <text x="23" y="606" class="a">+ entregarProdTerminado(): void</text>
+    <text x="23" y="616" class="a">+ calcularMermaInsumos(): double</text>
+  </g>
+
+  <!-- UsuarioPersonal -->
+  <g>
+    <rect x="260" y="492" width="180" height="128" fill="#F8FAFC" stroke="#334155" stroke-width="1.5"/>
+    <rect x="260" y="492" width="180" height="23" fill="#334155"/>
+    <text x="350" y="507" class="h">UsuarioPersonal</text>
+    <line x1="260" y1="590" x2="440" y2="590" stroke="#334155" stroke-width="1"/>
+    <text x="268" y="525" class="a">- idUsuario: int {PK}</text>
+    <text x="268" y="535" class="a">- ci: String</text>
+    <text x="268" y="544" class="a">- nombreCompleto: String</text>
+    <text x="268" y="554" class="a">- cargoArea: String</text>
+    <text x="268" y="563" class="a">- rolSistema: RolUsuario</text>
+    <text x="268" y="599" class="a">+ autenticar(): boolean</text>
+    <text x="268" y="608" class="a">+ autorizarOperacion(): boolean</text>
+  </g>
+
+  <!-- CotizacionProveedor -->
+  <g>
+    <rect x="473" y="489" width="161" height="135" fill="#FDEEEB" stroke="#C84B31" stroke-width="1.5"/>
+    <rect x="473" y="489" width="161" height="22" fill="#C84B31"/>
+    <text x="553.500" y="504" class="h">CotizacionProveedor</text>
+    <line x1="473" y1="586" x2="634" y2="586" stroke="#C84B31" stroke-width="1"/>
+    <text x="481" y="520" class="a">- idCotizacion: int {PK}</text>
+    <text x="481" y="530" class="a">- nroCotizacion: String</text>
+    <text x="481" y="539" class="a">- fechaOferta: Date</text>
+    <text x="481" y="549" class="a">- diasValidez: int</text>
+    <text x="481" y="558" class="a">- precioUnitarioOfertado: double</text>
+    <text x="481" y="568" class="a">- puntajeCalidadPrecio: double</text>
+    <text x="481" y="595" class="a">+ registrarOferta(): void</text>
+    <text x="481" y="604" class="a">+ compararCotizaciones(): double</text>
+    <text x="481" y="614" class="a">+ seleccionarMejorPostor(): boolean</text>
+  </g>
+
+  <!-- Proveedor -->
+  <g>
+    <rect x="728" y="407" width="180" height="122" fill="#FFFFFF" stroke="#C84B31" stroke-width="1.5"/>
+    <rect x="728" y="407" width="180" height="22" fill="#C84B31"/>
+    <text x="818" y="422" class="h">Proveedor</text>
+    <line x1="728" y1="501" x2="908" y2="501" stroke="#C84B31" stroke-width="1"/>
+    <text x="736" y="440" class="a">- idProveedor: int {PK}</text>
+    <text x="736" y="450" class="a">- nit: String</text>
+    <text x="736" y="459" class="a">- razonSocial: String</text>
+    <text x="736" y="469" class="a">- telefonoContacto: String</text>
+    <text x="736" y="478" class="a">- calificacionHistorica: double</text>
+    <text x="736" y="510" class="a">+ evaluarDesempeno(): double</text>
+    <text x="736" y="520" class="a">+ listarMaterialesOfertados(): List</text>
+  </g>
+
+  <!-- OrdenCompra -->
+  <g>
+    <rect x="728" y="560" width="180" height="115" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+    <rect x="728" y="560" width="180" height="22" fill="#B45309"/>
+    <text x="818" y="575" class="h">OrdenCompra</text>
+    <line x1="728" y1="640" x2="908" y2="640" stroke="#B45309" stroke-width="1"/>
+    <text x="736" y="593" class="a">- idOrdenCompra: int {PK}</text>
+    <text x="736" y="603" class="a">- nroOrdenCompra: String</text>
+    <text x="736" y="612" class="a">- fechaAprobacion: Date</text>
+    <text x="736" y="622" class="a">- montoTotalBs: double</text>
+    <text x="736" y="631" class="a">- estadoCompra: String</text>
+    <text x="736" y="650" class="a">+ generarDesdeCotizacion(): void</text>
+    <text x="736" y="660" class="a">+ aprobarPorJefatura(): boolean</text>
+    <text x="736" y="669" class="a">+ vincularIngresoAlmacen(): void</text>
+  </g>
+
+  <!-- ===== Etiquetas de herencia ===== -->
+  <rect x="650" y="201" width="80" height="12" fill="#FFFFFF"/>
+  <text x="690" y="210" style="font-size:7px;font-weight:700;fill:#1B3A5F">es un (Herencia UML)</text>
+
+  <!-- ===== Multiplicidades y nombres de relación ===== -->
+  <g class="m">
+    <!-- Almacen - Stock -->
+    <text x="241" y="121" fill="#1B3A5F">1..2</text>
+    <text x="266" y="121" fill="#1B3A5F">0..*</text>
+    <!-- Stock - Item -->
+    <text x="494" y="121" fill="#1B3A5F">1..2</text>
+    <text x="569" y="121" fill="#1B3A5F">1</text>
+    <!-- Almacen - Movimiento -->
+    <text x="127" y="206" fill="#0F766E">1</text>
+    <text x="131" y="250" fill="#0F766E">0..*</text>
+    <!-- Stock - Detalle -->
+    <text x="392" y="206" fill="#0F766E">1</text>
+    <text x="397" y="256" fill="#0F766E">0..*</text>
+    <!-- Movimiento - Detalle -->
+    <text x="231" y="318" fill="#0F766E">1</text>
+    <text x="268" y="318" fill="#0F766E">1..*</text>
+    <!-- Movimiento - OrdenProduccion -->
+    <text x="131" y="406" fill="#5B21B6">1..*</text>
+    <text x="131" y="480" fill="#5B21B6">0..1</text>
+    <!-- Movimiento - Usuario -->
+    <text x="204" y="411" fill="#1B3A5F">0..*</text>
+    <text x="250" y="499" fill="#1B3A5F">1</text>
+    <!-- MateriaPrima - Cotizacion -->
+    <text x="586" y="370" fill="#C84B31">1..*</text>
+    <text x="586" y="479" fill="#C84B31">0..*</text>
+    <!-- Proveedor - Cotizacion -->
+    <text x="716" y="467" fill="#C84B31">1</text>
+    <text x="673" y="515" fill="#C84B31">0..*</text>
+    <!-- Cotizacion - OrdenCompra -->
+    <text x="672" y="577" fill="#B45309">1</text>
+    <text x="714" y="599" fill="#B45309">0..1</text>
+  </g>
+
+  <g class="rl">
+    <text x="248" y="141" fill="#1B3A5F">almacena</text>
+    <text x="530" y="141" fill="#1B3A5F">controla saldo</text>
+    <text x="86" y="226" fill="#1B3A5F">registra</text>
+    <text x="355" y="231" fill="#1B3A5F">afecta saldo</text>
+    <text x="250" y="341" fill="#0F766E">compuesto por</text>
+    <text x="85" y="434" fill="#5B21B6">origina salida/</text>
+    <text x="85" y="443" fill="#5B21B6">ingreso PT</text>
+    <text x="261" y="448" fill="#1B3A5F">ejecuta</text>
+    <text x="543" y="421" fill="#C84B31">es cotizado en</text>
+    <text x="694" y="509" fill="#C84B31">emite</text>
+    <text x="695" y="609" fill="#B45309">genera</text>
+    <text x="590" y="638" fill="#1B3A5F">aprueba (Jefatura) 1 ── 0..*</text>
+  </g>
+</svg>
