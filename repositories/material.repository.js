@@ -40,15 +40,39 @@ async function createMaterial({ codigo, nombre, descripcion, unidad_medida, stoc
 async function updateMaterial(id, data) {
   await pool.query(`
     UPDATE material
-    SET nombre = COALESCE(?, nombre),
+    SET codigo = COALESCE(?, codigo),
+        nombre = COALESCE(?, nombre),
         descripcion = COALESCE(?, descripcion),
         unidad_medida = COALESCE(?, unidad_medida),
+        stock_actual = COALESCE(?, stock_actual),
         stock_minimo = COALESCE(?, stock_minimo),
         id_categoria = COALESCE(?, id_categoria)
     WHERE id_material = ?
-  `, [data.nombre, data.descripcion, data.unidad_medida, data.stock_minimo, data.id_categoria, id]);
+  `, [
+    data.codigo ?? null,
+    data.nombre ?? null,
+    data.descripcion ?? null,
+    data.unidad_medida ?? null,
+    data.stock_actual !== undefined ? Number(data.stock_actual) : null,
+    data.stock_minimo !== undefined ? Number(data.stock_minimo) : null,
+    data.id_categoria ?? null,
+    id
+  ]);
   const [rows] = await pool.query('SELECT * FROM material WHERE id_material = ?', [id]);
   return rows[0] || null;
 }
 
-module.exports = { findAllCategorias, createCategoria, findAllMateriales, createMaterial, updateMaterial };
+async function deleteMaterial(id) {
+  try {
+    const [res] = await pool.query('DELETE FROM material WHERE id_material = ?', [id]);
+    return { deleted: res.affectedRows > 0, soft: false };
+  } catch (err) {
+    if (err.code === 'ER_ROW_IS_REFERENCED_2') {
+      await pool.query('UPDATE material SET estado = 0 WHERE id_material = ?', [id]);
+      return { deleted: true, soft: true };
+    }
+    throw err;
+  }
+}
+
+module.exports = { findAllCategorias, createCategoria, findAllMateriales, createMaterial, updateMaterial, deleteMaterial };

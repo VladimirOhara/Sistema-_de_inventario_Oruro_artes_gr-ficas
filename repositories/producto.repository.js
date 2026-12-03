@@ -15,7 +15,6 @@ async function createProducto({ codigo, nombre, descripcion, precio_unitario, st
     `, [codigo, nombre, descripcion || '', Number(precio_unitario) || 0, Number(stock_actual) || 0, Number(stock_minimo) || 10]);
 
     const idProd = res.insertId;
-    // Registrar automáticamente en Almacén 2 si existe
     const [[alm2]] = await conn.query("SELECT id_almacen FROM almacen WHERE tipo_almacen = 'PRODUCTO_TERMINADO' LIMIT 1");
     if (alm2) {
       await conn.query(`
@@ -32,6 +31,47 @@ async function createProducto({ codigo, nombre, descripcion, precio_unitario, st
     throw err;
   } finally {
     conn.release();
+  }
+}
+
+async function updateProducto(id, data) {
+  await pool.query(`
+    UPDATE producto
+    SET codigo = COALESCE(?, codigo),
+        nombre = COALESCE(?, nombre),
+        descripcion = COALESCE(?, descripcion),
+        precio_unitario = COALESCE(?, precio_unitario),
+        stock_actual = COALESCE(?, stock_actual),
+        stock_minimo = COALESCE(?, stock_minimo)
+    WHERE id_producto = ?
+  `, [
+    data.codigo ?? null,
+    data.nombre ?? null,
+    data.descripcion ?? null,
+    data.precio_unitario !== undefined ? Number(data.precio_unitario) : null,
+    data.stock_actual !== undefined ? Number(data.stock_actual) : null,
+    data.stock_minimo !== undefined ? Number(data.stock_minimo) : null,
+    id
+  ]);
+
+  if (data.stock_actual !== undefined) {
+    await pool.query('UPDATE almacen_producto SET stock_actual = ? WHERE id_producto = ?', [Number(data.stock_actual), id]);
+  }
+  const [rows] = await pool.query('SELECT * FROM producto WHERE id_producto = ?', [id]);
+  return rows[0] || null;
+}
+
+async function deleteProducto(id) {
+  try {
+    await pool.query('DELETE FROM almacen_producto WHERE id_producto = ?', [id]);
+    const [res] = await pool.query('DELETE FROM producto WHERE id_producto = ?', [id]);
+    return { deleted: res.affectedRows > 0, soft: false };
+  } catch (err) {
+    if (err.code === 'ER_ROW_IS_REFERENCED_2') {
+      await pool.query('UPDATE producto SET estado = 0 WHERE id_producto = ?', [id]);
+      return { deleted: true, soft: true };
+    }
+    throw err;
   }
 }
 
@@ -81,10 +121,7 @@ async function createPaqueteProducto({ codigo_paquete, canti_total, cant_dejada,
     if (Array.isArray(productos)) {
       for (const item of productos) {
         if (item.id_producto && item.cantidad_prod > 0) {
-          await conn.query(`
-            INSERT INTO paquete_producto_detalle (id_paquete_prod, id_producto, cantidad_prod)
-            VALUES (?, ?, ?)
-          `, [idPaq, item.id_producto, Number(item.cantidad_prod)]);
+          await conn.query('INSERT INTO paquete_producto_detalle (id_paquete_prod, id_producto, cantidad_prod) VALUES (?, ?, ?)', [idPaq, item.id_producto, Number(item.cantidad_prod)]);
         }
       }
     }
@@ -105,24 +142,39 @@ async function createPaqueteProducto({ codigo_paquete, canti_total, cant_dejada,
   }
 }
 
-async function updateEntregaPaquete(id, { cant_dejada, fecha_entrega, estado_entrega }) {
+async function updateEntregaPaquete(id, { canti_total, cant_dejada, fecha_entrega, estado_entrega }) {
   await pool.query(`
     UPDATE paquete_producto
-    SET cant_dejada = COALESCE(?, cant_dejada),
+    SET canti_total = COALESCE(?, canti_total),
+        cant_dejada = COALESCE(?, cant_dejada),
         fecha_entrega = COALESCE(?, fecha_entrega),
         estado_entrega = COALESCE(?, estado_entrega)
     WHERE id_paquete_prod = ?
-  `, [cant_dejada, fecha_entrega, estado_entrega, id]);
+  `, [
+    canti_total !== undefined ? Number(canti_total) : null,
+    cant_dejada !== undefined ? Number(cant_dejada) : null,
+    fecha_entrega ?? null,
+    estado_entrega ?? null,
+    id
+  ]);
   const [rows] = await pool.query('SELECT * FROM paquete_producto WHERE id_paquete_prod = ?', [id]);
   return rows[0] || null;
+}
+
+async function deletePaqueteProducto(id) {
+  const [res] = await pool.query('DELETE FROM paquete_producto WHERE id_paquete_prod = ?', [id]);
+  return res.affectedRows > 0;
 }
 
 module.exports = {
   findAllProductos,
   createProducto,
+  updateProducto,
+  deleteProducto,
   getReceta,
   addMaterialReceta,
   findAllPaquetesProducto,
   createPaqueteProducto,
-  updateEntregaPaquete
+  updateEntregaPaquete,
+  deletePaqueteProducto
 };

@@ -1,10 +1,7 @@
 const almacenRepo = require('../repositories/almacen.repository');
 
 async function listar(req, res, next) {
-  try {
-    const data = await almacenRepo.findAll();
-    res.json({ ok: true, data });
-  } catch (err) { next(err); }
+  try { res.json({ ok: true, data: await almacenRepo.findAll() }); } catch (err) { next(err); }
 }
 
 async function crear(req, res, next) {
@@ -15,10 +12,7 @@ async function crear(req, res, next) {
 }
 
 async function alertas(req, res, next) {
-  try {
-    const data = await almacenRepo.getAlertasStock();
-    res.json({ ok: true, data });
-  } catch (err) { next(err); }
+  try { res.json({ ok: true, data: await almacenRepo.getAlertasStock() }); } catch (err) { next(err); }
 }
 
 async function dashboard(req, res, next) {

@@ -1,10 +1,11 @@
 USE oag_inventarios;
 
 INSERT IGNORE INTO rol (nombre_rol, descripcion) VALUES
-  ('ADMIN', 'Administrador general con acceso total al sistema y gestión de usuarios/roles'),
+  ('ADMIN', 'Administrador general: acceso total, editar y eliminar en todos los módulos'),
   ('ENCARGADO', 'Encargado de Almacenes 1 y 2, compras, facturas, proveedores y alertas de stock'),
   ('PRODUCCION', 'Personal de preprensa, prensa y postprensa: salidas de insumos e ingresos de productos'),
-  ('VENTAS', 'Área comercial: gestión de clientes, cotizaciones y entregas de paquetes de producto');
+  ('VENTAS', 'Área comercial: gestión de clientes, cotizaciones y entregas de paquetes de producto'),
+  ('CLIENTE', 'Cliente externo: acceso simple para ver catálogo, comprar productos y revisar sus entregas');
 
 INSERT IGNORE INTO almacen (nombre, tipo_almacen, ubicacion, capacidad_max) VALUES
   ('Almacén 1 - Materias Primas e Insumos', 'MATERIA_PRIMA', 'Planta Baja - Av. Núñez del Prado N.º 971', 5000),
@@ -48,12 +49,14 @@ INSERT IGNORE INTO paquete_proveedor_material (id_paquete_prov, id_material, can
 INSERT IGNORE INTO producto (codigo, nombre, descripcion, precio_unitario, stock_actual, stock_minimo) VALUES
   ('PROD-001', 'Catálogo Institucional Full Color (24 pág)', 'Impresión offset couché 150gr con engrapado', 14.50, 250, 100),
   ('PROD-002', 'Caja Plegadiza Dúplex Plastificada', 'Caja impresa con troquel y plastificado mate', 3.80, 40, 100),
-  ('PROD-003', 'Afiche Publicitario A3', 'Impresión tiro full color en couché 150gr', 2.20, 500, 150);
+  ('PROD-003', 'Afiche Publicitario A3', 'Impresión tiro full color en couché 150gr', 2.20, 500, 150),
+  ('PROD-004', 'Tarjetas Personales (Caja x 100)', 'Cartulina couché 300gr con laminado mate', 45.00, 120, 30);
 
 INSERT IGNORE INTO almacen_producto (id_almacen, id_producto, stock_actual, stock_minimo, ubicacion_estante) VALUES
   (2, 1, 250, 100, 'Rack PT-01'),
   (2, 2, 40, 100, 'Rack PT-02'),
-  (2, 3, 500, 150, 'Rack PT-03');
+  (2, 3, 500, 150, 'Rack PT-03'),
+  (2, 4, 120, 30, 'Rack PT-04');
 
 INSERT IGNORE INTO producto_material (id_producto, id_material, cantidad_requerida, unidad_medida) VALUES
   (1, 1, 0.05, 'resma'),
@@ -61,7 +64,7 @@ INSERT IGNORE INTO producto_material (id_producto, id_material, cantidad_requeri
   (2, 5, 1.00, 'pliego');
 
 INSERT IGNORE INTO cliente (nit_ci, nombre_razon_social, telefono, email, direccion) VALUES
-  ('3040506012', 'Farmacias Bolivianas S.A.', '70512345', 'compras@farmabol.bo', 'Av. 16 de Julio, La Paz'),
+  ('3040506012', 'Farmacias Bolivianas S.A.', '70512345', 'cliente@oag.bo', 'Av. 16 de Julio, La Paz'),
   ('4050607018', 'Editorial Altamira S.R.L.', '72098765', 'produccion@altamira.bo', 'Zona Sopocachi, La Paz');
 
 INSERT IGNORE INTO factura (numero_factura, codigo_autorizacion, fecha_emision, monto_total, estado, id_proveedor) VALUES

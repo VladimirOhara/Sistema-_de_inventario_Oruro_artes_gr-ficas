@@ -8,5 +8,6 @@ router.get('/roles', authorizeRoles('ADMIN', 'ENCARGADO'), ctrl.getRoles);
 router.get('/', authorizeRoles('ADMIN'), ctrl.getUsuarios);
 router.post('/', authorizeRoles('ADMIN'), ctrl.createUsuario);
 router.put('/:id', authorizeRoles('ADMIN'), ctrl.updateUsuario);
+router.delete('/:id', authorizeRoles('ADMIN'), ctrl.deleteUsuario);
 
 module.exports = router;

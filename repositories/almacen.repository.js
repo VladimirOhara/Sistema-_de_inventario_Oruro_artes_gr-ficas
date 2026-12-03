@@ -44,12 +44,14 @@ async function getResumenDashboard() {
   );
   const [[movStats]] = await pool.query('SELECT COUNT(*) AS total_movimientos FROM movimiento');
   const [[cotStats]] = await pool.query("SELECT COUNT(*) AS cotizaciones_pendientes FROM cotizacion WHERE estado = 'PENDIENTE'");
+  const [[cliStats]] = await pool.query('SELECT COUNT(*) AS total_clientes FROM cliente WHERE estado = 1');
 
   return {
     almacen1_materiales: matStats,
     almacen2_productos: prodStats,
     total_movimientos: movStats.total_movimientos,
-    cotizaciones_pendientes: cotStats.cotizaciones_pendientes
+    cotizaciones_pendientes: cotStats.cotizaciones_pendientes,
+    total_clientes: cliStats.total_clientes
   };
 }
 

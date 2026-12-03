@@ -1,9 +1,7 @@
 const materialRepo = require('../repositories/material.repository');
 
 async function listarCategorias(req, res, next) {
-  try {
-    res.json({ ok: true, data: await materialRepo.findAllCategorias() });
-  } catch (err) { next(err); }
+  try { res.json({ ok: true, data: await materialRepo.findAllCategorias() }); } catch (err) { next(err); }
 }
 
 async function crearCategoria(req, res, next) {
@@ -14,9 +12,7 @@ async function crearCategoria(req, res, next) {
 }
 
 async function listarMateriales(req, res, next) {
-  try {
-    res.json({ ok: true, data: await materialRepo.findAllMateriales() });
-  } catch (err) { next(err); }
+  try { res.json({ ok: true, data: await materialRepo.findAllMateriales() }); } catch (err) { next(err); }
 }
 
 async function crearMaterial(req, res, next) {
@@ -34,4 +30,12 @@ async function actualizarMaterial(req, res, next) {
   } catch (err) { next(err); }
 }
 
-module.exports = { listarCategorias, crearCategoria, listarMateriales, crearMaterial, actualizarMaterial };
+async function eliminarMaterial(req, res, next) {
+  try {
+    const result = await materialRepo.deleteMaterial(req.params.id);
+    if (!result.deleted) return res.status(404).json({ ok: false, message: 'Material no encontrado' });
+    res.json({ ok: true, message: result.soft ? 'Material archivado (tiene historial)' : 'Material eliminado' });
+  } catch (err) { next(err); }
+}
+
+module.exports = { listarCategorias, crearCategoria, listarMateriales, crearMaterial, actualizarMaterial, eliminarMaterial };

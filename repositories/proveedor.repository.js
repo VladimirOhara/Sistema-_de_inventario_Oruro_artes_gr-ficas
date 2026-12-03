@@ -14,6 +14,34 @@ async function createProveedor({ nit, razon_social, contacto_nombre, telefono, e
   return rows[0];
 }
 
+async function updateProveedor(id, data) {
+  await pool.query(`
+    UPDATE proveedor
+    SET nit = COALESCE(?, nit),
+        razon_social = COALESCE(?, razon_social),
+        contacto_nombre = COALESCE(?, contacto_nombre),
+        telefono = COALESCE(?, telefono),
+        email = COALESCE(?, email),
+        direccion = COALESCE(?, direccion)
+    WHERE id_proveedor = ?
+  `, [data.nit ?? null, data.razon_social ?? null, data.contacto_nombre ?? null, data.telefono ?? null, data.email ?? null, data.direccion ?? null, id]);
+  const [rows] = await pool.query('SELECT * FROM proveedor WHERE id_proveedor = ?', [id]);
+  return rows[0] || null;
+}
+
+async function deleteProveedor(id) {
+  try {
+    const [res] = await pool.query('DELETE FROM proveedor WHERE id_proveedor = ?', [id]);
+    return { deleted: res.affectedRows > 0, soft: false };
+  } catch (err) {
+    if (err.code === 'ER_ROW_IS_REFERENCED_2') {
+      await pool.query('UPDATE proveedor SET estado = 0 WHERE id_proveedor = ?', [id]);
+      return { deleted: true, soft: true };
+    }
+    throw err;
+  }
+}
+
 async function findAllPaquetes() {
   const [rows] = await pool.query(`
     SELECT pp.*,
@@ -37,28 +65,16 @@ async function createPaquete({ codigo_lote, nombre_paquete, descripcion, fecha_i
     `, [codigo_lote, nombre_paquete, descripcion || '', fecha_ingreso, fecha_vencimiento || null]);
 
     const idPaq = res.insertId;
-
     if (id_almacen) {
-      await conn.query(`
-        INSERT INTO almacen_paquete_proveedor (id_almacen, id_paquete_prov, stock_actual)
-        VALUES (?, ?, ?)
-      `, [id_almacen, idPaq, Number(stock_inicial) || 1]);
+      await conn.query('INSERT INTO almacen_paquete_proveedor (id_almacen, id_paquete_prov, stock_actual) VALUES (?, ?, ?)', [id_almacen, idPaq, Number(stock_inicial) || 1]);
     }
-
     if (id_proveedor) {
-      await conn.query(`
-        INSERT INTO proveedor_paquete (id_proveedor, id_paquete_prov, precio_referencial)
-        VALUES (?, ?, ?)
-      `, [id_proveedor, idPaq, Number(precio_referencial) || 0]);
+      await conn.query('INSERT INTO proveedor_paquete (id_proveedor, id_paquete_prov, precio_referencial) VALUES (?, ?, ?)', [id_proveedor, idPaq, Number(precio_referencial) || 0]);
     }
-
     if (Array.isArray(materiales)) {
       for (const m of materiales) {
         if (m.id_material && m.cantidad_mate > 0) {
-          await conn.query(`
-            INSERT INTO paquete_proveedor_material (id_paquete_prov, id_material, cantidad_mate)
-            VALUES (?, ?, ?)
-          `, [idPaq, m.id_material, Number(m.cantidad_mate)]);
+          await conn.query('INSERT INTO paquete_proveedor_material (id_paquete_prov, id_material, cantidad_mate) VALUES (?, ?, ?)', [idPaq, m.id_material, Number(m.cantidad_mate)]);
         }
       }
     }
@@ -124,11 +140,31 @@ async function createFactura({ numero_factura, codigo_autorizacion, fecha_emisio
   }
 }
 
+async function updateFactura(id, { estado, numero_factura }) {
+  await pool.query(`
+    UPDATE factura
+    SET estado = COALESCE(?, estado),
+        numero_factura = COALESCE(?, numero_factura)
+    WHERE id_factura = ?
+  `, [estado ?? null, numero_factura ?? null, id]);
+  const [rows] = await pool.query('SELECT * FROM factura WHERE id_factura = ?', [id]);
+  return rows[0] || null;
+}
+
+async function deleteFactura(id) {
+  const [res] = await pool.query('DELETE FROM factura WHERE id_factura = ?', [id]);
+  return res.affectedRows > 0;
+}
+
 module.exports = {
   findAllProveedores,
   createProveedor,
+  updateProveedor,
+  deleteProveedor,
   findAllPaquetes,
   createPaquete,
   findAllFacturas,
-  createFactura
+  createFactura,
+  updateFactura,
+  deleteFactura
 };

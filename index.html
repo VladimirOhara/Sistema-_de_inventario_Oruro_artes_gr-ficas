@@ -145,8 +145,50 @@ html.dark :is(.leaf.on,.ucard.on){color:#fff}
 html.dark .blueprint-grid{background-color:#0a1628;background-image:linear-gradient(to right,rgba(142,216,248,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(142,216,248,.08) 1px,transparent 1px)}
 html.dark :is(#ae-content,#p3-image-container,#p1-sub-5) img{background:#fff;padding:.5rem}
 html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff;box-shadow:0 0 0 1000px #1e293b inset}
+html.dark #tab-sistema :is(input,select,textarea),html.dark #sys-edit-modal :is(input,select,textarea){background-color:rgba(15,23,42,.92);color:#f1f5f9;border-color:rgba(148,163,184,.35)}
+html.dark #sys-edit-modal .modal-card{background-color:#0f172a;color:#f1f5f9;border-color:rgba(255,255,255,.15)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise,.reveal{opacity:1;transform:none}}
+
+/* ===== V3.0: pulido empresarial (discreto, sin cambiar la identidad OAG) ===== */
+@keyframes sysFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sys-panel:not(.hidden){animation:sysFade .28s ease both}
+#sys-toast{animation:sysFade .2s ease both;max-width:calc(100vw - 2.5rem)}
+#sys-kpis .card{border-top:3px solid #0b5da6}
+#sys-kpis .card:nth-child(2){border-top-color:#059669}
+#sys-kpis .card:nth-child(3){border-top-color:#4f46e5}
+#sys-kpis .card:nth-child(4){border-top-color:#e62e25}
+#sys-kpis .card:nth-child(5){border-top-color:#f39200}
+#tab-sistema table tbody tr{transition:background-color .15s ease}
+#tab-sistema table tbody tr:hover{background-color:rgba(11,93,166,.07)}
+#tab-sistema :is(input,select,textarea,button):focus-visible{outline:2px solid #0b5da6;outline-offset:2px}
+.tbl-toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;font-size:.72rem;font-weight:600;color:#64748b}
+.pager button{padding:.3rem .7rem;border-radius:.6rem;background:rgba(11,93,166,.12);color:#0b5da6;font-weight:700;transition:background-color .2s,color .2s}
+.pager button:hover:not(:disabled){background:#0b5da6;color:#fff}
+.pager button:disabled{opacity:.4;cursor:not-allowed}
+.btn-pdf{padding:.25rem .65rem;border-radius:.5rem;background:#0b5da6;color:#fff;font-weight:700;font-size:11px;transition:filter .2s,transform .2s}
+.btn-pdf:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn-pdf-alt{background:rgba(11,93,166,.14);color:#0b5da6}
+.btn-pdf-alt:hover{background:#0b5da6;color:#fff;filter:none}
+.btn-pdf-del{background:rgba(230,46,37,.14);color:#e62e25}
+.btn-pdf-del:hover{background:#e62e25;color:#fff;filter:none}
+.btn-pdf-up{background:#f39200;color:#fff}
+.file-input{font-size:.78rem;width:100%}
+.file-input::file-selector-button{margin-right:.7rem;padding:.35rem .8rem;border:0;border-radius:.6rem;background:#0b5da6;color:#fff;font-weight:700;cursor:pointer}
+@media (max-width:640px){
+  #tab-sistema .card{padding:1rem}
+  #sys-subnav{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.4rem}
+  #sys-subnav>button{flex:0 0 auto;white-space:nowrap}
+  #sys-form-cot,#sys-form-prod{grid-template-columns:1fr!important}
+  #sys-form-cot>*,#sys-form-prod>*{grid-column:auto!important}
+}
+html.dark .pager{color:#94a3b8}
+html.dark .pager button,html.dark .btn-pdf-alt{background:rgba(142,216,248,.14);color:#8ed8f8}
+html.dark .pager button:hover:not(:disabled),html.dark .btn-pdf-alt:hover{background:#0b5da6;color:#fff}
+html.dark #tab-sistema table tbody tr:hover{background-color:rgba(142,216,248,.08)}
+@media (prefers-reduced-motion:reduce){.sys-panel,#sys-toast{animation:none!important}}
 </style>
+<script>window.OAG_API_URL = ''; /* ej.: 'https://mi-backend.onrender.com/api' — vacío = mismo servidor */</script>
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body class="text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -654,60 +696,124 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
 </section>
 
 
-<!-- VISTA 5: SISTEMA FUNCIONAL DE INVENTARIOS (BACKEND + ROLES) -->
+<!-- VISTA 5: SISTEMA FUNCIONAL DE INVENTARIOS Y PORTAL DE CLIENTES (BACKEND + ROLES) -->
 <section id="tab-sistema" class="tab-fade hidden py-8 sm:py-10 flex-grow">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
 
-  <!-- Banner de mensajes / notificaciones -->
+  <!-- Notificación flotante -->
   <div id="sys-toast" class="hidden fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold text-white transition-all"></div>
 
-  <!-- VISTA NO AUTENTICADA: LOGIN -->
-  <div id="sys-login-view" class="max-w-md mx-auto">
-    <div class="card border-t-4 border-t-oag-orange space-y-6">
-      <div class="text-center space-y-2">
-        <span class="badge bg-oag-blue text-white uppercase tracking-wider">Acceso al Sistema · RBAC</span>
-        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900">Iniciar <span class="grad">Sesión</span></h2>
-        <p class="text-xs text-slate-500">Oruro Artes Gráficas S.R.L. · Control de Inventarios</p>
+  <!-- MODAL REUTILIZABLE DE EDICIÓN (ADMIN / PERSONAL) -->
+  <div id="sys-edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-card w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <h3 id="sys-edit-title" class="font-display font-black text-xl text-slate-900">Editar Registro</h3>
+        <button type="button" onclick="closeEditModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold hover:bg-oag-red hover:text-white transition">✕</button>
+      </div>
+      <form id="sys-edit-form" onsubmit="submitEditModal(event)" class="space-y-3 text-sm">
+        <div id="sys-edit-fields" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200">Cancelar</button>
+          <button type="submit" class="btn btn-blue !py-2 !px-5 !text-xs">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VISTA NO AUTENTICADA: ACCESO SIMPLE (LOGIN + REGISTRO DE CLIENTE) -->
+  <div id="sys-login-view" class="max-w-lg mx-auto">
+    <div class="card border-t-4 border-t-oag-orange space-y-5">
+      <div class="text-center space-y-1.5">
+        <span class="badge bg-oag-blue text-white uppercase tracking-wider">Oruro Artes Gráficas S.R.L.</span>
+        <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900">Acceso al <span class="grad">Sistema</span></h2>
+        <p class="text-xs text-slate-500">Ingresa como cliente para comprar o como personal para administrar el inventario.</p>
       </div>
 
+      <!-- Selector simple: Ingresar / Crear cuenta de cliente -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-200/70">
+        <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2 rounded-xl text-xs font-bold bg-oag-blue text-white shadow transition">Iniciar Sesión</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-2 rounded-xl text-xs font-bold text-slate-600 transition">Soy Cliente Nuevo</button>
+      </div>
+
+      <!-- Formulario de Login -->
       <form id="sys-login-form" onsubmit="handleLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Usuario o Correo</label>
-          <input id="login-user" type="text" required placeholder="Ej. admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue dark:bg-slate-800 dark:text-white dark:placeholder-slate-400">
+          <input id="login-user" type="text" required placeholder="Ej. cliente o admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña</label>
-          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue dark:bg-slate-800 dark:text-white dark:placeholder-slate-400">
+          <input id="login-pass" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm focus:outline-none focus:border-oag-blue">
         </div>
         <div id="login-error" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400 text-red-700 text-xs font-semibold"></div>
-        <button type="submit" class="btn btn-blue w-full">Ingresar al Sistema</button>
+        <button type="submit" class="btn btn-blue w-full">Ingresar</button>
       </form>
 
-      <div class="pt-4 border-t border-slate-200 space-y-2">
-        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center">Accesos rápidos de prueba por Rol</span>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="fillDemoLogin('admin','admin123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-oag-blue hover:border-oag-blue">ADMIN</button>
-          <button type="button" onclick="fillDemoLogin('encargado','encargado123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-emerald-700 hover:border-emerald-500">ENCARGADO</button>
-          <button type="button" onclick="fillDemoLogin('produccion','produccion123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-amber-700 hover:border-amber-500">PRODUCCIÓN</button>
-          <button type="button" onclick="fillDemoLogin('ventas','ventas123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-oag-red hover:border-oag-red">VENTAS</button>
+      <!-- Formulario simple de Registro de Cliente -->
+      <form id="sys-register-form" onsubmit="handleRegisterCliente(event)" class="hidden space-y-3 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nombre o Empresa *</label>
+            <input id="reg-nombre" type="text" required placeholder="Ej. Juan Pérez" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">NIT o CI *</label>
+            <input id="reg-nit" type="text" required placeholder="Ej. 8451290" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Usuario *</label>
+            <input id="reg-user" type="text" required placeholder="Ej. jperez" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Teléfono</label>
+            <input id="reg-tel" type="text" placeholder="Ej. 70512345" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Correo electrónico *</label>
+            <input id="reg-email" type="email" required placeholder="correo@ejemplo.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Contraseña *</label>
+            <input id="reg-pass" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Dirección de entrega</label>
+          <input id="reg-dir" type="text" placeholder="Ej. Zona Miraflores, La Paz" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white/90 text-slate-800">
+        </div>
+        <div id="register-error" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-400 text-red-700 text-xs font-semibold"></div>
+        <button type="submit" class="btn btn-red w-full">Crear mi cuenta y entrar a comprar</button>
+      </form>
+
+      <!-- Accesos rápidos en 1 clic -->
+      <div class="pt-4 border-t border-slate-200 space-y-3">
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center">Acceso rápido de prueba (1 clic)</span>
+        <button type="button" onclick="quickLogin('cliente','cliente123')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm shadow hover:brightness-110 transition">
+          Entrar como Cliente (Ver catálogo y comprar)
+        </button>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="quickLogin('admin','admin123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-oag-blue hover:border-oag-blue">ADMIN</button>
+          <button type="button" onclick="quickLogin('encargado','encargado123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-emerald-700 hover:border-emerald-500">ENCARGADO</button>
+          <button type="button" onclick="quickLogin('produccion','produccion123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-amber-700 hover:border-amber-500">PRODUCCIÓN</button>
+          <button type="button" onclick="quickLogin('ventas','ventas123')" class="px-3 py-2 rounded-xl bg-white/80 border border-slate-200 text-xs font-bold text-oag-red hover:border-oag-red">VENTAS</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- VISTA AUTENTICADA: PANEL OPERATIVO -->
+  <!-- VISTA AUTENTICADA: PANEL ADAPTADO AL ROL -->
   <div id="sys-app-view" class="hidden space-y-6">
 
     <!-- Cabecera de sesión -->
     <div class="card !p-5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-oag-blue to-oag-dark text-white flex items-center justify-center font-display font-black text-lg shadow" id="sys-avatar">A</div>
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-oag-blue to-oag-dark text-white flex items-center justify-center font-display font-black text-lg shadow" id="sys-avatar">U</div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h2 id="sys-user-name" class="font-display font-extrabold text-lg text-slate-900">Usuario</h2>
             <span id="sys-user-role" class="px-3 py-0.5 rounded-full bg-gradient-to-r from-oag-orange to-oag-red text-white text-[11px] font-bold shadow">ROL</span>
           </div>
-          <p id="sys-user-meta" class="text-xs text-slate-500">@usuario · Sesión activa con JWT</p>
+          <p id="sys-user-meta" class="text-xs text-slate-500">@usuario · Sesión activa</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -716,12 +822,62 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
       </div>
     </div>
 
-    <!-- Navegación interna por módulos según Rol -->
+    <!-- Navegación interna dinámica según Rol -->
     <div id="sys-subnav" class="flex flex-wrap gap-2"></div>
 
+    <!-- ================================================================ -->
+    <!-- PORTAL SIMPLE DEL CLIENTE (SOLO 2 PANTALLAS FÁCILES DE USAR)     -->
+    <!-- ================================================================ -->
+    <div id="sys-panel-tienda" class="sys-panel hidden space-y-6">
+      <div class="card !p-6 bg-gradient-to-r from-oag-blue/10 to-oag-orange/10 border-l-4 border-l-oag-blue">
+        <h3 class="font-display font-black text-2xl text-slate-900">Catálogo de Productos <span class="grad">Oruro Artes Gráficas</span></h3>
+        <p class="text-sm text-slate-600 mt-1">Elige la cantidad que necesitas y presiona <strong>Comprar ahora</strong>. Tu pedido y seguimiento de entrega se registran al instante.</p>
+      </div>
+      <div id="cli-catalogo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <div id="sys-panel-mis-compras" class="sys-panel hidden space-y-6">
+      <div class="card space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase text-oag-blue">Historial</span>
+            <h3 class="font-display font-black text-xl text-slate-900">Mis Compras y Pedidos</h3>
+          </div>
+          <button onclick="openSysPanel('tienda')" class="btn btn-blue !py-2 !px-4 !text-xs">Hacer otra compra</button>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-oag-dark text-white">
+              <tr><th class="px-4 py-3">Código</th><th class="px-4 py-3">Fecha</th><th class="px-4 py-3">Productos</th><th class="px-4 py-3">Total (Bs)</th><th class="px-4 py-3">Estado</th><th class="px-4 py-3">Documento</th></tr>
+            </thead>
+            <tbody id="cli-compras-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card space-y-4">
+        <div>
+          <span class="text-xs font-bold uppercase text-oag-orange">Seguimiento</span>
+          <h3 class="font-display font-black text-xl text-slate-900">Estado de mis Entregas</h3>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm text-left">
+            <thead class="bg-oag-dark text-white">
+              <tr><th class="px-4 py-3">Código Entrega</th><th class="px-4 py-3">Detalle</th><th class="px-4 py-3">Total</th><th class="px-4 py-3">Entregado</th><th class="px-4 py-3">Fecha Est.</th><th class="px-4 py-3">Estado</th></tr>
+            </thead>
+            <tbody id="cli-entregas-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- PANELES OPERATIVOS Y DE ADMINISTRACIÓN (CON EDITAR Y ELIMINAR)   -->
+    <!-- ================================================================ -->
+
     <!-- SUB 1: DASHBOARD & ALERTAS -->
-    <div id="sys-panel-dashboard" class="sys-panel space-y-6">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="sys-kpis"></div>
+    <div id="sys-panel-dashboard" class="sys-panel hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="sys-kpis"></div>
       <div class="card">
         <div class="flex items-center justify-between gap-2 mb-4">
           <div>
@@ -741,7 +897,36 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
       </div>
     </div>
 
-    <!-- SUB 2: MOVIMIENTOS -->
+    <!-- SUB 2: GESTIÓN DE CLIENTES (TABLA CLIENTE VISIBLE + CRUD) -->
+    <div id="sys-panel-clientes" class="sys-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div id="sys-form-cliente-wrap" class="card lg:col-span-1 space-y-4">
+          <h3 class="font-display font-black text-lg text-slate-900">Registrar Cliente</h3>
+          <form onsubmit="submitCliente(event)" class="space-y-3 text-sm">
+            <input id="cli-nit" required placeholder="NIT / CI *" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="cli-nombre" required placeholder="Nombre o Razón Social *" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="cli-tel" placeholder="Teléfono" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="cli-email" type="email" placeholder="Correo electrónico" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <input id="cli-dir" placeholder="Dirección" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <button type="submit" class="btn btn-blue w-full">Guardar Cliente</button>
+          </form>
+        </div>
+
+        <div class="card lg:col-span-2">
+          <h3 class="font-display font-black text-xl text-slate-900 mb-4">Directorio de <span class="grad">Clientes</span></h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-left">
+              <thead class="bg-oag-dark text-white">
+                <tr><th class="px-3 py-3">NIT/CI</th><th class="px-3 py-3">Nombre / Razón Social</th><th class="px-3 py-3">Teléfono</th><th class="px-3 py-3">Correo / Cuenta</th><th class="px-3 py-3">Acciones</th></tr>
+              </thead>
+              <tbody id="sys-cli-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 3: MOVIMIENTOS -->
     <div id="sys-panel-movimientos" class="sys-panel hidden space-y-6">
       <div class="card">
         <h3 class="font-display font-black text-xl text-slate-900 mb-4">Registrar <span class="grad">Movimiento</span></h3>
@@ -797,7 +982,7 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-xs sm:text-sm text-left">
             <thead class="bg-oag-dark text-white">
-              <tr><th class="px-3 py-3">Fecha</th><th class="px-3 py-3">Tipo</th><th class="px-3 py-3">Ítem</th><th class="px-3 py-3">Cant.</th><th class="px-3 py-3">Almacén</th><th class="px-3 py-3">Verificado por</th><th class="px-3 py-3">Ref.</th></tr>
+              <tr><th class="px-3 py-3">Fecha</th><th class="px-3 py-3">Tipo</th><th class="px-3 py-3">Ítem</th><th class="px-3 py-3">Cant.</th><th class="px-3 py-3">Almacén</th><th class="px-3 py-3">Usuario</th><th class="px-3 py-3">Ref.</th><th class="px-3 py-3">Acción</th></tr>
             </thead>
             <tbody id="sys-mov-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
           </table>
@@ -805,7 +990,7 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
       </div>
     </div>
 
-    <!-- SUB 3: MATERIALES Y CATEGORÍAS -->
+    <!-- SUB 4: MATERIALES Y CATEGORÍAS -->
     <div id="sys-panel-materiales" class="sys-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div id="sys-form-material-wrap" class="card lg:col-span-1 space-y-4">
@@ -836,7 +1021,7 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs sm:text-sm text-left">
               <thead class="bg-oag-dark text-white">
-                <tr><th class="px-3 py-3">Código</th><th class="px-3 py-3">Material</th><th class="px-3 py-3">Categoría</th><th class="px-3 py-3">Stock</th><th class="px-3 py-3">Mínimo</th><th class="px-3 py-3">Estado</th></tr>
+                <tr><th class="px-3 py-3">Código</th><th class="px-3 py-3">Material</th><th class="px-3 py-3">Categoría</th><th class="px-3 py-3">Stock</th><th class="px-3 py-3">Mín.</th><th class="px-3 py-3">Estado</th><th class="px-3 py-3">Acciones</th></tr>
               </thead>
               <tbody id="sys-mat-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
             </table>
@@ -845,11 +1030,11 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
       </div>
     </div>
 
-    <!-- SUB 4: PROVEEDORES, PAQUETES Y FACTURAS -->
+    <!-- SUB 5: PROVEEDORES Y FACTURAS -->
     <div id="sys-panel-proveedores" class="sys-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="card space-y-4">
-          <h3 class="font-display font-black text-lg text-slate-900">Registrar Proveedor</h3>
+          <h3 class="font-display font-black text-lg text-slate-900">Proveedores</h3>
           <form onsubmit="submitProveedor(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <input id="prov-nit" required placeholder="NIT" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
             <input id="prov-razon" required placeholder="Razón Social" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
@@ -859,14 +1044,14 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
           </form>
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs text-left">
-              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">NIT</th><th class="px-3 py-2">Razón Social</th><th class="px-3 py-2">Teléfono</th></tr></thead>
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">NIT</th><th class="px-3 py-2">Razón Social</th><th class="px-3 py-2">Teléfono</th><th class="px-3 py-2">Acciones</th></tr></thead>
               <tbody id="sys-prov-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
             </table>
           </div>
         </div>
 
         <div class="card space-y-4">
-          <h3 class="font-display font-black text-lg text-slate-900">Registrar Factura de Compra</h3>
+          <h3 class="font-display font-black text-lg text-slate-900">Facturas de Compra</h3>
           <form onsubmit="submitFactura(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <input id="fac-num" required placeholder="N.º Factura (ej. FAC-2026-200)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
             <select id="fac-prov" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
@@ -878,7 +1063,7 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
           </form>
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs text-left">
-              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">N.º</th><th class="px-3 py-2">Proveedor</th><th class="px-3 py-2">Fecha</th><th class="px-3 py-2">Total (Bs)</th><th class="px-3 py-2">Estado</th></tr></thead>
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">N.º</th><th class="px-3 py-2">Proveedor</th><th class="px-3 py-2">Total (Bs)</th><th class="px-3 py-2">Estado</th><th class="px-3 py-2">Acciones</th></tr></thead>
               <tbody id="sys-fac-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
             </table>
           </div>
@@ -886,7 +1071,7 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
       </div>
     </div>
 
-    <!-- SUB 5: PRODUCTOS, CLIENTES, COTIZACIONES Y PAQUETES -->
+    <!-- SUB 6: PRODUCTOS, COTIZACIONES Y ENTREGAS -->
     <div id="sys-panel-comercial" class="sys-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="card space-y-4">
@@ -900,14 +1085,14 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
           </form>
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs text-left">
-              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Producto</th><th class="px-3 py-2">Precio</th><th class="px-3 py-2">Stock</th></tr></thead>
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Producto</th><th class="px-3 py-2">Precio</th><th class="px-3 py-2">Stock</th><th class="px-3 py-2">Acciones</th></tr></thead>
               <tbody id="sys-prod-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
             </table>
           </div>
         </div>
 
         <div class="card space-y-4">
-          <h3 class="font-display font-black text-lg text-slate-900">Cotizaciones a Clientes</h3>
+          <h3 class="font-display font-black text-lg text-slate-900">Cotizaciones / Compras de Clientes</h3>
           <form id="sys-form-cot" onsubmit="submitCotizacion(event)" class="grid grid-cols-2 gap-2 text-sm">
             <input id="cot-codigo" required placeholder="Código (COT-2026-010)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
             <select id="cot-cliente" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></select>
@@ -915,14 +1100,25 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
             <input id="cot-cant" type="number" min="1" value="100" required placeholder="Cantidad" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
             <input id="cot-plazo" type="date" required class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
             <input id="cot-obs" placeholder="Observaciones" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">
+            <label class="col-span-2 flex flex-col gap-1 text-xs font-bold text-slate-600">Documento PDF de la cotización (opcional, máx. 10 MB)
+              <input id="cot-pdf" type="file" accept="application/pdf,.pdf" class="file-input px-3 py-2 rounded-xl border border-dashed border-slate-300 bg-white text-slate-700 font-normal">
+            </label>
             <button type="submit" class="btn btn-blue col-span-2">Generar Cotización</button>
           </form>
+          <div class="tbl-toolbar">
+            <input id="cot-buscar" type="search" oninput="cotView.q=this.value;cotView.page=1;renderCotizaciones()" placeholder="Buscar código, cliente, producto o PDF…" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs">
+            <select id="cot-filtro-estado" onchange="cotView.estado=this.value;cotView.page=1;renderCotizaciones()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs">
+              <option value="">Todos los estados</option><option>PENDIENTE</option><option>APROBADA</option><option>RECHAZADA</option><option>VENCIDA</option>
+            </select>
+          </div>
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs text-left">
-              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Cliente</th><th class="px-3 py-2">Plazo</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">Estado</th></tr></thead>
+              <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Cliente</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">Estado</th><th class="px-3 py-2">PDF</th><th class="px-3 py-2">Acciones</th></tr></thead>
               <tbody id="sys-cot-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
             </table>
           </div>
+          <div id="cot-pager" class="pager"></div>
+          <input id="cot-pdf-input" type="file" accept="application/pdf,.pdf" class="hidden" onchange="cotPdfInputChange(this)">
         </div>
       </div>
 
@@ -930,14 +1126,14 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
         <h3 class="font-display font-black text-lg text-slate-900">Paquetes de Producto y Entregas a Clientes</h3>
         <div class="overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-xs sm:text-sm text-left">
-            <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código Paquete</th><th class="px-3 py-2">Cliente</th><th class="px-3 py-2">Cant. Total</th><th class="px-3 py-2">Cant. Dejada</th><th class="px-3 py-2">Fecha Entrega</th><th class="px-3 py-2">Estado</th></tr></thead>
+            <thead class="bg-oag-dark text-white"><tr><th class="px-3 py-2">Código</th><th class="px-3 py-2">Cliente</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">Entregado</th><th class="px-3 py-2">Fecha Entrega</th><th class="px-3 py-2">Estado</th><th class="px-3 py-2">Acciones</th></tr></thead>
             <tbody id="sys-paqprod-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- SUB 6: USUARIOS Y ROLES (SOLO ADMIN) -->
+    <!-- SUB 7: USUARIOS Y ROLES (SOLO ADMIN) -->
     <div id="sys-panel-usuarios" class="sys-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="card lg:col-span-1 space-y-4">
@@ -957,7 +1153,7 @@ html.dark #sys-login-form input:-webkit-autofill{-webkit-text-fill-color:#fff;ca
           <div class="overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-xs sm:text-sm text-left">
               <thead class="bg-oag-dark text-white">
-                <tr><th class="px-3 py-3">Nombre</th><th class="px-3 py-3">Usuario</th><th class="px-3 py-3">Rol</th><th class="px-3 py-3">Estado</th><th class="px-3 py-3">Acción</th></tr>
+                <tr><th class="px-3 py-3">Nombre</th><th class="px-3 py-3">Usuario</th><th class="px-3 py-3">Rol</th><th class="px-3 py-3">Estado</th><th class="px-3 py-3">Acciones</th></tr>
               </thead>
               <tbody id="sys-usr-tbody" class="divide-y divide-slate-200 bg-white/70"></tbody>
             </table>
@@ -1380,15 +1576,39 @@ const obs=new IntersectionObserver(entries=>{
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 // =========================================================================
-// MÓDULO INTEGRADO: CONEXIÓN AL BACKEND OAG (JWT + ROLES + 13 ENTIDADES)
+// MÓDULO INTEGRADO v2.0: CLIENTES, TIENDA SIMPLE, ROLES Y CRUD ADMIN
 // =========================================================================
-const API_URL = (location.protocol === 'http:' || location.protocol === 'https:') && location.port === '3000'
-  ? '/api'
-  : 'http://localhost:3000/api';
+// V3.0: URL de la API. Prioridad: window.OAG_API_URL (frontend en otro dominio) > mismo origen (/api) > localhost.
+// Si publicas SOLO el frontend (p. ej. GitHub Pages), define arriba:  window.OAG_API_URL = 'https://TU-BACKEND.onrender.com/api'
+const API_URL = (() => {
+  const cfg = (window.OAG_API_URL || '').trim().replace(/\/+$/, '');
+  if (cfg) return cfg;
+  const web = location.protocol === 'http:' || location.protocol === 'https:';
+  const estatico = /\.github\.io$/i.test(location.hostname);
+  return web && !estatico ? '/api' : 'http://localhost:3000/api';
+})();
 
 let sysUser = null;
 let sysCurrentTab = 'dashboard';
-let sysCache = { almacenes: [], materiales: [], productos: [], clientes: [], proveedores: [], paquetesProv: [], roles: [] };
+let sysEditCtx = null;
+let sysCache = {
+  almacenes: [],
+  categorias: [],
+  materiales: [],
+  productos: [],
+  clientes: [],
+  proveedores: [],
+  paquetesProv: [],
+  facturas: [],
+  cotizaciones: [],
+  paquetesProd: [],
+  usuarios: [],
+  roles: []
+};
+
+function escHtml(v) {
+  return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
 function sysNotify(msg, isErr = false) {
   const el = document.getElementById('sys-toast');
@@ -1397,7 +1617,7 @@ function sysNotify(msg, isErr = false) {
   el.className = `fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold text-white ${isErr ? 'bg-oag-red' : 'bg-emerald-600'}`;
   el.classList.remove('hidden');
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+  window._toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
 }
 
 async function apiFetch(endpoint, options = {}) {
@@ -1417,9 +1637,79 @@ async function apiFetch(endpoint, options = {}) {
   return json;
 }
 
-function fillDemoLogin(u, p) {
+function isAdmin() {
+  return sysUser && sysUser.rol === 'ADMIN';
+}
+
+function switchAuthMode(mode) {
+  const isReg = mode === 'register';
+  document.getElementById('sys-login-form').classList.toggle('hidden', isReg);
+  document.getElementById('sys-register-form').classList.toggle('hidden', !isReg);
+  document.getElementById('auth-tab-login').className = isReg
+    ? 'py-2 rounded-xl text-xs font-bold text-slate-600 transition'
+    : 'py-2 rounded-xl text-xs font-bold bg-oag-blue text-white shadow transition';
+  document.getElementById('auth-tab-register').className = isReg
+    ? 'py-2 rounded-xl text-xs font-bold bg-oag-red text-white shadow transition'
+    : 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+}
+
+async function quickLogin(u, p) {
+  switchAuthMode('login');
   document.getElementById('login-user').value = u;
   document.getElementById('login-pass').value = p;
+  await executeLogin(u, p);
+}
+
+async function executeLogin(username, password) {
+  const errBox = document.getElementById('login-error');
+  errBox.classList.add('hidden');
+  try {
+    const res = await apiFetch('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ username, password })
+    });
+    localStorage.setItem('oag_token', res.data.token);
+    sysNotify(`Bienvenido, ${res.data.user.nombre_completo}`);
+    await initSistema();
+  } catch (err) {
+    errBox.textContent = err.message + ' (Verifica que "npm start" esté corriendo y hayas ejecutado "npm run init-db")';
+    errBox.classList.remove('hidden');
+  }
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  await executeLogin(
+    document.getElementById('login-user').value.trim(),
+    document.getElementById('login-pass').value
+  );
+}
+
+async function handleRegisterCliente(e) {
+  e.preventDefault();
+  const errBox = document.getElementById('register-error');
+  errBox.classList.add('hidden');
+  try {
+    const res = await apiFetch('/auth/register-cliente', {
+      method: 'POST',
+      body: JSON.stringify({
+        nombre_completo: document.getElementById('reg-nombre').value.trim(),
+        nit_ci: document.getElementById('reg-nit').value.trim(),
+        username: document.getElementById('reg-user').value.trim(),
+        telefono: document.getElementById('reg-tel').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        password: document.getElementById('reg-pass').value,
+        direccion: document.getElementById('reg-dir').value.trim()
+      })
+    });
+    localStorage.setItem('oag_token', res.data.token);
+    e.target.reset();
+    sysNotify('¡Cuenta creada! Ya puedes realizar tus compras.');
+    await initSistema();
+  } catch (err) {
+    errBox.textContent = err.message;
+    errBox.classList.remove('hidden');
+  }
 }
 
 async function initSistema() {
@@ -1433,7 +1723,7 @@ async function initSistema() {
     sysUser = res.data;
     renderAuthState(true);
     buildRoleNavigation();
-    openSysPanel('dashboard');
+    openSysPanel(sysUser.rol === 'CLIENTE' ? 'tienda' : 'dashboard');
   } catch (err) {
     renderAuthState(false);
   }
@@ -1450,26 +1740,6 @@ function renderAuthState(loggedIn) {
   }
 }
 
-async function handleLogin(e) {
-  e.preventDefault();
-  const errBox = document.getElementById('login-error');
-  errBox.classList.add('hidden');
-  try {
-    const username = document.getElementById('login-user').value.trim();
-    const password = document.getElementById('login-pass').value;
-    const res = await apiFetch('/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ username, password })
-    });
-    localStorage.setItem('oag_token', res.data.token);
-    sysNotify(`Bienvenido, ${res.data.user.nombre_completo}`);
-    await initSistema();
-  } catch (err) {
-    errBox.textContent = err.message + ' (Asegúrate de haber iniciado "npm start" en el backend)';
-    errBox.classList.remove('hidden');
-  }
-}
-
 function handleLogout() {
   localStorage.removeItem('oag_token');
   sysUser = null;
@@ -1479,14 +1749,20 @@ function handleLogout() {
 
 function buildRoleNavigation() {
   const role = sysUser.rol;
-  const tabs = [
-    { id: 'dashboard', label: 'Dashboard y Alertas', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
-    { id: 'movimientos', label: 'Movimientos', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
-    { id: 'materiales', label: 'Materiales (Alm. 1)', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION'] },
-    { id: 'proveedores', label: 'Proveedores y Facturas', roles: ['ADMIN', 'ENCARGADO'] },
-    { id: 'comercial', label: 'Productos y Cotizaciones', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
-    { id: 'usuarios', label: 'Usuarios y Roles', roles: ['ADMIN'] }
-  ].filter(t => t.roles.includes(role));
+  const tabs = role === 'CLIENTE'
+    ? [
+        { id: 'tienda', label: 'Catálogo y Comprar' },
+        { id: 'mis-compras', label: 'Mis Compras y Entregas' }
+      ]
+    : [
+        { id: 'dashboard', label: 'Dashboard y Alertas', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
+        { id: 'clientes', label: 'Clientes', roles: ['ADMIN', 'ENCARGADO', 'VENTAS'] },
+        { id: 'movimientos', label: 'Movimientos', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
+        { id: 'materiales', label: 'Materiales (Alm. 1)', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION'] },
+        { id: 'proveedores', label: 'Proveedores y Facturas', roles: ['ADMIN', 'ENCARGADO'] },
+        { id: 'comercial', label: 'Productos y Cotizaciones', roles: ['ADMIN', 'ENCARGADO', 'PRODUCCION', 'VENTAS'] },
+        { id: 'usuarios', label: 'Usuarios y Roles', roles: ['ADMIN'] }
+      ].filter(t => t.roles.includes(role));
 
   document.getElementById('sys-subnav').innerHTML = tabs.map(t => `
     <button id="sys-btn-${t.id}" onclick="openSysPanel('${t.id}')" class="pill-nav nav-item-inactive bg-white/70 border border-slate-200">${t.label}</button>
@@ -1510,7 +1786,10 @@ async function openSysPanel(panelId) {
 
 async function refreshCurrentSysTab() {
   try {
+    if (sysCurrentTab === 'tienda') await loadTiendaCliente();
+    if (sysCurrentTab === 'mis-compras') await loadMisComprasCliente();
     if (sysCurrentTab === 'dashboard') await loadDashboard();
+    if (sysCurrentTab === 'clientes') await loadClientes();
     if (sysCurrentTab === 'movimientos') await loadMovimientos();
     if (sysCurrentTab === 'materiales') await loadMateriales();
     if (sysCurrentTab === 'proveedores') await loadProveedores();
@@ -1521,6 +1800,189 @@ async function refreshCurrentSysTab() {
   }
 }
 
+// =========================================================================
+// PORTAL SIMPLE DEL CLIENTE (COMPRAR Y VER MIS COMPRAS)
+// =========================================================================
+async function loadTiendaCliente() {
+  const { data } = await apiFetch('/productos');
+  sysCache.productos = data;
+  const grid = document.getElementById('cli-catalogo-grid');
+
+  if (!data.length) {
+    grid.innerHTML = '<div class="card sm:col-span-2 lg:col-span-3 text-center text-slate-500">Por el momento no hay productos disponibles en el catálogo.</div>';
+    return;
+  }
+
+  grid.innerHTML = data.map(p => {
+    const agotado = Number(p.stock_actual) <= 0;
+    const precio = Number(p.precio_unitario || 0);
+    return `
+      <div class="card !p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-oag-blue/10 text-oag-blue">${escHtml(p.codigo)}</span>
+            <span class="badge ${agotado ? 'bg-red-500/15 text-oag-red' : 'bg-emerald-500/15 text-emerald-700'}">
+              ${agotado ? 'Agotado' : `Disponible: ${p.stock_actual}`}
+            </span>
+          </div>
+          <h4 class="font-display font-extrabold text-lg text-slate-900 leading-snug">${escHtml(p.nombre)}</h4>
+          <p class="text-xs text-slate-500">${escHtml(p.descripcion || 'Impresión y acabado profesional OAG.')}</p>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 space-y-3">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs text-slate-500">Precio unitario</span>
+            <span class="font-display font-black text-2xl text-oag-blue">Bs ${precio.toFixed(2)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 items-center">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-500 mb-0.5">Cantidad</label>
+              <input id="buy-qty-${p.id_producto}" type="number" min="1" max="${Math.max(1, Number(p.stock_actual))}" value="1"
+                     oninput="updateBuyTotal(${p.id_producto}, ${precio})"
+                     ${agotado ? 'disabled' : ''}
+                     class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 text-sm font-bold">
+            </div>
+            <div class="text-right">
+              <span class="block text-[11px] font-bold text-slate-500">Total a pagar</span>
+              <span id="buy-tot-${p.id_producto}" class="font-display font-extrabold text-base text-oag-orange">Bs ${precio.toFixed(2)}</span>
+            </div>
+          </div>
+          <input id="buy-obs-${p.id_producto}" type="text" placeholder="Nota opcional (ej. entrega en oficina)" ${agotado ? 'disabled' : ''}
+                 class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs">
+          <button type="button" onclick="comprarProductoCliente(${p.id_producto})" ${agotado ? 'disabled' : ''}
+                  class="btn ${agotado ? 'bg-slate-400 cursor-not-allowed' : 'btn-blue'} w-full !py-2.5">
+            ${agotado ? 'Sin stock' : 'Comprar ahora'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function updateBuyTotal(idProd, precio) {
+  const qty = Math.max(1, Number(document.getElementById('buy-qty-' + idProd)?.value || 1));
+  const el = document.getElementById('buy-tot-' + idProd);
+  if (el) el.textContent = `Bs ${(qty * precio).toFixed(2)}`;
+}
+
+async function comprarProductoCliente(idProd) {
+  const qty = Number(document.getElementById('buy-qty-' + idProd)?.value || 1);
+  const obs = (document.getElementById('buy-obs-' + idProd)?.value || '').trim();
+  if (!qty || qty <= 0) return sysNotify('Ingresa una cantidad válida', true);
+
+  try {
+    const res = await apiFetch('/clientes/comprar', {
+      method: 'POST',
+      body: JSON.stringify({ id_producto: idProd, cantidad: qty, observaciones: obs })
+    });
+    sysNotify(res.message);
+    await openSysPanel('mis-compras');
+  } catch (err) {
+    sysNotify(err.message, true);
+  }
+}
+
+async function loadMisComprasCliente() {
+  const { data } = await apiFetch('/clientes/mis-compras');
+  const cots = data.cotizaciones || [];
+  const paqs = data.paquetes || [];
+
+  document.getElementById('cli-compras-tbody').innerHTML = cots.length
+    ? cots.map(c => `
+        <tr>
+          <td class="px-4 py-2.5 font-mono font-bold">${escHtml(c.codigo_cotizacion)}</td>
+          <td class="px-4 py-2.5">${String(c.fecha_emision).slice(0,10)}</td>
+          <td class="px-4 py-2.5 font-medium">${escHtml(c.resumen_productos || c.observaciones || '-')}</td>
+          <td class="px-4 py-2.5 font-bold text-oag-blue">Bs ${Number(c.monto_total).toFixed(2)}</td>
+          <td class="px-4 py-2.5"><span class="badge ${c.estado === 'APROBADA' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-amber-500/20 text-amber-800'}">${escHtml(c.estado)}</span></td>
+          <td class="px-4 py-2.5">${c.tiene_pdf ? `<button type="button" onclick="cotPdfVer(${c.id_cotizacion})" class="btn-pdf">Ver PDF</button>` : '<span class="text-xs text-slate-400">—</span>'}</td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">Aún no realizaste compras. Ve a "Catálogo y Comprar" para hacer tu primer pedido.</td></tr>';
+
+  document.getElementById('cli-entregas-tbody').innerHTML = paqs.length
+    ? paqs.map(pq => `
+        <tr>
+          <td class="px-4 py-2.5 font-mono font-bold">${escHtml(pq.codigo_paquete)}</td>
+          <td class="px-4 py-2.5">${escHtml(pq.productos_paquete || '-')}</td>
+          <td class="px-4 py-2.5 font-semibold">${pq.canti_total}</td>
+          <td class="px-4 py-2.5 font-bold text-oag-blue">${pq.cant_dejada}</td>
+          <td class="px-4 py-2.5">${pq.fecha_entrega ? String(pq.fecha_entrega).slice(0,10) : '-'}</td>
+          <td class="px-4 py-2.5"><span class="badge ${pq.estado_entrega === 'ENTREGADO' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-oag-blue/15 text-oag-blue'}">${escHtml(pq.estado_entrega)}</span></td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">No tienes entregas programadas todavía.</td></tr>';
+}
+
+// =========================================================================
+// BOTONES DE ACCIÓN Y MODAL REUTILIZABLE DE EDICIÓN / ELIMINACIÓN
+// =========================================================================
+function actionBtns(canEdit, editFn, canDelete, deleteFn) {
+  const parts = [];
+  if (canEdit) {
+    parts.push(`<button type="button" onclick="${editFn}" class="px-2.5 py-1 rounded-lg bg-oag-blue/15 text-oag-blue font-bold text-[11px] hover:bg-oag-blue hover:text-white transition">Editar</button>`);
+  }
+  if (canDelete) {
+    parts.push(`<button type="button" onclick="${deleteFn}" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-oag-red font-bold text-[11px] hover:bg-oag-red hover:text-white transition">Eliminar</button>`);
+  }
+  return parts.length ? `<div class="flex flex-wrap gap-1.5">${parts.join('')}</div>` : '<span class="text-xs text-slate-400">—</span>';
+}
+
+function openEditModal(title, endpoint, fields, onSaved) {
+  sysEditCtx = { endpoint, fields, onSaved };
+  document.getElementById('sys-edit-title').textContent = title;
+  document.getElementById('sys-edit-fields').innerHTML = fields.map(f => {
+    const id = 'edit-f-' + f.name;
+    if (f.type === 'select') {
+      const opts = f.options.map(o => `<option value="${escHtml(o.value)}" ${String(o.value) === String(f.value) ? 'selected' : ''}>${escHtml(o.label)}</option>`).join('');
+      return `<div><label class="block text-xs font-bold text-slate-600 mb-1">${escHtml(f.label)}</label><select id="${id}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800">${opts}</select></div>`;
+    }
+    return `<div><label class="block text-xs font-bold text-slate-600 mb-1">${escHtml(f.label)}</label><input id="${id}" type="${f.type || 'text'}" ${f.step ? `step="${f.step}"` : ''} ${f.required ? 'required' : ''} value="${escHtml(f.value ?? '')}" placeholder="${escHtml(f.placeholder || '')}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-800"></div>`;
+  }).join('');
+  document.getElementById('sys-edit-modal').classList.remove('hidden');
+}
+
+function closeEditModal() {
+  document.getElementById('sys-edit-modal').classList.add('hidden');
+  sysEditCtx = null;
+}
+
+async function submitEditModal(e) {
+  e.preventDefault();
+  if (!sysEditCtx) return;
+  const payload = {};
+  for (const f of sysEditCtx.fields) {
+    const raw = document.getElementById('edit-f-' + f.name).value;
+    if (f.omitIfEmpty && !String(raw).trim()) continue;
+    if (f.type === 'number') payload[f.name] = Number(raw);
+    else if (f.asBoolean) payload[f.name] = raw === '1' || raw === 'true';
+    else payload[f.name] = raw;
+  }
+  try {
+    const res = await apiFetch(sysEditCtx.endpoint, { method: 'PUT', body: JSON.stringify(payload) });
+    const cb = sysEditCtx.onSaved;
+    closeEditModal();
+    sysNotify(res.message || 'Registro actualizado');
+    if (cb) await cb();
+  } catch (err) {
+    sysNotify(err.message, true);
+  }
+}
+
+async function confirmAndDelete(label, endpoint, onDeleted) {
+  if (!confirm(`¿Seguro que deseas eliminar ${label}?`)) return;
+  try {
+    const res = await apiFetch(endpoint, { method: 'DELETE' });
+    sysNotify(res.message || 'Registro eliminado');
+    if (onDeleted) await onDeleted();
+  } catch (err) {
+    sysNotify(err.message, true);
+  }
+}
+
+// =========================================================================
+// DASHBOARD
+// =========================================================================
 async function loadDashboard() {
   const { data } = await apiFetch('/almacenes/dashboard');
   const m = data.resumen.almacen1_materiales;
@@ -1529,24 +1991,86 @@ async function loadDashboard() {
   document.getElementById('sys-kpis').innerHTML = `
     <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALMACÉN 1 · INSUMOS</span><div class="font-display font-black text-3xl text-oag-blue mt-1">${m.total_materiales}</div><span class="text-xs text-slate-500">Unidades: ${m.unidades_materiales}</span></div>
     <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALMACÉN 2 · PRODUCTOS</span><div class="font-display font-black text-3xl text-emerald-600 mt-1">${p.total_productos}</div><span class="text-xs text-slate-500">Unidades: ${p.unidades_productos}</span></div>
-    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALERTAS DE STOCK</span><div class="font-display font-black text-3xl text-oag-red mt-1">${data.alertas.length}</div><span class="text-xs text-slate-500">Ítems bajo stock mínimo</span></div>
+    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">CLIENTES ACTIVOS</span><div class="font-display font-black text-3xl text-indigo-600 mt-1">${data.resumen.total_clientes || 0}</div><span class="text-xs text-slate-500">Registrados en BD</span></div>
+    <div class="card !p-5"><span class="text-xs font-bold text-slate-400">ALERTAS DE STOCK</span><div class="font-display font-black text-3xl text-oag-red mt-1">${data.alertas.length}</div><span class="text-xs text-slate-500">Bajo stock mínimo</span></div>
     <div class="card !p-5"><span class="text-xs font-bold text-slate-400">COTIZACIONES PEND.</span><div class="font-display font-black text-3xl text-oag-orange mt-1">${data.resumen.cotizaciones_pendientes}</div><span class="text-xs text-slate-500">Movimientos: ${data.resumen.total_movimientos}</span></div>
   `;
 
+  animarKpis();
   document.getElementById('sys-alert-count').textContent = `${data.alertas.length} alertas`;
   document.getElementById('sys-alerts-tbody').innerHTML = data.alertas.length
     ? data.alertas.map(a => `
         <tr>
-          <td class="px-4 py-2.5 font-mono font-bold">${a.codigo}</td>
-          <td class="px-4 py-2.5 font-semibold">${a.nombre}</td>
-          <td class="px-4 py-2.5 text-xs">${a.tipo}</td>
-          <td class="px-4 py-2.5 font-bold text-oag-red">${a.stock_actual} ${a.unidad_medida}</td>
-          <td class="px-4 py-2.5">${a.stock_minimo} ${a.unidad_medida}</td>
+          <td class="px-4 py-2.5 font-mono font-bold">${escHtml(a.codigo)}</td>
+          <td class="px-4 py-2.5 font-semibold">${escHtml(a.nombre)}</td>
+          <td class="px-4 py-2.5 text-xs">${escHtml(a.tipo)}</td>
+          <td class="px-4 py-2.5 font-bold text-oag-red">${a.stock_actual} ${escHtml(a.unidad_medida)}</td>
+          <td class="px-4 py-2.5">${a.stock_minimo} ${escHtml(a.unidad_medida)}</td>
         </tr>
       `).join('')
     : '<tr><td colspan="5" class="px-4 py-6 text-center text-emerald-600 font-bold">Todo el inventario se encuentra sobre el stock mínimo.</td></tr>';
 }
 
+// =========================================================================
+// CLIENTES (TABLA COMPLETA + CREAR / EDITAR / ELIMINAR)
+// =========================================================================
+async function loadClientes() {
+  const canCreateEdit = ['ADMIN', 'VENTAS'].includes(sysUser.rol);
+  document.getElementById('sys-form-cliente-wrap').classList.toggle('hidden', !canCreateEdit);
+
+  const { data } = await apiFetch('/clientes');
+  sysCache.clientes = data;
+  document.getElementById('sys-cli-tbody').innerHTML = data.length
+    ? data.map(c => `
+        <tr>
+          <td class="px-3 py-2.5 font-mono font-bold">${escHtml(c.nit_ci)}</td>
+          <td class="px-3 py-2.5 font-semibold">${escHtml(c.nombre_razon_social)}</td>
+          <td class="px-3 py-2.5">${escHtml(c.telefono || '-')}</td>
+          <td class="px-3 py-2.5 text-xs">${escHtml(c.email || '-')}${c.username ? ` <span class="badge bg-emerald-500/15 text-emerald-700">@${escHtml(c.username)}</span>` : ''}</td>
+          <td class="px-3 py-2.5">${actionBtns(canCreateEdit, `editCliente(${c.id_cliente})`, isAdmin(), `deleteCliente(${c.id_cliente})`)}</td>
+        </tr>
+      `).join('')
+    : '<tr><td colspan="5" class="px-4 py-6 text-center text-slate-400">No hay clientes registrados.</td></tr>';
+}
+
+async function submitCliente(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/clientes', {
+      method: 'POST',
+      body: JSON.stringify({
+        nit_ci: document.getElementById('cli-nit').value.trim(),
+        nombre_razon_social: document.getElementById('cli-nombre').value.trim(),
+        telefono: document.getElementById('cli-tel').value.trim(),
+        email: document.getElementById('cli-email').value.trim(),
+        direccion: document.getElementById('cli-dir').value.trim()
+      })
+    });
+    e.target.reset();
+    sysNotify('Cliente registrado correctamente');
+    await loadClientes();
+  } catch (err) { sysNotify(err.message, true); }
+}
+
+function editCliente(id) {
+  const c = sysCache.clientes.find(x => x.id_cliente === id);
+  if (!c) return;
+  openEditModal('Editar Cliente', `/clientes/${id}`, [
+    { name: 'nit_ci', label: 'NIT / CI', value: c.nit_ci, required: true },
+    { name: 'nombre_razon_social', label: 'Nombre / Razón Social', value: c.nombre_razon_social, required: true },
+    { name: 'telefono', label: 'Teléfono', value: c.telefono },
+    { name: 'email', label: 'Correo electrónico', type: 'email', value: c.email },
+    { name: 'direccion', label: 'Dirección', value: c.direccion }
+  ], loadClientes);
+}
+
+function deleteCliente(id) {
+  confirmAndDelete('este cliente', `/clientes/${id}`, loadClientes);
+}
+
+// =========================================================================
+// MOVIMIENTOS
+// =========================================================================
 function toggleMovItemSelector() {
   const tipo = document.getElementById('mov-item-tipo').value;
   document.getElementById('mov-material-wrap').classList.toggle('hidden', tipo !== 'material');
@@ -1554,33 +2078,37 @@ function toggleMovItemSelector() {
 }
 
 async function loadMovimientos() {
-  const [almRes, matRes, prodRes, movRes] = await Promise.all([
-    apiFetch('/almacenes'),
-    apiFetch('/materiales'),
-    apiFetch('/productos'),
-    apiFetch('/movimientos')
-  ]);
-  sysCache.almacenes = almRes.data;
-  sysCache.materiales = matRes.data;
-  sysCache.productos = prodRes.data;
+  const reqs = [apiFetch('/almacenes'), apiFetch('/productos'), apiFetch('/movimientos')];
+  const canMat = ['ADMIN', 'ENCARGADO', 'PRODUCCION'].includes(sysUser.rol);
+  if (canMat) reqs.push(apiFetch('/materiales'));
+  const [almRes, prodRes, movRes, matRes] = await Promise.all(reqs);
 
-  document.getElementById('mov-almacen').innerHTML = sysCache.almacenes.map(a => `<option value="${a.id_almacen}">${a.nombre}</option>`).join('');
-  document.getElementById('mov-material').innerHTML = sysCache.materiales.map(m => `<option value="${m.id_material}">${m.codigo} - ${m.nombre} (Stock: ${m.stock_actual})</option>`).join('');
-  document.getElementById('mov-producto').innerHTML = sysCache.productos.map(p => `<option value="${p.id_producto}">${p.codigo} - ${p.nombre} (Stock: ${p.stock_actual})</option>`).join('');
+  sysCache.almacenes = almRes.data;
+  sysCache.productos = prodRes.data;
+  sysCache.materiales = matRes ? matRes.data : [];
+
+  document.getElementById('mov-almacen').innerHTML = sysCache.almacenes.map(a => `<option value="${a.id_almacen}">${escHtml(a.nombre)}</option>`).join('');
+  document.getElementById('mov-material').innerHTML = sysCache.materiales.map(m => `<option value="${m.id_material}">${escHtml(m.codigo)} - ${escHtml(m.nombre)} (Stock: ${m.stock_actual})</option>`).join('');
+  document.getElementById('mov-producto').innerHTML = sysCache.productos.map(p => `<option value="${p.id_producto}">${escHtml(p.codigo)} - ${escHtml(p.nombre)} (Stock: ${p.stock_actual})</option>`).join('');
+  if (!canMat) {
+    document.getElementById('mov-item-tipo').value = 'producto';
+    toggleMovItemSelector();
+  }
 
   document.getElementById('sys-mov-tbody').innerHTML = movRes.data.length
     ? movRes.data.map(mv => `
         <tr>
           <td class="px-3 py-2 text-xs">${new Date(mv.fecha_hora).toLocaleString()}</td>
-          <td class="px-3 py-2"><span class="badge ${mv.tipo_movimiento === 'ENTRADA' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-oag-orange/20 text-oag-red'}">${mv.tipo_movimiento}</span></td>
-          <td class="px-3 py-2 font-semibold">${mv.item_nombre || '-'}</td>
+          <td class="px-3 py-2"><span class="badge ${mv.tipo_movimiento === 'ENTRADA' ? 'bg-emerald-500/15 text-emerald-700' : 'bg-oag-orange/20 text-oag-red'}">${escHtml(mv.tipo_movimiento)}</span></td>
+          <td class="px-3 py-2 font-semibold">${escHtml(mv.item_nombre || '-')}</td>
           <td class="px-3 py-2 font-bold">${mv.cantidad || 0}</td>
-          <td class="px-3 py-2 text-xs">${mv.almacen_nombre}</td>
-          <td class="px-3 py-2 text-xs">${mv.usuario_nombre} (${mv.usuario_rol})</td>
-          <td class="px-3 py-2 text-xs">${mv.referencia_doc || '-'}</td>
+          <td class="px-3 py-2 text-xs">${escHtml(mv.almacen_nombre)}</td>
+          <td class="px-3 py-2 text-xs">${escHtml(mv.usuario_nombre)} (${escHtml(mv.usuario_rol)})</td>
+          <td class="px-3 py-2 text-xs">${escHtml(mv.referencia_doc || '-')}</td>
+          <td class="px-3 py-2">${actionBtns(false, '', isAdmin(), `deleteMovimiento(${mv.id_movimiento})`)}</td>
         </tr>
       `).join('')
-    : '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Sin movimientos registrados todavía.</td></tr>';
+    : '<tr><td colspan="8" class="px-4 py-6 text-center text-slate-400">Sin movimientos registrados todavía.</td></tr>';
 }
 
 async function submitMovimiento(e) {
@@ -1601,27 +2129,36 @@ async function submitMovimiento(e) {
     toggleMovItemSelector();
     sysNotify('Movimiento registrado y stock actualizado');
     await loadMovimientos();
-  } catch (err) {
-    sysNotify(err.message, true);
-  }
+  } catch (err) { sysNotify(err.message, true); }
 }
 
+function deleteMovimiento(id) {
+  confirmAndDelete('este registro de movimiento', `/movimientos/${id}`, loadMovimientos);
+}
+
+// =========================================================================
+// MATERIALES Y CATEGORÍAS
+// =========================================================================
 async function loadMateriales() {
   const canEdit = ['ADMIN', 'ENCARGADO'].includes(sysUser.rol);
   document.getElementById('sys-form-material-wrap').classList.toggle('hidden', !canEdit);
 
   const [catRes, matRes] = await Promise.all([apiFetch('/materiales/categorias'), apiFetch('/materiales')]);
-  document.getElementById('mat-categoria').innerHTML = catRes.data.map(c => `<option value="${c.id_categoria}">${c.nombre}</option>`).join('');
+  sysCache.categorias = catRes.data;
+  sysCache.materiales = matRes.data;
+
+  document.getElementById('mat-categoria').innerHTML = catRes.data.map(c => `<option value="${c.id_categoria}">${escHtml(c.nombre)}</option>`).join('');
   document.getElementById('sys-mat-tbody').innerHTML = matRes.data.map(m => {
     const bajo = Number(m.stock_actual) <= Number(m.stock_minimo);
     return `
       <tr>
-        <td class="px-3 py-2.5 font-mono font-bold">${m.codigo}</td>
-        <td class="px-3 py-2.5 font-semibold">${m.nombre}</td>
-        <td class="px-3 py-2.5">${m.categoria_nombre}</td>
-        <td class="px-3 py-2.5 font-bold">${m.stock_actual} ${m.unidad_medida}</td>
+        <td class="px-3 py-2.5 font-mono font-bold">${escHtml(m.codigo)}</td>
+        <td class="px-3 py-2.5 font-semibold">${escHtml(m.nombre)}</td>
+        <td class="px-3 py-2.5">${escHtml(m.categoria_nombre)}</td>
+        <td class="px-3 py-2.5 font-bold">${m.stock_actual} ${escHtml(m.unidad_medida)}</td>
         <td class="px-3 py-2.5">${m.stock_minimo}</td>
         <td class="px-3 py-2.5"><span class="badge ${bajo ? 'bg-red-500/15 text-oag-red' : 'bg-emerald-500/15 text-emerald-700'}">${bajo ? 'Reponer' : 'Óptimo'}</span></td>
+        <td class="px-3 py-2.5">${actionBtns(canEdit, `editMaterial(${m.id_material})`, isAdmin(), `deleteMaterial(${m.id_material})`)}</td>
       </tr>
     `;
   }).join('');
@@ -1647,6 +2184,23 @@ async function submitMaterial(e) {
   } catch (err) { sysNotify(err.message, true); }
 }
 
+function editMaterial(id) {
+  const m = sysCache.materiales.find(x => x.id_material === id);
+  if (!m) return;
+  openEditModal('Editar Material', `/materiales/${id}`, [
+    { name: 'codigo', label: 'Código', value: m.codigo, required: true },
+    { name: 'nombre', label: 'Nombre', value: m.nombre, required: true },
+    { name: 'id_categoria', label: 'Categoría', type: 'select', value: m.id_categoria, options: sysCache.categorias.map(c => ({ value: c.id_categoria, label: c.nombre })) },
+    { name: 'unidad_medida', label: 'Unidad de medida', value: m.unidad_medida, required: true },
+    { name: 'stock_actual', label: 'Stock actual', type: 'number', step: '0.01', value: m.stock_actual, required: true },
+    { name: 'stock_minimo', label: 'Stock mínimo', type: 'number', step: '0.01', value: m.stock_minimo, required: true }
+  ], loadMateriales);
+}
+
+function deleteMaterial(id) {
+  confirmAndDelete('este material', `/materiales/${id}`, loadMateriales);
+}
+
 async function submitCategoria(e) {
   e.preventDefault();
   try {
@@ -1660,22 +2214,41 @@ async function submitCategoria(e) {
   } catch (err) { sysNotify(err.message, true); }
 }
 
+// =========================================================================
+// PROVEEDORES Y FACTURAS
+// =========================================================================
 async function loadProveedores() {
+  const canEdit = ['ADMIN', 'ENCARGADO'].includes(sysUser.rol);
   const [provRes, paqRes, facRes] = await Promise.all([
     apiFetch('/proveedores'),
     apiFetch('/proveedores/paquetes'),
     apiFetch('/proveedores/facturas')
   ]);
-  document.getElementById('fac-prov').innerHTML = provRes.data.map(p => `<option value="${p.id_proveedor}">${p.razon_social}</option>`).join('');
-  document.getElementById('fac-paq').innerHTML = paqRes.data.map(p => `<option value="${p.id_paquete_prov}">${p.codigo_lote} - ${p.nombre_paquete}</option>`).join('');
+  sysCache.proveedores = provRes.data;
+  sysCache.paquetesProv = paqRes.data;
+  sysCache.facturas = facRes.data;
+
+  document.getElementById('fac-prov').innerHTML = provRes.data.map(p => `<option value="${p.id_proveedor}">${escHtml(p.razon_social)}</option>`).join('');
+  document.getElementById('fac-paq').innerHTML = paqRes.data.map(p => `<option value="${p.id_paquete_prov}">${escHtml(p.codigo_lote)} - ${escHtml(p.nombre_paquete)}</option>`).join('');
   document.getElementById('fac-fecha').value = new Date().toISOString().slice(0, 10);
 
   document.getElementById('sys-prov-tbody').innerHTML = provRes.data.map(p => `
-    <tr><td class="px-3 py-2 font-mono">${p.nit}</td><td class="px-3 py-2 font-semibold">${p.razon_social}</td><td class="px-3 py-2">${p.telefono || '-'}</td></tr>
+    <tr>
+      <td class="px-3 py-2 font-mono">${escHtml(p.nit)}</td>
+      <td class="px-3 py-2 font-semibold">${escHtml(p.razon_social)}</td>
+      <td class="px-3 py-2">${escHtml(p.telefono || '-')}</td>
+      <td class="px-3 py-2">${actionBtns(canEdit, `editProveedor(${p.id_proveedor})`, isAdmin(), `deleteProveedor(${p.id_proveedor})`)}</td>
+    </tr>
   `).join('');
 
   document.getElementById('sys-fac-tbody').innerHTML = facRes.data.map(f => `
-    <tr><td class="px-3 py-2 font-mono font-bold">${f.numero_factura}</td><td class="px-3 py-2">${f.proveedor_nombre}</td><td class="px-3 py-2">${String(f.fecha_emision).slice(0,10)}</td><td class="px-3 py-2 font-bold">Bs ${f.monto_total}</td><td class="px-3 py-2"><span class="badge bg-oag-blue/15 text-oag-blue">${f.estado}</span></td></tr>
+    <tr>
+      <td class="px-3 py-2 font-mono font-bold">${escHtml(f.numero_factura)}</td>
+      <td class="px-3 py-2">${escHtml(f.proveedor_nombre)}</td>
+      <td class="px-3 py-2 font-bold">Bs ${f.monto_total}</td>
+      <td class="px-3 py-2"><span class="badge bg-oag-blue/15 text-oag-blue">${escHtml(f.estado)}</span></td>
+      <td class="px-3 py-2">${actionBtns(canEdit, `editFactura(${f.id_factura})`, isAdmin(), `deleteFactura(${f.id_factura})`)}</td>
+    </tr>
   `).join('');
 }
 
@@ -1695,6 +2268,23 @@ async function submitProveedor(e) {
     sysNotify('Proveedor registrado');
     await loadProveedores();
   } catch (err) { sysNotify(err.message, true); }
+}
+
+function editProveedor(id) {
+  const p = sysCache.proveedores.find(x => x.id_proveedor === id);
+  if (!p) return;
+  openEditModal('Editar Proveedor', `/proveedores/${id}`, [
+    { name: 'nit', label: 'NIT', value: p.nit, required: true },
+    { name: 'razon_social', label: 'Razón Social', value: p.razon_social, required: true },
+    { name: 'contacto_nombre', label: 'Contacto', value: p.contacto_nombre },
+    { name: 'telefono', label: 'Teléfono', value: p.telefono },
+    { name: 'email', label: 'Correo', value: p.email },
+    { name: 'direccion', label: 'Dirección', value: p.direccion }
+  ], loadProveedores);
+}
+
+function deleteProveedor(id) {
+  confirmAndDelete('este proveedor', `/proveedores/${id}`, loadProveedores);
 }
 
 async function submitFactura(e) {
@@ -1719,46 +2309,71 @@ async function submitFactura(e) {
   } catch (err) { sysNotify(err.message, true); }
 }
 
+function editFactura(id) {
+  const f = sysCache.facturas.find(x => x.id_factura === id);
+  if (!f) return;
+  openEditModal('Editar Factura', `/proveedores/facturas/${id}`, [
+    { name: 'numero_factura', label: 'Número de Factura', value: f.numero_factura, required: true },
+    { name: 'estado', label: 'Estado', type: 'select', value: f.estado, options: [
+      { value: 'EMITIDA', label: 'EMITIDA' },
+      { value: 'PAGADA', label: 'PAGADA' },
+      { value: 'ANULADA', label: 'ANULADA' }
+    ]}
+  ], loadProveedores);
+}
+
+function deleteFactura(id) {
+  confirmAndDelete('esta factura', `/proveedores/facturas/${id}`, loadProveedores);
+}
+
+// =========================================================================
+// PRODUCTOS, COTIZACIONES Y PAQUETES DE ENTREGA
+// =========================================================================
 async function loadComercial() {
   const canProd = ['ADMIN', 'ENCARGADO', 'PRODUCCION'].includes(sysUser.rol);
   const canVentas = ['ADMIN', 'VENTAS'].includes(sysUser.rol);
+  const canEntrega = ['ADMIN', 'ENCARGADO', 'VENTAS'].includes(sysUser.rol);
+
   document.getElementById('sys-form-prod').classList.toggle('hidden', !canProd);
   document.getElementById('sys-form-cot').classList.toggle('hidden', !canVentas);
 
   const prodRes = await apiFetch('/productos');
   sysCache.productos = prodRes.data;
   document.getElementById('sys-prod-tbody').innerHTML = prodRes.data.map(p => `
-    <tr><td class="px-3 py-2 font-mono font-bold">${p.codigo}</td><td class="px-3 py-2 font-semibold">${p.nombre}</td><td class="px-3 py-2">Bs ${p.precio_unitario}</td><td class="px-3 py-2 font-bold">${p.stock_actual}</td></tr>
+    <tr>
+      <td class="px-3 py-2 font-mono font-bold">${escHtml(p.codigo)}</td>
+      <td class="px-3 py-2 font-semibold">${escHtml(p.nombre)}</td>
+      <td class="px-3 py-2">Bs ${Number(p.precio_unitario).toFixed(2)}</td>
+      <td class="px-3 py-2 font-bold">${p.stock_actual}</td>
+      <td class="px-3 py-2">${actionBtns(canProd, `editProducto(${p.id_producto})`, isAdmin(), `deleteProducto(${p.id_producto})`)}</td>
+    </tr>
   `).join('');
 
-  if (['ADMIN', 'ENCARGADO', 'VENTAS'].includes(sysUser.rol)) {
+  if (canEntrega) {
     const [cliRes, cotRes, paqRes] = await Promise.all([
       apiFetch('/clientes'),
       apiFetch('/clientes/cotizaciones'),
       apiFetch('/productos/paquetes/lista')
     ]);
-    document.getElementById('cot-cliente').innerHTML = cliRes.data.map(c => `<option value="${c.id_cliente}">${c.nombre_razon_social}</option>`).join('');
-    document.getElementById('cot-producto').innerHTML = prodRes.data.map(p => `<option value="${p.id_producto}" data-precio="${p.precio_unitario}">${p.nombre} (Bs ${p.precio_unitario})</option>`).join('');
+    sysCache.clientes = cliRes.data;
+    sysCache.cotizaciones = cotRes.data;
+    sysCache.paquetesProd = paqRes.data;
+
+    document.getElementById('cot-cliente').innerHTML = cliRes.data.map(c => `<option value="${c.id_cliente}">${escHtml(c.nombre_razon_social)}</option>`).join('');
+    document.getElementById('cot-producto').innerHTML = prodRes.data.map(p => `<option value="${p.id_producto}" data-precio="${p.precio_unitario}">${escHtml(p.nombre)} (Bs ${p.precio_unitario})</option>`).join('');
     document.getElementById('cot-plazo').value = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
 
-    document.getElementById('sys-cot-tbody').innerHTML = cotRes.data.map(c => `
-      <tr>
-        <td class="px-3 py-2 font-mono font-bold">${c.codigo_cotizacion}</td>
-        <td class="px-3 py-2">${c.cliente_nombre}</td>
-        <td class="px-3 py-2">${String(c.fecha_plazo).slice(0,10)}</td>
-        <td class="px-3 py-2 font-bold">Bs ${c.monto_total}</td>
-        <td class="px-3 py-2"><span class="badge bg-amber-500/20 text-amber-800">${c.estado}</span></td>
-      </tr>
-    `).join('');
+    renderCotizaciones();
 
     document.getElementById('sys-paqprod-tbody').innerHTML = paqRes.data.map(pq => `
       <tr>
-        <td class="px-3 py-2 font-mono font-bold">${pq.codigo_paquete}</td>
-        <td class="px-3 py-2">${pq.cliente_nombre}</td>
+        <td class="px-3 py-2 font-mono font-bold">${escHtml(pq.codigo_paquete)}</td>
+        <td class="px-3 py-2">${escHtml(pq.cliente_nombre)}</td>
         <td class="px-3 py-2">${pq.canti_total}</td>
         <td class="px-3 py-2 font-bold text-oag-blue">${pq.cant_dejada}</td>
         <td class="px-3 py-2">${pq.fecha_entrega ? String(pq.fecha_entrega).slice(0,10) : '-'}</td>
-        <td class="px-3 py-2"><span class="badge bg-oag-blue/15 text-oag-blue">${pq.estado_entrega}</span></td>
+        <td class="px-3 py-2"><span class="badge bg-oag-blue/15 text-oag-blue">${escHtml(pq.estado_entrega)}</span></td>
+        <td class="px-3 py-2">${actionBtns(canEntrega, `editPaqueteEntrega(${pq.id_paquete_prod})`, isAdmin(), `deletePaqueteEntrega(${pq.id_paquete_prod})`)}</td>
       </tr>
     `).join('');
   }
@@ -1782,12 +2397,31 @@ async function submitProducto(e) {
   } catch (err) { sysNotify(err.message, true); }
 }
 
+function editProducto(id) {
+  const p = sysCache.productos.find(x => x.id_producto === id);
+  if (!p) return;
+  openEditModal('Editar Producto', `/productos/${id}`, [
+    { name: 'codigo', label: 'Código', value: p.codigo, required: true },
+    { name: 'nombre', label: 'Nombre del Producto', value: p.nombre, required: true },
+    { name: 'descripcion', label: 'Descripción', value: p.descripcion },
+    { name: 'precio_unitario', label: 'Precio Unitario (Bs)', type: 'number', step: '0.01', value: p.precio_unitario, required: true },
+    { name: 'stock_actual', label: 'Stock Actual', type: 'number', value: p.stock_actual, required: true },
+    { name: 'stock_minimo', label: 'Stock Mínimo', type: 'number', value: p.stock_minimo, required: true }
+  ], loadComercial);
+}
+
+function deleteProducto(id) {
+  confirmAndDelete('este producto', `/productos/${id}`, loadComercial);
+}
+
 async function submitCotizacion(e) {
   e.preventDefault();
   const sel = document.getElementById('cot-producto');
   const precio = Number(sel.options[sel.selectedIndex]?.getAttribute('data-precio') || 0);
+  const pdfFile = document.getElementById('cot-pdf')?.files?.[0] || null;
   try {
-    await apiFetch('/clientes/cotizaciones', {
+    if (pdfFile) cotPdfValidar(pdfFile);
+    const creada = await apiFetch('/clientes/cotizaciones', {
       method: 'POST',
       body: JSON.stringify({
         codigo_cotizacion: document.getElementById('cot-codigo').value.trim(),
@@ -1803,27 +2437,199 @@ async function submitCotizacion(e) {
       })
     });
     e.target.reset();
-    sysNotify('Cotización registrada');
+    if (pdfFile) {
+      try { await cotPdfSubirArchivo(creada.data.id_cotizacion, pdfFile); sysNotify('Cotización registrada con su PDF'); }
+      catch (errPdf) { sysNotify('Cotización creada, pero el PDF falló: ' + errPdf.message, true); }
+    } else sysNotify('Cotización registrada');
     await loadComercial();
   } catch (err) { sysNotify(err.message, true); }
 }
 
+// ===== V3.0 · COTIZACIONES: búsqueda, filtros, paginación y archivos PDF =====
+const COT_PAGE_SIZE = 8;
+const COT_MAX_MB = 10;
+const cotView = { q: '', estado: '', page: 1 };
+let cotPdfTarget = null;
+
+function estadoBadge(e) {
+  const m = { APROBADA: 'bg-emerald-500/15 text-emerald-700', PENDIENTE: 'bg-amber-500/20 text-amber-800', RECHAZADA: 'bg-red-500/15 text-oag-red', VENCIDA: 'bg-slate-400/25 text-slate-600' };
+  return `<span class="badge ${m[e] || m.PENDIENTE}">${escHtml(e)}</span>`;
+}
+function fmtBytes(n) { n = Number(n) || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+
+function cotPdfCell(c, canVentas) {
+  if (c.tiene_pdf) {
+    return `<div class="flex flex-wrap items-center gap-1.5" title="${escHtml(c.pdf_nombre || '')} · ${fmtBytes(c.pdf_tamano)}">
+      <button type="button" onclick="cotPdfVer(${c.id_cotizacion})" class="btn-pdf">Ver</button>
+      <button type="button" onclick="cotPdfDescargar(${c.id_cotizacion})" class="btn-pdf btn-pdf-alt">Descargar</button>
+      ${canVentas ? `<button type="button" onclick="cotPdfElegir(${c.id_cotizacion})" class="btn-pdf btn-pdf-alt">Reemplazar</button>
+      <button type="button" onclick="cotPdfQuitar(${c.id_cotizacion})" class="btn-pdf btn-pdf-del">Quitar</button>` : ''}</div>`;
+  }
+  return canVentas ? `<button type="button" onclick="cotPdfElegir(${c.id_cotizacion})" class="btn-pdf btn-pdf-up">Subir PDF</button>` : '<span class="text-slate-400">Sin PDF</span>';
+}
+
+function renderCotizaciones() {
+  const canVentas = sysUser && ['ADMIN', 'VENTAS'].includes(sysUser.rol);
+  const q = cotView.q.trim().toLowerCase();
+  const rows = sysCache.cotizaciones.filter(c =>
+    (!cotView.estado || c.estado === cotView.estado) &&
+    (!q || [c.codigo_cotizacion, c.cliente_nombre, c.resumen_productos, c.pdf_nombre].join(' ').toLowerCase().includes(q)));
+  const pages = Math.max(1, Math.ceil(rows.length / COT_PAGE_SIZE));
+  if (cotView.page > pages) cotView.page = pages;
+  const slice = rows.slice((cotView.page - 1) * COT_PAGE_SIZE, cotView.page * COT_PAGE_SIZE);
+
+  document.getElementById('sys-cot-tbody').innerHTML = slice.length ? slice.map(c => `
+    <tr>
+      <td class="px-3 py-2 font-mono font-bold">${escHtml(c.codigo_cotizacion)}</td>
+      <td class="px-3 py-2">${escHtml(c.cliente_nombre)}</td>
+      <td class="px-3 py-2 font-bold whitespace-nowrap">Bs ${Number(c.monto_total).toFixed(2)}</td>
+      <td class="px-3 py-2">${estadoBadge(c.estado)}</td>
+      <td class="px-3 py-2">${cotPdfCell(c, canVentas)}</td>
+      <td class="px-3 py-2">${actionBtns(canVentas, `editCotizacion(${c.id_cotizacion})`, isAdmin(), `deleteCotizacion(${c.id_cotizacion})`)}</td>
+    </tr>`).join('')
+    : '<tr><td colspan="6" class="px-3 py-6 text-center text-slate-400">No hay cotizaciones que coincidan con la búsqueda.</td></tr>';
+
+  document.getElementById('cot-pager').innerHTML = `
+    <span>${rows.length} cotización(es)</span>
+    <div class="flex items-center gap-2">
+      <button type="button" ${cotView.page <= 1 ? 'disabled' : ''} onclick="cotView.page--;renderCotizaciones()">‹ Anterior</button>
+      <span>Página ${cotView.page} de ${pages}</span>
+      <button type="button" ${cotView.page >= pages ? 'disabled' : ''} onclick="cotView.page++;renderCotizaciones()">Siguiente ›</button>
+    </div>`;
+}
+
+function cotPdfValidar(file) {
+  if (!/\.pdf$/i.test(file.name)) throw new Error('Solo se permiten archivos PDF (.pdf)');
+  if (file.type && file.type !== 'application/pdf') throw new Error('El archivo seleccionado no es un PDF');
+  if (file.size === 0) throw new Error('El archivo está vacío');
+  if (file.size > COT_MAX_MB * 1024 * 1024) throw new Error(`El PDF supera el máximo de ${COT_MAX_MB} MB (${fmtBytes(file.size)})`);
+}
+async function cotPdfSubirArchivo(id, file) {
+  cotPdfValidar(file);
+  return apiFetch(`/clientes/cotizaciones/${id}/pdf`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/pdf', 'X-File-Name': encodeURIComponent(file.name) },
+    body: file
+  });
+}
+function cotPdfElegir(id) {
+  cotPdfTarget = id;
+  const input = document.getElementById('cot-pdf-input');
+  input.value = '';
+  input.click();
+}
+async function cotPdfInputChange(input) {
+  const file = input.files && input.files[0];
+  if (!file || !cotPdfTarget) return;
+  try {
+    sysNotify('Subiendo PDF…');
+    const res = await cotPdfSubirArchivo(cotPdfTarget, file);
+    sysNotify(res.message || 'PDF guardado');
+    await loadComercial();
+  } catch (err) { sysNotify(err.message, true); }
+  input.value = '';
+}
+async function cotPdfObtener(id, descargar) {
+  const token = localStorage.getItem('oag_token');
+  const res = await fetch(`${API_URL}/clientes/cotizaciones/${id}/pdf${descargar ? '?descargar=1' : ''}`, { headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) {
+    const j = await res.json().catch(() => ({}));
+    throw new Error(j.message || 'No se pudo obtener el PDF');
+  }
+  const cd = res.headers.get('Content-Disposition') || '';
+  const m = /filename\*=UTF-8''([^;]+)/i.exec(cd);
+  let nombre = `cotizacion-${id}.pdf`;
+  try { if (m) nombre = decodeURIComponent(m[1]); } catch { /* nombre por defecto */ }
+  return { blob: new Blob([await res.blob()], { type: 'application/pdf' }), nombre };
+}
+async function cotPdfVer(id) {
+  const w = window.open('', '_blank'); // se abre antes del fetch para evitar el bloqueador de ventanas
+  try {
+    const { blob } = await cotPdfObtener(id, false);
+    const url = URL.createObjectURL(blob);
+    if (w) w.location.href = url; else window.open(url, '_blank');
+    setTimeout(() => URL.revokeObjectURL(url), 5 * 60 * 1000);
+  } catch (err) { if (w) w.close(); sysNotify(err.message, true); }
+}
+async function cotPdfDescargar(id) {
+  try {
+    const { blob, nombre } = await cotPdfObtener(id, true);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  } catch (err) { sysNotify(err.message, true); }
+}
+function cotPdfQuitar(id) {
+  confirmAndDelete('el PDF adjunto de esta cotización', `/clientes/cotizaciones/${id}/pdf`, loadComercial);
+}
+
+// Cifras del dashboard con conteo suave (discreto; respeta prefers-reduced-motion).
+function animarKpis() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('#sys-kpis .font-display').forEach(el => {
+    const fin = Number(el.textContent);
+    if (!Number.isFinite(fin) || fin <= 0) return;
+    const t0 = performance.now();
+    const paso = (t) => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(paso); };
+    requestAnimationFrame(paso);
+  });
+}
+
+function editCotizacion(id) {
+  const c = sysCache.cotizaciones.find(x => x.id_cotizacion === id);
+  if (!c) return;
+  openEditModal('Editar Cotización / Compra', `/clientes/cotizaciones/${id}`, [
+    { name: 'estado', label: 'Estado', type: 'select', value: c.estado, options: [
+      { value: 'PENDIENTE', label: 'PENDIENTE' },
+      { value: 'APROBADA', label: 'APROBADA' },
+      { value: 'RECHAZADA', label: 'RECHAZADA' },
+      { value: 'VENCIDA', label: 'VENCIDA' }
+    ]},
+    { name: 'fecha_plazo', label: 'Fecha Plazo', type: 'date', value: String(c.fecha_plazo || '').slice(0,10) },
+    { name: 'observaciones', label: 'Observaciones', value: c.observaciones }
+  ], loadComercial);
+}
+
+function deleteCotizacion(id) {
+  confirmAndDelete('esta cotización/compra', `/clientes/cotizaciones/${id}`, loadComercial);
+}
+
+function editPaqueteEntrega(id) {
+  const pq = sysCache.paquetesProd.find(x => x.id_paquete_prod === id);
+  if (!pq) return;
+  openEditModal('Editar Entrega de Paquete', `/productos/paquetes/${id}`, [
+    { name: 'canti_total', label: 'Cantidad Total', type: 'number', value: pq.canti_total, required: true },
+    { name: 'cant_dejada', label: 'Cantidad Entregada (Dejada)', type: 'number', value: pq.cant_dejada, required: true },
+    { name: 'fecha_entrega', label: 'Fecha Entrega', type: 'date', value: pq.fecha_entrega ? String(pq.fecha_entrega).slice(0,10) : '' },
+    { name: 'estado_entrega', label: 'Estado de Entrega', type: 'select', value: pq.estado_entrega, options: [
+      { value: 'PENDIENTE', label: 'PENDIENTE' },
+      { value: 'PARCIAL', label: 'PARCIAL' },
+      { value: 'ENTREGADO', label: 'ENTREGADO' }
+    ]}
+  ], loadComercial);
+}
+
+function deletePaqueteEntrega(id) {
+  confirmAndDelete('este paquete de entrega', `/productos/paquetes/${id}`, loadComercial);
+}
+
+// =========================================================================
+// USUARIOS Y ROLES (SOLO ADMIN — CREAR, EDITAR Y ELIMINAR)
+// =========================================================================
 async function loadUsuarios() {
   const [rolesRes, usrRes] = await Promise.all([apiFetch('/usuarios/roles'), apiFetch('/usuarios')]);
   sysCache.roles = rolesRes.data;
-  document.getElementById('usr-rol').innerHTML = rolesRes.data.map(r => `<option value="${r.id_rol}">${r.nombre_rol}</option>`).join('');
+  sysCache.usuarios = usrRes.data;
+  document.getElementById('usr-rol').innerHTML = rolesRes.data.map(r => `<option value="${r.id_rol}">${escHtml(r.nombre_rol)}</option>`).join('');
 
   document.getElementById('sys-usr-tbody').innerHTML = usrRes.data.map(u => `
     <tr>
-      <td class="px-3 py-2.5 font-semibold">${u.nombre_completo}</td>
-      <td class="px-3 py-2.5 font-mono text-xs">${u.username}</td>
-      <td class="px-3 py-2.5"><span class="badge bg-oag-blue/15 text-oag-blue">${u.rol}</span></td>
+      <td class="px-3 py-2.5 font-semibold">${escHtml(u.nombre_completo)}</td>
+      <td class="px-3 py-2.5 font-mono text-xs">${escHtml(u.username)}</td>
+      <td class="px-3 py-2.5"><span class="badge bg-oag-blue/15 text-oag-blue">${escHtml(u.rol)}</span></td>
       <td class="px-3 py-2.5"><span class="badge ${u.estado ? 'bg-emerald-500/15 text-emerald-700' : 'bg-red-500/15 text-oag-red'}">${u.estado ? 'Activo' : 'Inactivo'}</span></td>
-      <td class="px-3 py-2.5">
-        <button onclick="toggleUsuarioEstado(${u.id_usuario}, ${u.estado ? 0 : 1})" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-bold hover:border-oag-blue">
-          ${u.estado ? 'Desactivar' : 'Activar'}
-        </button>
-      </td>
+      <td class="px-3 py-2.5">${actionBtns(true, `editUsuario(${u.id_usuario})`, u.id_usuario !== sysUser.id_usuario, `deleteUsuario(${u.id_usuario})`)}</td>
     </tr>
   `).join('');
 }
@@ -1847,15 +2653,24 @@ async function submitUsuario(e) {
   } catch (err) { sysNotify(err.message, true); }
 }
 
-async function toggleUsuarioEstado(id, nuevoEstado) {
-  try {
-    await apiFetch(`/usuarios/${id}`, {
-      method: 'PUT',
-      body: JSON.stringify({ estado: Boolean(nuevoEstado) })
-    });
-    sysNotify('Estado del usuario actualizado');
-    await loadUsuarios();
-  } catch (err) { sysNotify(err.message, true); }
+function editUsuario(id) {
+  const u = sysCache.usuarios.find(x => x.id_usuario === id);
+  if (!u) return;
+  openEditModal('Editar Usuario', `/usuarios/${id}`, [
+    { name: 'nombre_completo', label: 'Nombre completo', value: u.nombre_completo, required: true },
+    { name: 'email', label: 'Correo electrónico', type: 'email', value: u.email, required: true },
+    { name: 'telefono', label: 'Teléfono', value: u.telefono },
+    { name: 'id_rol', label: 'Rol', type: 'select', value: u.id_rol, options: sysCache.roles.map(r => ({ value: r.id_rol, label: r.nombre_rol })) },
+    { name: 'estado', label: 'Estado de cuenta', type: 'select', value: u.estado ? '1' : '0', asBoolean: true, options: [
+      { value: '1', label: 'Activo' },
+      { value: '0', label: 'Inactivo' }
+    ]},
+    { name: 'password', label: 'Nueva contraseña (opcional)', type: 'password', value: '', placeholder: 'Dejar vacío para no cambiar', omitIfEmpty: true }
+  ], loadUsuarios);
+}
+
+function deleteUsuario(id) {
+  confirmAndDelete('este usuario', `/usuarios/${id}`, loadUsuarios);
 }
 
 (function(){

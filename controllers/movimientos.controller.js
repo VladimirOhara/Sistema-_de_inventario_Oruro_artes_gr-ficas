@@ -2,8 +2,7 @@ const movService = require('../services/movimiento.service');
 
 async function listar(req, res, next) {
   try {
-    const data = await movService.listarMovimientos(req.query.limit || 50);
-    res.json({ ok: true, data });
+    res.json({ ok: true, data: await movService.listarMovimientos(req.query.limit || 50) });
   } catch (err) { next(err); }
 }
 
@@ -14,4 +13,11 @@ async function crear(req, res, next) {
   } catch (err) { next(err); }
 }
 
-module.exports = { listar, crear };
+async function eliminar(req, res, next) {
+  try {
+    await movService.eliminarMovimiento(req.params.id);
+    res.json({ ok: true, message: 'Movimiento eliminado' });
+  } catch (err) { next(err); }
+}
+
+module.exports = { listar, crear, eliminar };

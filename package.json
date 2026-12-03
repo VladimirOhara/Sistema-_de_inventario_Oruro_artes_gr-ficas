@@ -1,7 +1,7 @@
 {
-  "name": "oag-inventarios-backend",
-  "version": "1.0.0",
-  "description": "Backend y portal web del Sistema de Control de Inventarios - Oruro Artes Gráficas S.R.L.",
+  "name": "oag-inventarios",
+  "version": "3.0.0",
+  "description": "Sistema de Control de Inventarios y Portal de Clientes - Oruro Artes Gráficas S.R.L.",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
@@ -18,5 +18,9 @@
   },
   "devDependencies": {
     "nodemon": "^3.1.4"
-  }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
 }

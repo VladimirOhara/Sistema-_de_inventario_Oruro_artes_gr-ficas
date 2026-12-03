@@ -7,10 +7,12 @@ const pool = mysql.createPool({
   user: env.db.user,
   password: env.db.password,
   database: env.db.database,
+  ssl: env.db.ssl,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: env.db.connectionLimit,
   queueLimit: 0,
-  decimalNumbers: true
+  decimalNumbers: true,
+  dateStrings: ['DATE']
 });
 
 module.exports = pool;

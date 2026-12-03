@@ -4,9 +4,7 @@ CREATE DATABASE IF NOT EXISTS oag_inventarios
 
 USE oag_inventarios;
 
--- ============================================================
--- 1. MÓDULO DE SEGURIDAD (Rol, Usuario)
--- ============================================================
+-- 1. SEGURIDAD (Rol, Usuario)
 CREATE TABLE IF NOT EXISTS rol (
   id_rol INT AUTO_INCREMENT PRIMARY KEY,
   nombre_rol VARCHAR(30) NOT NULL UNIQUE,
@@ -27,9 +25,7 @@ CREATE TABLE IF NOT EXISTS usuario (
   CONSTRAINT fk_usuario_rol FOREIGN KEY (id_rol) REFERENCES rol(id_rol)
 );
 
--- ============================================================
--- 2. MÓDULO DE ALMACENES, CATEGORÍAS Y MATERIALES
--- ============================================================
+-- 2. ALMACENES, CATEGORÍAS Y MATERIALES
 CREATE TABLE IF NOT EXISTS almacen (
   id_almacen INT AUTO_INCREMENT PRIMARY KEY,
   nombre VARCHAR(100) NOT NULL UNIQUE,
@@ -58,9 +54,7 @@ CREATE TABLE IF NOT EXISTS material (
   CONSTRAINT fk_material_categoria FOREIGN KEY (id_categoria) REFERENCES categoria(id_categoria)
 );
 
--- ============================================================
--- 3. MÓDULO DE PROVEEDORES, PAQUETES Y FACTURAS
--- ============================================================
+-- 3. PROVEEDORES, PAQUETES Y FACTURAS
 CREATE TABLE IF NOT EXISTS proveedor (
   id_proveedor INT AUTO_INCREMENT PRIMARY KEY,
   nit VARCHAR(30) NOT NULL UNIQUE,
@@ -93,9 +87,7 @@ CREATE TABLE IF NOT EXISTS factura (
   CONSTRAINT fk_factura_proveedor FOREIGN KEY (id_proveedor) REFERENCES proveedor(id_proveedor)
 );
 
--- ============================================================
--- 4. MÓDULO DE PRODUCCIÓN, CLIENTES, EMPAQUETADO Y COTIZACIONES
--- ============================================================
+-- 4. PRODUCTOS, CLIENTES, EMPAQUETADO Y COTIZACIONES
 CREATE TABLE IF NOT EXISTS producto (
   id_producto INT AUTO_INCREMENT PRIMARY KEY,
   codigo VARCHAR(40) NOT NULL UNIQUE,
@@ -114,7 +106,9 @@ CREATE TABLE IF NOT EXISTS cliente (
   telefono VARCHAR(30),
   email VARCHAR(120),
   direccion VARCHAR(200),
-  estado TINYINT(1) NOT NULL DEFAULT 1
+  estado TINYINT(1) NOT NULL DEFAULT 1,
+  id_usuario INT NULL UNIQUE,
+  CONSTRAINT fk_cliente_usuario FOREIGN KEY (id_usuario) REFERENCES usuario(id_usuario) ON DELETE SET NULL
 );
 
 CREATE TABLE IF NOT EXISTS paquete_producto (
@@ -140,9 +134,7 @@ CREATE TABLE IF NOT EXISTS cotizacion (
   CONSTRAINT fk_cotizacion_cliente FOREIGN KEY (id_cliente) REFERENCES cliente(id_cliente)
 );
 
--- ============================================================
--- 5. MÓDULO DE MOVIMIENTOS
--- ============================================================
+-- 5. MOVIMIENTOS
 CREATE TABLE IF NOT EXISTS movimiento (
   id_movimiento INT AUTO_INCREMENT PRIMARY KEY,
   tipo_movimiento ENUM('ENTRADA', 'SALIDA_PRODUCCION', 'SALIDA_CLIENTE', 'AJUSTE') NOT NULL,
@@ -159,9 +151,7 @@ CREATE TABLE IF NOT EXISTS movimiento (
   CONSTRAINT fk_mov_proveedor FOREIGN KEY (id_proveedor) REFERENCES proveedor(id_proveedor)
 );
 
--- ============================================================
 -- 6. TABLAS INTERMEDIAS (RELACIONES N:M)
--- ============================================================
 CREATE TABLE IF NOT EXISTS almacen_paquete_proveedor (
   id_almacen INT NOT NULL,
   id_paquete_prov INT NOT NULL,

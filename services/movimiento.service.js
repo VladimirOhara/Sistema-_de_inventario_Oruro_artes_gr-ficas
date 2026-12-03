@@ -22,4 +22,10 @@ async function crearMovimiento(data, user) {
   });
 }
 
-module.exports = { listarMovimientos, crearMovimiento };
+async function eliminarMovimiento(id) {
+  const ok = await movimientoRepo.deleteMovimiento(id);
+  if (!ok) throw Object.assign(new Error('Movimiento no encontrado'), { status: 404 });
+  return true;
+}
+
+module.exports = { listarMovimientos, crearMovimiento, eliminarMovimiento };

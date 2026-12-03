@@ -3,7 +3,7 @@ function authorizeRoles(...allowedRoles) {
     if (!req.user || !allowedRoles.includes(req.user.rol)) {
       return res.status(403).json({
         ok: false,
-        message: `Acceso denegado. Se requiere uno de los roles: ${allowedRoles.join(', ')}`
+        message: `Acceso denegado. Se requiere rol: ${allowedRoles.join(', ')}`
       });
     }
     next();

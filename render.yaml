@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: oag-inventarios
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm run init-db && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: ADMIN_INITIAL_PASSWORD
+        sync: false
+      - key: SEED_DEFAULT_USERS
+        value: "false"
+      - key: STORAGE_DIR
+        value: /var/data/oag
+    # Para conservar los PDF descomenta (requiere plan con disco persistente) o usa STORAGE_DRIVER=s3:
+    # disk:
+    #   name: oag-archivos
+    #   mountPath: /var/data
+    #   sizeGB: 1

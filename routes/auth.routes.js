@@ -4,6 +4,7 @@ const { verifyToken } = require('../config/auth.middleware');
 const { authorizeRoles } = require('../config/role.middleware');
 
 router.post('/login', ctrl.login);
+router.post('/register-cliente', ctrl.registerCliente);
 router.post('/register', verifyToken, authorizeRoles('ADMIN'), ctrl.register);
 router.get('/me', verifyToken, ctrl.me);
 

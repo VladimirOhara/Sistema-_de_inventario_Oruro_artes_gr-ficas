@@ -96,4 +96,9 @@ async function registrarMovimientoTransaccional({
   }
 }
 
-module.exports = { findAll, registrarMovimientoTransaccional };
+async function deleteMovimiento(id) {
+  const [res] = await pool.query('DELETE FROM movimiento WHERE id_movimiento = ?', [id]);
+  return res.affectedRows > 0;
+}
+
+module.exports = { findAll, registrarMovimientoTransaccional, deleteMovimiento };

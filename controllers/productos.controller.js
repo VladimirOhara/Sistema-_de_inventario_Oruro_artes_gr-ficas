@@ -11,6 +11,22 @@ async function crearProducto(req, res, next) {
   } catch (err) { next(err); }
 }
 
+async function actualizarProducto(req, res, next) {
+  try {
+    const data = await prodRepo.updateProducto(req.params.id, req.body);
+    if (!data) return res.status(404).json({ ok: false, message: 'Producto no encontrado' });
+    res.json({ ok: true, data, message: 'Producto actualizado' });
+  } catch (err) { next(err); }
+}
+
+async function eliminarProducto(req, res, next) {
+  try {
+    const result = await prodRepo.deleteProducto(req.params.id);
+    if (!result.deleted) return res.status(404).json({ ok: false, message: 'Producto no encontrado' });
+    res.json({ ok: true, message: result.soft ? 'Producto archivado (tiene pedidos)' : 'Producto eliminado' });
+  } catch (err) { next(err); }
+}
+
 async function obtenerReceta(req, res, next) {
   try { res.json({ ok: true, data: await prodRepo.getReceta(req.params.id) }); } catch (err) { next(err); }
 }
@@ -41,12 +57,23 @@ async function actualizarEntrega(req, res, next) {
   } catch (err) { next(err); }
 }
 
+async function eliminarPaqueteProducto(req, res, next) {
+  try {
+    const ok = await prodRepo.deletePaqueteProducto(req.params.id);
+    if (!ok) return res.status(404).json({ ok: false, message: 'Paquete no encontrado' });
+    res.json({ ok: true, message: 'Paquete de entrega eliminado' });
+  } catch (err) { next(err); }
+}
+
 module.exports = {
   listarProductos,
   crearProducto,
+  actualizarProducto,
+  eliminarProducto,
   obtenerReceta,
   guardarReceta,
   listarPaquetesProducto,
   crearPaqueteProducto,
-  actualizarEntrega
+  actualizarEntrega,
+  eliminarPaqueteProducto
 };
