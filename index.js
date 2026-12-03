@@ -56,6 +56,8 @@ app.use((err, req, res, next) => {
 async function start() {
   try { getDriver(); } catch (e) { console.error('Almacenamiento mal configurado:', e.message); process.exit(1); }
   app.listen(env.port, '0.0.0.0', async () => {
+    console.log(`\nServidor OAG V3.0 listo (${env.isProd ? 'producción' : 'desarrollo'})`);
+    console.log(`\n   ➜  Abre en el navegador:  http://localhost:${env.port}\n`);
     console.log(`Servidor OAG V3.0 escuchando en el puerto ${env.port} (${env.isProd ? 'producción' : 'desarrollo'})`);
     console.log(`BD: ${env.db.host}:${env.db.port}/${env.db.database} | Archivos: ${env.storage.driver}`);
     try {
