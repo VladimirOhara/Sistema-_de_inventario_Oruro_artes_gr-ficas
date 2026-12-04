@@ -620,21 +620,25 @@ html.dark #tab-sistema table tbody tr:hover{background-color:rgba(142,216,248,.0
 <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
 
   <!-- Selector superior con 3 botones: Casos de Uso, Clases y Árbol de Problemas -->
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <!-- Selector superior con 4 botones: MON, CUS, Clases y Árbol de Problemas -->
+  <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
     <button id="uml-btn-1" onclick="selectUML(1)" class="ucard on">
-      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
-      <span class="font-display font-extrabold text-lg block mt-0.5">Casos de Uso</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Modelo</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Negocio (MON)</span>
     </button>
     <button id="uml-btn-2" onclick="selectUML(2)" class="ucard">
       <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
-      <span class="font-display font-extrabold text-lg block mt-0.5">Clases</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Casos de Uso (CUS)</span>
     </button>
     <button id="uml-btn-3" onclick="selectUML(3)" class="ucard">
+      <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagrama</span>
+      <span class="font-display font-extrabold text-lg block mt-0.5">Clases</span>
+    </button>
+    <button id="uml-btn-4" onclick="selectUML(4)" class="ucard">
       <span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">Diagnóstico</span>
       <span class="font-display font-extrabold text-lg block mt-0.5">Árbol de Problemas</span>
     </button>
   </div>
-
   <!-- Panel principal -->
   <div class="card">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -1488,26 +1492,41 @@ function openAE(key){
 
   document.getElementById('ae-content').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-
-// Selector de la tercera parte: Casos de Uso, Clases y Árbol de Problemas
+// Selector de la parte de Diseño OO: MON, CUS, Clases y Árbol de Problemas
 const umlData={
   1:{
-    title:'Casos de Uso del Sistema',
+    title:'Modelado de Objetos de Negocio (MON)',
+    badge:'Vista de Negocio',
+    subtitle:'Trabajadores y entidades del negocio en Oruro Artes Gráficas S.R.L.',
+    img:'Imagenes/MON.svg',
+    fallbacks:['Imagenes/mon.svg'],
+    sideTag:'Ficha de Negocio',
+    sideTitle:'Actores y Entidades',
+    items:[
+      'Trabajador: Encargado de Almacén',
+      'Trabajador: Jefe de Producción',
+      'Entidad: Materia Prima e Insumos',
+      'Entidad: Almacén (1 y 2)',
+      'Entidad: Orden de Trabajo (OT)'
+    ]
+  },
+  2:{
+    title:'Casos de Uso del Sistema (CUS)',
     badge:'Vista Funcional',
-    subtitle:'Interacciones entre actores y casos de uso.',
+    subtitle:'Interacciones entre actores y casos de uso del sistema.',
     img:'Imagenes/CasosUsoUML.svg',
     fallbacks:['Imagenes/casosusouml.svg','Imagenes/CasosUso.svg'],
     sideTag:'Ficha de modelado OO',
     sideTitle:'Elementos del Dominio',
     items:[
-      'Actor: Encargado',
-      'CU: Registrar entrada',
+      'Actor: Administrador',
+      'CU: Registrar entrada material',
+      'CU: Registrar salida producción',
       'CU: Consultar stock',
-      'CU: Registrar salida a producción',
-      'CU: Gestionar cotizaciones y proveedores'
+      'CU: Emitir alerta de stock crítico'
     ]
   },
-  2:{
+  3:{
     title:'Diagrama de Clases UML',
     badge:'Vista Estructural OO',
     subtitle:'Clases del dominio, atributos, operaciones y relaciones.',
@@ -1517,32 +1536,32 @@ const umlData={
     sideTitle:'Elementos del Dominio',
     items:[
       'Clase: Material / Insumo',
-      'Clase: Almacén (Materia Prima y Producto Terminado)',
+      'Clase: Almacén',
       'Clase: MovimientoInventario',
       'Clase: Proveedor y Cotización',
       'Clase: OrdenTrabajo'
     ]
   },
-  3:{
+  4:{
     title:'Árbol de Problemas',
     badge:'Diagnóstico Causal',
-    subtitle:'Relación entre causas raíz, problema central y efectos en Oruro Artes Gráficas S.R.L.',
+    subtitle:'Relación entre causas raíz, problema central y efectos en la empresa.',
     img:'Imagenes/ArbolProblemas.svg',
     fallbacks:['Imagenes/arbolproblemas.svg','Imagenes/Arbol.svg'],
     sideTag:'Análisis de Causa y Efecto',
     sideTitle:'Componentes del Árbol',
     items:[
-      'Problema Central: Deficiente control y seguimiento de inventarios',
-      'Causa: Registros manuales en planillas dispersas',
+      'Problema Central: Deficiente control de inventarios',
+      'Causa: Registros manuales en planillas',
       'Causa: Ausencia de alertas de stock mínimo',
-      'Efecto: Desfase en reposición de materias primas',
-      'Efecto: Dificultad al comparar cotizaciones de proveedores'
+      'Efecto: Desfase en reposición',
+      'Efecto: Dificultad al comparar cotizaciones'
     ]
   }
 };
 
 function selectUML(num){
-  [1,2,3].forEach(n=>{
+  [1,2,3,4].forEach(n=>{
     const btn=document.getElementById('uml-btn-'+n);
     if(btn)btn.classList.toggle('on',n===num);
   });
