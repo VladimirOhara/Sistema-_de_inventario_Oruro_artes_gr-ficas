@@ -225,6 +225,7 @@ html.dark #tab-sistema table tbody tr:hover{background-color:rgba(142,216,248,.0
       <button id="nav-estructural" onclick="showMainTab('estructural')" title="Modelo Esencial: ambiental y conceptual" class="pill-nav nav-item-inactive">Análisis Estructural</button>
       <button id="nav-parte3" onclick="showMainTab('parte3')" title="Casos de uso, clases y árbol de problemas" class="pill-nav nav-item-inactive">Diseño OO</button>
       <button id="nav-sistema" onclick="showMainTab('sistema')" title="Acceso al sistema funcional de inventarios" class="pill-nav nav-item-inactive">Sistema</button>
+      <button id="nav-video" onclick="showMainTab('video')" title="Presentación en video del proyecto" class="pill-nav nav-item-inactive">Video</button>
     </nav>
   </div>
   <div class="flex items-center gap-3">
@@ -246,6 +247,7 @@ html.dark #tab-sistema table tbody tr:hover{background-color:rgba(142,216,248,.0
   <button onclick="showMainTab('estructural');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Análisis Estructural</button>
   <button onclick="showMainTab('parte3');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Diseño OO</button>
   <button onclick="showMainTab('sistema');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Sistema</button>
+  <button onclick="showMainTab('video');toggleMobileMenu()" class="block w-full text-left px-4 py-2.5 rounded-full text-sm font-medium text-slate-700 hover:bg-white transition-all duration-300">Video</button>
 </div>
 </div>
 </header>
@@ -1170,6 +1172,51 @@ html.dark #tab-sistema table tbody tr:hover{background-color:rgba(142,216,248,.0
 </div>
 </section>
 
+<!-- VISTA 6: PRESENTACIÓN EN VIDEO DEL PROYECTO -->
+<section id="tab-video" class="tab-fade hidden py-8 sm:py-10 flex-grow">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+    <div class="card border-t-4 border-t-oag-orange space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="badge bg-oag-blue text-white uppercase tracking-wider">Sustentación y Demostración · ~20 min</span>
+          <h2 class="font-display font-black text-2xl sm:text-3xl text-slate-900 mt-1">Video Explicativo del <span class="grad">Sistema</span></h2>
+        </div>
+     
+      </div>
+
+      <p class="text-sm text-slate-600 leading-relaxed">
+        Presentación integral del proyecto para <strong>Oruro Artes Gráficas S.R.L.</strong>: recorrido por el Análisis Estructural, Modelado Orientado a Objetos (MON, CUS, Clases) y demostración en vivo del Sistema de Control de Inventarios.
+      </p>
+
+      <!-- Contenedor responsivo 16:9 para el video -->
+      <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 border border-slate-300/70 dark:border-white/15 shadow-inner flex flex-col items-center justify-center text-center p-6">
+        
+        <div class="space-y-3 max-w-md">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-oag-orange to-oag-red text-white flex items-center justify-center shadow-lg">
+            <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <h3 class="font-display font-extrabold text-lg text-white">Espacio reservado para el video (20 min)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+           </p>
+        </div>
+
+        <!-- OPCIÓN A (Recomendada para GitHub Pages): Descomenta esto y pega tu enlace de YouTube o Google Drive -->
+        <!--
+        <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/TU_ID_DE_VIDEO" title="Video Oruro Artes Gráficas" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        -->
+
+        <!-- OPCIÓN B: Si guardas un archivo local (nota: GitHub no permite archivos > 100 MB) -->
+        <!--
+        <video class="absolute inset-0 w-full h-full object-contain bg-black" controls preload="metadata">
+          <source src="Videos/presentacion.mp4" type="video/mp4">
+        </video>
+        -->
+
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <script>
@@ -1365,7 +1412,7 @@ function toggleMobileMenu(){
 
 // Navegación principal
 function showMainTab(tab){
-  ['portada','parte1','estructural','parte3','sistema'].forEach(t=>{
+  ['portada','parte1','estructural','parte3','sistema','video'].forEach(t=>{
     const sec=document.getElementById('tab-'+t);
     const nav=document.getElementById('nav-'+t);
     if(sec)sec.classList.toggle('hidden',t!==tab);
@@ -1377,7 +1424,6 @@ function showMainTab(tab){
   if(tab==='sistema') initSistema();
   window.scrollTo({top:0,behavior:'smooth'});
 }
-
 // Subsecciones de Generalidades
 function openPart1Sub(idx){
   showMainTab('parte1');
